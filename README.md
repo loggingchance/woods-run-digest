@@ -9,6 +9,8 @@ Updated October 13, 2026. All issue dates and daily times use America/Denver.
 - This repository holds the faithful dated editorial copy, metadata, generated media, public email payloads and delivery receipts.
 - Resend alone schedules and sends email. No GitHub workflow sends email, contains a Resend credential, or acts as the email clock.
 - Buffer alone schedules X (ForestBizSchool), Instagram (northeastforests) and YouTube (Logging Chance). GitHub is an advance preparation/handoff mechanism, not a social delivery clock. No GitHub cron is configured.
+
+**Morning X-only trial, November 29–December 12, 2026 inclusive:** Buffer queues one native two-post thread at the normal daily time. The root uses optional canonical `xMorningHook` (otherwise normal editorial teaser) without an outbound link or image; the first reply contains the dated Digest URL. Reuse the root's text at the top level as Buffer requires. The reply's exact text is verified in the provider configuration before delivery is marked scheduled; a public root probe does not independently prove reply publication. Keep duplicate guards and exact time. On December 13 the original single linked X post resumes automatically. Do not change Instagram, YouTube, email or the separate noon Eastern striking post.
 - Do not introduce Metricool, Render, another paid service, or a Mac dependency.
 
 ## Editorial format contract — effective October 15, 2026

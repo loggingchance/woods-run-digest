@@ -23,6 +23,65 @@ TARGETS = {
 }
 BLOCKING = {'sent', 'scheduled', 'sending', 'processing', 'buffer', 'pending'}
 POST_FIELDS = 'id text status createdAt dueAt channelId externalLink assets { source mimeType }'
+X_TRIAL_FIELDS = POST_FIELDS + ' metadata { ... on TwitterPostMetadata { thread { text assets { source mimeType } } } }'
+X_TRIAL_START, X_TRIAL_END = '2026-11-29', '2026-12-12'
+LINK_LIKE = re.compile(r'(?:https?://|www\.|\b[a-z0-9-]+\.(?:com|org|net|gov|edu|ca|io|xyz)\b)', re.I)
+
+
+def x_trial(date, action):
+    return action in ('schedule_daily', 'audit') and X_TRIAL_START <= date <= X_TRIAL_END
+
+
+def morning_thread(issue):
+    """One editorial hook and one dated link, using Buffer's X thread input."""
+    for key in ('xMorningHook', 'socialText', 'summary', 'cardTeaser'):
+        value = issue.get(key)
+        root = ' '.join(value.split()) if isinstance(value, str) else ''
+        if not root or LINK_LIKE.search(root):
+            continue
+        # The optional hand-authored hook is never silently shortened.
+        if len(root) > 240 and key == 'xMorningHook':
+            continue
+        root = adapter.shorten_at_word(root, 240)
+        break
+    else:
+        raise ValueError('No link-free editorial hook available for the morning X trial')
+    return [{'text': root}, {'text': "Today’s Woods Run Digest: " + adapter.SITE_ROOT + issue['url']}]
+
+
+def x_thread_matches_format(post, issue):
+    expected = [item['text'] for item in morning_thread(issue)]
+    metadata = post.get('metadata') or {}
+    thread = metadata.get('thread') or []
+    return (post.get('text') == expected[0] and not post.get('assets')
+            and all(not part.get('assets') for part in thread)
+            # The root is also exposed as top-level text; allow read interfaces
+            # that return only replies or the complete ordered thread.
+            and [part.get('text') for part in thread] in (expected, expected[1:]))
+
+
+def x_trial_candidates(posts, issue, receipt, due, target_due):
+    saved = receipt.get('post_id') or receipt.get('unresolved_provider_post_id')
+    root, reply = [item['text'] for item in morning_thread(issue)]
+    accepted_due = [parse_time(t) for t in (due, target_due) if t]
+    found = []
+    for post in posts:
+        if post.get('id') == saved:
+            found.append(post)
+            continue
+        text = post.get('text') or ''
+        if '[WR TEST ' in text:
+            continue
+        thread = (post.get('metadata') or {}).get('thread') or []
+        same_reply = any(part.get('text') == reply for part in thread)
+        if same_reply and text == root:
+            found.append(post)
+            continue
+        at = post.get('dueAt')
+        near_target = bool(at and any(abs((parse_time(at)-t).total_seconds()) <= 2 for t in accepted_due))
+        if near_target and (text == root or same_reply or matches(post, issue, None, key='x')):
+            found.append(post)
+    return found
 
 def now():
     return datetime.now(timezone.utc)
@@ -124,11 +183,11 @@ def get_channels():
     }'''
     return organization, gql(query, {'organizationId': organization}).get('channels', [])
 
-def recent(organization, channel):
+def recent(organization, channel, fields=POST_FIELDS):
     query = '''query Posts($org: OrganizationId!, $channel: ChannelId!, $after: String) {
       posts(first: 100, after: $after, input: {organizationId: $org, filter: {channelIds: [$channel]},
         sort: [{field: createdAt, direction: desc}]}) {
-        edges { node { ''' + POST_FIELDS + ''' } }
+        edges { node { ''' + fields + ''' } }
         pageInfo { hasNextPage endCursor }
       }
     }'''
@@ -194,12 +253,17 @@ def instagram_candidates(posts, issue, result, request, selected, action, test):
                              'reason': 'not the canonical daily Instagram reel', 'checked_at': iso(now())})
     return [p for p in posts if instagram_daily_identity(p, issue)]
 
-def make_input(key, channel, issue, assets, due, marker):
+def make_input(key, channel, issue, assets, due, marker, trial=False):
     if key == 'x':
-        text = adapter.compose_x_post(issue, adapter.SITE_ROOT + issue['url'])
-        # Keep the dated page URL and let X render its clickable large-image card.
         media = []
-        metadata = None
+        if trial and not marker:
+            thread = morning_thread(issue)
+            text = thread[0]['text']
+            metadata = {'twitter': {'thread': thread}}
+        else:
+            # Standard format outside the bounded trial.
+            text = adapter.compose_x_post(issue, adapter.SITE_ROOT + issue['url'])
+            metadata = None
     elif key == 'instagram':
         text = adapter.compose_instagram_post(issue)
         media = [{'video': {'url': assets['video']['url'], 'metadata': {'thumbnailOffset': 1500}}}]
@@ -263,6 +327,11 @@ def run(request, verify=False):
     assets = {}
     for key in selected:
         result = record['channels'].setdefault(key, {})
+        trial = key == 'x' and x_trial(date, action)
+        if trial:
+            result.update({'format':'morning_x_thread_trial', 'thread_config_verified':False,
+                           'provider_sent':False, 'existing_delivery':False,
+                           'schedule_verified':False, 'public_visibility':'not_independently_verified'})
         if key == 'instagram' and not test:
             result.update({'schedule_verified': False, 'provider_sent': False,
                            'existing_delivery': False, 'public_visibility': 'not_independently_verified',
@@ -272,10 +341,12 @@ def run(request, verify=False):
             channel = next((c for c in channels if c['id'] == channel_id), None)
             if not channel or channel['service'] != service or channel['name'].casefold() != name.casefold():
                 raise ValueError('Configured account identity mismatch')
-            posts = recent(organization, channel_id)
+            posts = recent(organization, channel_id, X_TRIAL_FIELDS) if trial else recent(organization, channel_id)
             result['duplicate_search'] = {'complete': True, 'posts_checked': len(posts)}
             if key == 'instagram' and not test:
                 found = instagram_candidates(posts, issue, result, request, selected, action, test)
+            elif trial:
+                found = x_trial_candidates(posts, issue, result, due, iso(target_due))
             else:
                 found = [p for p in posts if matches(p, issue, marker, result.get('post_id'), key)]
             if len(found) > 1:
@@ -296,10 +367,12 @@ def run(request, verify=False):
                 if key not in assets:
                     assets[key] = preflight(issue, [key])
                     record.setdefault('preflight_by_channel', {})[key] = assets[key]
-                payload = make_input(key, channel, issue, assets[key], due, marker)
+                payload = make_input(key, channel, issue, assets[key], due, marker, trial=trial)
                 result['attempt_started_at'] = iso(now())
+                if trial:
+                    result['expected_thread'] = payload['metadata']['twitter']['thread']
                 save(path, record)
-                query = 'mutation Schedule($input: CreatePostInput!) { createPost(input: $input) { ... on PostActionSuccess { post { ' + POST_FIELDS + ' } } ... on MutationError { message } } }'
+                query = 'mutation Schedule($input: CreatePostInput!) { createPost(input: $input) { ... on PostActionSuccess { post { ' + (X_TRIAL_FIELDS if trial else POST_FIELDS) + ' } } ... on MutationError { message } } }'
                 response = gql(query, {'input': payload}).get('createPost', {})
                 if response.get('message'): raise ValueError('Buffer rejected scheduling: ' + response['message'])
                 post = response.get('post')
@@ -312,6 +385,11 @@ def run(request, verify=False):
             result.update({'post_id': post['id'], 'status': post.get('status'), 'due_at': post.get('dueAt'),
                            'created_at': post.get('createdAt'), 'external_url': post.get('externalLink'),
                            'assets': post.get('assets', []), 'provider_text': post.get('text'), 'error': None})
+            if trial:
+                result['expected_thread'] = morning_thread(issue)
+                result['thread_config_verified'] = x_thread_matches_format(post, issue)
+                if not result['thread_config_verified']:
+                    raise ValueError('Existing X post does not verify the requested two-part thread; no duplicate submission')
             result['schedule_verified'] = bool(due and post.get('dueAt') and abs((parse_time(due) - parse_time(post['dueAt'])).total_seconds()) <= 2 and post.get('status') in BLOCKING)
             result['provider_sent'] = post.get('status') == 'sent'
             result['delivery_state'] = {'buffer': 'queued', 'pending': 'queued',
@@ -325,8 +403,11 @@ def run(request, verify=False):
             if post.get('externalLink'):
                 # Production X copy identifies the edition by its dated link,
                 # rather than spelling out the display date used by reels.
-                required_public = [marker] if marker else [issue['url'] if key == 'x' else issue['displayDate']]
+                required_public = ([morning_thread(issue)[0]['text'][:44]] if trial else
+                                   [marker] if marker else [issue['url'] if key == 'x' else issue['displayDate']])
                 result['public_probe'] = probe(post['externalLink'], required_public)
+                if trial:
+                    result['public_verification_scope'] = 'root_only; child publication not independently verified by this receipt'
                 if result['public_probe']['content_verified']: result['public_visibility'] = 'verified'
         except Exception as exc:
             result['error'] = str(exc)[:1200]

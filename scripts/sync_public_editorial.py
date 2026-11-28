@@ -39,7 +39,8 @@ def validate(page, issue):
     if not article or expected not in article.get_text(' ', strip=True):
         raise ValueError('Complete canonical dated edition not found')
     text = article.get_text(' ', strip=True)
-    for section in ('Action Detector', 'Under the Radar'):
+    required_sections = ('Under the Radar',) if issue['date'] >= '2026-11-29' else ('Action Detector', 'Under the Radar')
+    for section in required_sections:
         if section.lower() not in text.lower():
             raise ValueError('Canonical edition missing ' + section)
     if day >= datetime(2026, 10, 15).date():
