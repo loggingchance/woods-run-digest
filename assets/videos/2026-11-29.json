@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-29",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1125,
+  "duration_seconds": 37.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "Surviving pines offer clues for the next forest",
+      "body": "A new genetic study of lodgepole pine points toward seed sources that might better withstand mountain pine beetles. Western University\u2019s November 27 account describes research comparing offspring of trees that survived an outbreak with\u2026",
+      "region": "CANADA \u2014 FOREST HEALTH / NOVEMBER 27 RESEARCH REPORT",
+      "image": null
+    },
+    {
+      "headline": "UBC seeks a forest-stewardship research associate",
+      "body": "The University of British Columbia\u2019s Dempsey Lab is recruiting a full-time, two-year Vancouver research associate to examine the political and economic conditions shaping forest stewardship. The work combines policy analysis, interviews and\u2026",
+      "region": "BRITISH COLUMBIA \u2014 FORESTRY RESEARCH EMPLOYMENT",
+      "image": null
+    },
+    {
+      "headline": "Wet fuel breaks give low-value wood another job",
+      "body": "A Forest Service interactive map released November 10 brings together 21 U.S. case studies that pair watershed restoration with wet fuel breaks. The projects use techniques suited to local terrain and past disturbance, with benefits that can\u2026",
+      "region": "U.S. \u2014 WATERSHED RESTORATION / AVAILABLE TOOL",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "Ernest Wells Blue: Forester, Ranger, Innovator",
+    "description": "This illustrated research biography follows Adirondack forester and ranger Ernest Wells Blue, including his role in adapting a backpack pump for wildland fire and the archival record behind the story.",
+    "url": "https://blue.vtfbs.com/",
+    "kind": "biography"
+  },
+  "publication_attempted": false
+}

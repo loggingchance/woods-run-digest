@@ -1,5 +1,67 @@
 [
   {
+    "date": "2026-11-29",
+    "summary": "Surviving lodgepole pines offer clues for reforestation. Also: the first FBS Original, The Pin the Army Gave the Loggers; a UBC research opening; and wet fuel-break case studies.",
+    "socialText": "Surviving pines offer clues for the next forest. Read today’s forestry briefing and the first FBS Original: The Pin the Army Gave the Loggers.",
+    "cardTeaser": "Surviving pines offer clues",
+    "cardSubhead": "Genetic research explores resilience to mountain pine beetles.",
+    "strikingText": "In 1918 some Northwest loggers carried both Wobbly and Army-backed Four L cards. When the Wobblies called for men to burn the bedding they hauled from camp to camp, some did. The Four L then required camps to furnish it. https://woodsrun.forestenterprise.org/2026/11/29/",
+    "xMorningHook": "Some lodgepole pines survived mountain pine beetle outbreaks. Genetic research suggests their offspring may hold useful clues for future planting—but predictions did not transfer reliably to populations with lower beetle pressure.",
+    "strikingSkip": false,
+    "strikingSource": "weekend_feature",
+    "weekendFeature": {
+      "kind": "human_interest",
+      "topic_id": "four-l-pin-2026-11-29",
+      "title": "The Pin the Army Gave the Loggers",
+      "summary": "There’s a biplane above a ship on the little red, white and blue pin. Four Ls run across the top, and along the bottom are the words “Authorized by the Secretary of War.” A logger could wear it on his coat or hat. The four letters stood for the Loyal Legion of Loggers and Lumbermen, a group the U.S. Army organized in the Pacific Northwest during World War I.\n\nIn the summer of 1917, loggers and millworkers walked out over pay, hours and conditions in the camps. The Industrial Workers of the World, better known as the Wobblies, helped lead the strike. At the same time, the Army needed clear, light, strong Sitka spruce for aircraft parts, including wing spars. The woods and mills that could supply it were in the middle of a labor fight.\n\nCol. Brice P. Disque’s response took two forms. His Spruce Production Division put soldiers to work in logging camps and mills. The Four L brought civilian workers and their employers into the same Army-backed organization. Members signed a loyalty pledge, and the Legion urged them to wear their buttons. A 1918 newspaper account printed a list of local secretaries across Oregon and Washington: the organization reached right into the camps and mill towns.\n\nSome of what changed was as ordinary as a blanket. The Wobblies had called for workers to burn the bedding they hauled from camp to camp and refuse to work where none was furnished. Some men who carried both Four L and IWW cards went ahead and burned theirs. On March 1, 1918, the eight-hour day took effect under Disque’s plan, with time and a half for overtime. Camp rules required operators to furnish bedding, including linen. For a man coming off a shift in the woods, that was a change he could feel.\n\nThe Army’s official position was that no one should lose a job for declining to join. Yet the Legion’s constitution required local secretaries to report the names of men who refused, and the Oregon Historical Society describes how hard it became for them to find work. The Army had helped deliver changes workers wanted while trying to curb the independent union that had fought for them.\n\nThe logging soldiers went home after the Armistice, but the Legion reorganized and lasted until 1938. Look again at the pin and you can see what Washington needed from the woods. For a logger, it could also say something about how long he worked, where he slept and who could speak for him on the job.",
+      "sources": [
+        {
+          "label": "January 1918: The Sunday Oregonian reports on the Four L’s locals and pledge",
+          "url": "https://oregonnews.uoregon.edu/lccn/sn83045782/1918-01-20/ed-1/seq-17/"
+        },
+        {
+          "label": "U.S. Bureau of Labor Statistics: West Coast lumber labor history, chapter X",
+          "url": "https://fraser.stlouisfed.org/files/docs/publications/bls/bls_0349_1924.pdf"
+        },
+        {
+          "label": "Oregon Historical Society: original Four L pledge and historical context",
+          "url": "https://www.oregonhistoryproject.org/articles/historical-records/loyal-legion-of-loggers-amp-lumbermen-pledge/"
+        },
+        {
+          "label": "Fort Vancouver National Historic Site: the Spruce Mill and the Four L",
+          "url": "https://www.nps.gov/fova/planyourvisit/sgtsprucetrail.htm"
+        },
+        {
+          "label": "National Park Service: historical photograph source",
+          "url": "https://www.nps.gov/fova/planyourvisit/upload/FOVA_July9_RevisedFinal-accessible.pdf#page=2"
+        }
+      ],
+      "striking_text": "In 1918 some Northwest loggers carried both Wobbly and Army-backed Four L cards. When the Wobblies called for men to burn the bedding they hauled from camp to camp, some did. The Four L then required camps to furnish it. https://woodsrun.forestenterprise.org/2026/11/29/",
+      "label": "FBS Original",
+      "figure": {
+        "src": "/assets/four-l-pin.jpg",
+        "alt": "Red, white and blue Four L membership button with a biplane above a ship and four Ls at the top.",
+        "caption": "Loyal Legion of Loggers and Lumbermen membership button. Photograph: National Park Service / John F. Edwards, Fort Vancouver National Historic Site.",
+        "credit_url": "https://www.nps.gov/fova/planyourvisit/upload/FOVA_July9_RevisedFinal-accessible.pdf#page=2"
+      }
+    },
+    "weekendFeatureStatus": "approved",
+    "featuredResource": {
+      "date": "2026-11-29",
+      "source": "daily-sheet",
+      "item": {
+        "title": "Ernest Wells Blue: Forester, Ranger, Innovator",
+        "kind": "biography",
+        "description": "This illustrated research biography follows Adirondack forester and ranger Ernest Wells Blue, including his role in adapting a backpack pump for wildland fire and the archival record behind the story.",
+        "source_url": "https://blue.vtfbs.com/",
+        "url": "https://blue.vtfbs.com/"
+      },
+      "cached": false
+    },
+    "displayDate": "November 29, 2026",
+    "url": "/2026/11/29/"
+  },
+  {
     "date": "2026-11-28",
     "summary": "Canada opens a community-diversification route for forestry regions. Also: Bill Hull’s sawmill pivot, a Manchester pine-thinning bid and new research on western tree distributions.",
     "socialText": "Canada’s new FRED initiative supports economic diversification in forestry-dependent communities. Today’s Woods Run Digest also profiles Bill Hull and checks a Monday timber-sale deadline.",
