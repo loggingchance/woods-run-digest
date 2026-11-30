@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-30",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1335,
+  "duration_seconds": 44.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "Maine\u2019s new eyes in the sky sharpen forest planning",
+      "body": "The University of Maine\u2019s new airborne lidar and high-resolution camera system makes more detailed forest inventories while automatically tying photographs to precise locations. Its Barbara Wheatland Geospatial Analysis Laboratory combines\u2026",
+      "region": "MAINE \u2014 FOREST INVENTORY / NOVEMBER 24 REPORT",
+      "image": null
+    },
+    {
+      "headline": "Ontario projects connect wood supply with factory-built housing",
+      "body": "Natural Resources Canada announced up to C$6.8 million for four Ontario projects November 27, with some funding still subject to approval and final due diligence. Axe Buildings in Thorold is conditionally slated for up to C$4 million for a\u2026",
+      "region": "CANADA \u2014 ONTARIO / NOVEMBER 27 PROJECT ANNOUNCEMENTS",
+      "image": null
+    },
+    {
+      "headline": "Cove Hill offers sawlogs and pulpwood across 51 acres",
+      "body": "The Pennsylvania Game Commission\u2019s Cove Hill sale, 170-2026-01, offers an estimated 300,926 board feet of sawlogs and 1,274 tons of pulpwood in Rye Township. Bidders must make their own estimates and use the sealed lump-sum bid form. The\u2026",
+      "region": "PENNSYLVANIA \u2014 PERRY COUNTY / TIMBER BIDS",
+      "image": null
+    },
+    {
+      "headline": "Fuel treatments help most when the fireline context fits",
+      "body": "A November 16 study of 23 large wildfires in the greater Klamath River Basin examined where constructed firelines held or were burned over. Treatments combining canopy and surface-fuel reductions had the highest predicted containment, but\u2026",
+      "region": "CALIFORNIA & OREGON \u2014 WILDFIRE CONTAINMENT RESEARCH",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "Small by Design: Josh and Jennifer Johnson of Brand X Sawmills",
+    "description": "This Forest Business School participant profile looks at how Brand X\u2019s owners think about time, cash and product decisions in their sawmill business. Brand X also sponsors the Digest.",
+    "url": "https://brandx.forestenterprise.org/",
+    "kind": "profile"
+  },
+  "publication_attempted": false
+}
