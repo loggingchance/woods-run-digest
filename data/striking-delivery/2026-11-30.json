@@ -3,16 +3,17 @@
   "text": "Across 23 Klamath Basin wildfires, treatments reducing both canopy and surface fuels had the highest predicted containment. Yet climate, terrain and access mattered strongly: a treated stand is not a promise that a fireline will hold.",
   "due_at": "2026-11-30T17:00:00Z",
   "channel_id": "6843193ed6d25b49a145ff6e",
-  "state": "accepted",
+  "state": "sent",
   "attempt_started_at": "2026-11-30T16:49:27.585474Z",
   "post_id": "6b0da9197500ed592c31edf7",
   "history_checked": 429,
   "source": "native-daily-striking",
   "email_attempted": false,
   "visual": null,
-  "provider_status": "scheduled",
+  "provider_status": "sent",
   "provider_due_at": "2026-11-30T17:00:00.000Z",
-  "external_url": null,
+  "external_url": "https://x.com/1487833905197637637/status/2127447584302088583",
   "accepted_at": "2026-11-30T16:49:29.726779Z",
-  "schedule_verified": true
+  "schedule_verified": true,
+  "verified_at": "2026-11-30T17:01:37.207777Z"
 }
