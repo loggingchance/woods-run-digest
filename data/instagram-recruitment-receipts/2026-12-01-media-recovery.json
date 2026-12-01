@@ -20,5 +20,21 @@
       }
     ]
   },
-  "attempt_started_at": "2026-12-01T15:54:06.740218+00:00"
+  "attempt_started_at": "2026-12-01T15:54:06.740218+00:00",
+  "post_id": "6b0eeda1207e1c479d093330",
+  "provider_post": {
+    "id": "6b0eeda1207e1c479d093330",
+    "text": "Follow forestry from the next generation of trees onward.\n\nThe Woods Run Digest brings you Forestry & Wood Products news. Subscribe free using the link in bio, then confirm your email.\n\n#Forestry #WoodProducts #WoodsRunDigest",
+    "status": "sent",
+    "createdAt": "2026-12-01T15:54:09.453Z",
+    "dueAt": "2026-12-01T15:54:09.592Z",
+    "channelId": "6844cc71d6d25b49a1de682e",
+    "externalLink": "https://www.instagram.com/p/DgaWRXGFKbt/",
+    "assets": [
+      {
+        "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/instagram-recruitment/2026-12-01-nursery-recovery.jpg",
+        "mimeType": "image/jpeg"
+      }
+    ]
+  }
 }
