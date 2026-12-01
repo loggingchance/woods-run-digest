@@ -1,0 +1,32 @@
+name: One-time December 1 Instagram card recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ig-dec01-media-recovery.yml']
+permissions:
+  contents: write
+concurrency:
+  group: wr-instagram-recruitment
+  cancel-in-progress: false
+jobs:
+  verify-and-recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate the existing Instagram safeguards
+        run: python scripts/test_instagram_recruitment.py
+      - name: Configure receipt author
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Verify the one failed post and recover it once
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python scripts/ig_dec01_media_recovery.py
