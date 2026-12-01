@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-01",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1335,
+  "duration_seconds": 44.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "When timber-output numbers change, check how they were counted",
+      "body": "Recent shifts in Timber Products Output data reflect both market conditions and changes in how mills were surveyed, North Carolina State University researchers report. Their study of large softwood roundwood in the U.S. South found that\u2026",
+      "region": "U.S. SOUTH \u2014 TIMBER SUPPLY DATA / NOVEMBER 23 RESEARCH REPORT",
+      "image": null
+    },
+    {
+      "headline": "British Columbia sets a wood-supply target for its forests minister",
+      "body": "A November 24 mandate letter directs Forests Minister Kiel Giddens to give mills and communities predictable wood supply through harvest permits, with a floor of 45 million cubic metres annually. It also calls for faster permitting with\u2026",
+      "region": "CANADA \u2014 BRITISH COLUMBIA / NOVEMBER 24 MANDATE",
+      "image": null
+    },
+    {
+      "headline": "North Big Bear seeks crews for thinning and fuels work",
+      "body": "The National Forest Foundation seeks proposals for approximately 841.5 acres of forest-health and fuels treatments in its North Big Bear 2027 units. Work includes thinning, timber and biomass removal, pruning, brush treatment and slash\u2026",
+      "region": "CALIFORNIA \u2014 SAN BERNARDINO NATIONAL FOREST / CONTRACT PROPOSALS",
+      "image": null
+    },
+    {
+      "headline": "Timber-building potential runs ahead of readiness",
+      "body": "A new Nature Cities study assesses roughly 2,500 regional capitals across seven dimensions, including construction demand, timber resources, infrastructure and policy. The authors find that places with the greatest modeled carbon-mitigation\u2026",
+      "region": "WOOD MARKETS \u2014 NOVEMBER 30 GLOBAL RESEARCH",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "Build Your Free Business Website",
+    "description": "This Forest Business School guide walks working-landscape businesses through assembling a one-page site, publishing it with GitHub Pages and updating it later.",
+    "url": "https://build.vtfbs.com/",
+    "kind": "guide"
+  },
+  "publication_attempted": false
+}

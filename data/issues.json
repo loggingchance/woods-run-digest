@@ -1,5 +1,141 @@
 [
   {
+    "date": "2026-12-01",
+    "summary": "Timber-output research separates market signals from survey changes; British Columbia sets forestry priorities; California seeks fuels-work proposals; new research examines timber-construction readiness.",
+    "socialText": "A change in timber-output data can reflect markets and how mills were counted. Today: survey lessons, British Columbia forestry priorities, California contract work and timber-building readiness.",
+    "cardTeaser": "What changed: the wood market or the count?",
+    "cardSubhead": "Southern timber-output research finds effects from markets and survey design.",
+    "strikingText": "A study of roughly 2,500 regional capitals finds that the biggest timber-building climate opportunities often sit where industrial capacity and policy readiness are weakest. Available wood alone does not make a construction market.",
+    "xMorningHook": "A change in reported timber output is not always a pure market signal. Research on Southern softwood roundwood finds that survey-method changes beginning in 2018 also affected the measured trends.",
+    "marketObservations": {
+      "diesel": {
+        "status": "verified",
+        "latest": "US$5.695/gal",
+        "observed": "Week of November 23, 2026; released November 24",
+        "change": [
+          "−US$0.242/gal",
+          "−4.08%"
+        ],
+        "comparison": "Versus November 16: US$5.937/gal",
+        "detail": "EIA U.S. on-highway diesel; taxes included",
+        "sources": [
+          {
+            "label": "EIA U.S. on-highway diesel; taxes included",
+            "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=EMD_EPD2D_PTE_NUS_DPG"
+          }
+        ]
+      },
+      "lumber_futures": {
+        "status": "verified",
+        "latest": "US$537.00/MBF",
+        "observed": "November 30, 2026 settlement",
+        "change": [
+          "Unavailable"
+        ],
+        "comparison": "November 23 same-contract settlement not independently verified; checked December 1",
+        "detail": "January 2027 lumber futures (CME LBRF27)",
+        "sources": [
+          {
+            "label": "Investing.com named-contract table",
+            "url": "https://www.investing.com/commodities/lumber-contracts"
+          }
+        ]
+      },
+      "madisons": {
+        "status": "last_verified",
+        "latest": "US$445.00/MBF",
+        "observed": "Week ending November 27, 2026; verified November 30",
+        "change": [
+          "+US$5.00/MBF",
+          "+1.136% (calculated)"
+        ],
+        "comparison": "Versus week ending November 20: US$440.00/MBF",
+        "detail": "Madison’s weekly lumber index; December 1 update check blocked by publisher verification challenge",
+        "sources": [
+          {
+            "label": "Madison’s November 27 index",
+            "url": "https://madisonsreport.com/madisons-lumber-prices-index-nov-27-2026-us445-mfbm/"
+          },
+          {
+            "label": "Madison’s latest dated reports",
+            "url": "https://madisonsreport.com/"
+          }
+        ]
+      },
+      "hardwood_ppi": {
+        "status": "verified",
+        "latest": "284.331 index points",
+        "observed": "October 2026; released November 13",
+        "change": [
+          "−1.251 points",
+          "−0.438%"
+        ],
+        "comparison": "Versus September 2026: 285.582",
+        "detail": "BLS WPU0812; 1982=100; not seasonally adjusted",
+        "sources": [
+          {
+            "label": "BLS hardwood lumber PPI via FRED",
+            "url": "https://fred.stlouisfed.org/data/WPU0812"
+          }
+        ]
+      },
+      "housing_starts": {
+        "status": "verified",
+        "latest": "864,000 units (SAAR)",
+        "observed": "October 2026; released November 18",
+        "change": [
+          "+33,000 units (SAAR)",
+          "+4.0%"
+        ],
+        "comparison": "Versus revised September 2026: 831,000",
+        "detail": "Census U.S. single-family starts; annualized estimate",
+        "sources": [
+          {
+            "label": "Census U.S. single-family starts; annualized estimate",
+            "url": "https://www.census.gov/construction/nrc/pdf/newresconst.pdf"
+          }
+        ]
+      },
+      "cad_usd": {
+        "status": "verified",
+        "latest": "C$1.4275 per US$1",
+        "observed": "Daily average, November 30, 2026",
+        "change": [
+          "+C$0.0028 per US$1",
+          "+0.1965326%"
+        ],
+        "comparison": "Versus November 27: C$1.4247 per US$1; Canadian dollar weakened",
+        "detail": "Bank of Canada; Canadian dollars per U.S. dollar",
+        "sources": [
+          {
+            "label": "Bank of Canada daily averages",
+            "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2026-11-27&end_date=2026-11-30"
+          }
+        ]
+      }
+    },
+    "marketCaveats": [
+      "The October single-family starts monthly change has a published ±9.0-percentage-point 90% confidence interval and is not statistically significant.",
+      "The January 2027 table verifies the November 30 settlement at US$537.00. The November 23 same-contract settlement remains unverified; that comparison is explicitly unavailable.",
+      "Madison’s publisher verification challenge blocked the December 1 update check; the dated November 27 and November 20 observations were last verified November 30.",
+      "Display rounding follows the approved format. Changes are calculated from unrounded observations, so rounded currency levels may look unchanged even when a small movement occurred."
+    ],
+    "featuredResource": {
+      "date": "2026-12-01",
+      "source": "daily-sheet",
+      "item": {
+        "title": "Build Your Free Business Website",
+        "kind": "guide",
+        "description": "This Forest Business School guide walks working-landscape businesses through assembling a one-page site, publishing it with GitHub Pages and updating it later.",
+        "source_url": "https://build.vtfbs.com/",
+        "url": "https://build.vtfbs.com/"
+      },
+      "cached": false
+    },
+    "displayDate": "December 1, 2026",
+    "url": "/2026/12/01/"
+  },
+  {
     "date": "2026-11-30",
     "summary": "Maine’s new airborne mapping system supports forest inventories; Ontario names wood-manufacturing investments; Pennsylvania offers Cove Hill timber; a study tests where fuel treatments help containment.",
     "socialText": "Maine’s new airborne mapping system sharpens forest inventories and locates trouble on the ground. Also: Ontario wood projects, a Pennsylvania timber sale and fuel-treatment research.",
