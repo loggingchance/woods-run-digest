@@ -6,6 +6,9 @@
   "sha256": "b6a436becf51c0d3a0df87ba57bfa252e3b31c76b0978478d9558c4253117a0e",
   "history_checked": 432,
   "attempt_started_at": "2026-12-01T17:26:43.015289+00:00",
-  "state": "accepted",
-  "post_id": "6b0f035ab59e03885b007873"
+  "state": "sent",
+  "post_id": "6b0f035ab59e03885b007873",
+  "provider_status": "sent",
+  "external_url": "https://twitter.com/ForestBizSchool/status/2127816708161163414",
+  "verified_at": "2026-12-01T17:26:54.609300+00:00"
 }
