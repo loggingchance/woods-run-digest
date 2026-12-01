@@ -10,5 +10,14 @@
   "post_id": "6b0f035ab59e03885b007873",
   "provider_status": "sent",
   "external_url": "https://twitter.com/ForestBizSchool/status/2127816708161163414",
-  "verified_at": "2026-12-01T17:26:54.609300+00:00"
+  "verified_at": "2026-12-01T17:26:54.609300+00:00",
+  "current_external_url": "https://x.com/ForestBizSchool/status/2127821071793664327",
+  "native_x_edit": {
+    "post_id": "2127821071793664327",
+    "type": "caption_removed",
+    "caption": "",
+    "format": "image_only",
+    "verified_on": "2026-12-01",
+    "verification": "X confirmed the edit; the ForestBizSchool profile showed the edited post with one image and no caption; the edited permalink opened."
+  }
 }
