@@ -1,0 +1,27 @@
+name: Publish one approved Woods Run testimonial on Instagram
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ig-coeli-20261201.yml']
+permissions:
+  contents: write
+concurrency:
+  group: wrd-ig-coeli-20261201
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Configure durable receipt author
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Verify account, submit once, and confirm publication
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python3 scripts/ig_coeli_20261201.py
