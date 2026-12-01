@@ -3,16 +3,17 @@
   "text": "A study of roughly 2,500 regional capitals finds that the biggest timber-building climate opportunities often sit where industrial capacity and policy readiness are weakest. Available wood alone does not make a construction market.",
   "due_at": "2026-12-01T17:00:00Z",
   "channel_id": "6843193ed6d25b49a145ff6e",
-  "state": "accepted",
+  "state": "sent",
   "attempt_started_at": "2026-12-01T16:45:50.841365Z",
   "post_id": "6b0ef9c018914b53232968b6",
   "history_checked": 431,
   "source": "native-daily-striking",
   "email_attempted": false,
   "visual": null,
-  "provider_status": "scheduled",
+  "provider_status": "sent",
   "provider_due_at": "2026-12-01T17:00:00.000Z",
-  "external_url": null,
+  "external_url": "https://x.com/1487833905197637637/status/2127810035627467115",
   "accepted_at": "2026-12-01T16:45:52.978785Z",
-  "schedule_verified": true
+  "schedule_verified": true,
+  "verified_at": "2026-12-01T17:01:39.623256Z"
 }
