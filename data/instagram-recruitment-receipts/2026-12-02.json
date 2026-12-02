@@ -15,5 +15,21 @@
     "posts_checked": 355
   },
   "checked_at": "2026-12-02T02:12:19.899219+00:00",
-  "attempt_started_at": "2026-12-02T02:12:20.031637+00:00"
+  "attempt_started_at": "2026-12-02T02:12:20.031637+00:00",
+  "post_id": "6b0f7e86a547c92df8323320",
+  "provider_post": {
+    "id": "6b0f7e86a547c92df8323320",
+    "text": "The Woods Run Digest. Alaska’s updated Haines forest plan and land classification order cover about 280,000 acres.\n\nThat’s the planning area, not the acreage opened for timber harvest. From the November 26 edition.\n\nWoods Run Digest subscribers already knew that.\n\nSubscribe free • Link in bio.\n\n#Forestry #WoodProducts #WoodsRunDigest",
+    "status": "scheduled",
+    "createdAt": "2026-12-02T02:12:22.740Z",
+    "dueAt": "2026-12-02T15:00:00.000Z",
+    "channelId": "6844cc71d6d25b49a1de682e",
+    "externalLink": null,
+    "assets": [
+      {
+        "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/instagram-recruitment/2026-12-02-haines-forest-plan.jpg",
+        "mimeType": "image/jpeg"
+      }
+    ]
+  }
 }
