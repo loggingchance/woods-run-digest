@@ -3,16 +3,17 @@
   "text": "An Interfor audit in British Columbia found standing-tree damage in six of 11 burned cutblocks reviewed. Piling slash is only part of the job: the space between a burn pile and the trees left behind matters too.",
   "due_at": "2026-12-02T17:00:00Z",
   "channel_id": "6843193ed6d25b49a145ff6e",
-  "state": "accepted",
+  "state": "sent",
   "attempt_started_at": "2026-12-02T16:45:50.137803Z",
   "post_id": "6b104b3f3097a93657286279",
   "history_checked": 438,
   "source": "native-daily-striking",
   "email_attempted": false,
   "visual": null,
-  "provider_status": "scheduled",
+  "provider_status": "sent",
   "provider_due_at": "2026-12-02T17:00:00.000Z",
-  "external_url": null,
+  "external_url": "https://x.com/1487833905197637637/status/2128172453423648975",
   "accepted_at": "2026-12-02T16:45:52.219501Z",
-  "schedule_verified": true
+  "schedule_verified": true,
+  "verified_at": "2026-12-02T17:01:36.947521Z"
 }
