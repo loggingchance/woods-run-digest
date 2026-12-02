@@ -1,0 +1,231 @@
+{
+  "run_id": "daily-2026-12-02",
+  "date": "2026-12-02",
+  "channels": {
+    "x": {
+      "format": "morning_x_thread_trial",
+      "thread_config_verified": true,
+      "provider_sent": false,
+      "existing_delivery": true,
+      "schedule_verified": true,
+      "public_visibility": "not_independently_verified",
+      "duplicate_search": {
+        "complete": true,
+        "posts_checked": 435
+      },
+      "attempt_started_at": "2026-12-02T10:00:17.055695Z",
+      "expected_thread": [
+        {
+          "text": "A hardwood sawmill can stop sawing while its site keeps buying logs. Cease Saw follows how equipment, property and wood markets can take different paths after a closure."
+        },
+        {
+          "text": "Today’s Woods Run Digest: https://woodsrun.forestenterprise.org/2026/12/02/"
+        }
+      ],
+      "newly_created": true,
+      "post_id": "6b0fec349081ee1211d5e13b",
+      "status": "scheduled",
+      "due_at": "2026-12-02T11:00:00.000Z",
+      "created_at": "2026-12-02T10:00:19.664Z",
+      "external_url": null,
+      "assets": [],
+      "provider_text": "A hardwood sawmill can stop sawing while its site keeps buying logs. Cease Saw follows how equipment, property and wood markets can take different paths after a closure.",
+      "error": null,
+      "delivery_state": "scheduled"
+    },
+    "instagram": {
+      "schedule_verified": true,
+      "provider_sent": false,
+      "existing_delivery": true,
+      "public_visibility": "not_independently_verified",
+      "delivery_state": "scheduled",
+      "duplicate_search": {
+        "complete": true,
+        "posts_checked": 357
+      },
+      "attempt_started_at": "2026-12-02T10:00:29.461776Z",
+      "newly_created": true,
+      "post_id": "6b0fec469081ee1211d5f4c1",
+      "status": "scheduled",
+      "due_at": "2026-12-02T11:00:00.000Z",
+      "created_at": "2026-12-02T10:00:37.544Z",
+      "external_url": null,
+      "assets": [
+        {
+          "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-02.mp4",
+          "mimeType": "video/mp4"
+        }
+      ],
+      "provider_text": "Woods Run Digest — December 2, 2026\n\nDaily North American forestry & forest-products intelligence from The Forest Business School.\n\nRead today’s edition: https://woodsrun.forestenterprise.org/2026/12/02/\n\nToday's Featured Resource\nTimber Harvesting Economics in Early Commercial Thinning and Group Selection Prescriptions\nhttps://crojfe.com/archive/volume-45-no-2/timber-harvesting-economics-in-early-commercial-thinning-and-group-selection-prescriptions/",
+      "error": null
+    },
+    "youtube": {
+      "duplicate_search": {
+        "complete": true,
+        "posts_checked": 128
+      },
+      "attempt_started_at": "2026-12-02T10:00:41.059893Z",
+      "newly_created": true,
+      "post_id": "6b0fec49bdc1303b911a953b",
+      "status": "scheduled",
+      "due_at": "2026-12-02T11:00:00.000Z",
+      "created_at": "2026-12-02T10:00:41.498Z",
+      "external_url": null,
+      "assets": [
+        {
+          "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-02.mp4",
+          "mimeType": "video/mp4"
+        }
+      ],
+      "provider_text": "Woods Run Digest — December 2, 2026\n\nCease Saw follows hardwood mill closures beyond the shutdown; a British Columbia audit examines post-harvest obligations; new research tests soil microbes for forest restoration.\n\nRead the full edition: https://woodsrun.forestenterprise.org/2026/12/02/\n\nDaily forestry & forest-products intelligence from The Forest Business School.\n\nToday's Featured Resource\nTimber Harvesting Economics in Early Commercial Thinning and Group Selection Prescriptions\nhttps://crojfe.com/archive/volume-45-no-2/timber-harvesting-economics-in-early-commercial-thinning-and-group-selection-prescriptions/",
+      "error": null,
+      "schedule_verified": true,
+      "provider_sent": false,
+      "delivery_state": "scheduled",
+      "existing_delivery": true,
+      "public_visibility": "not_independently_verified"
+    }
+  },
+  "checked_at": "2026-12-02T10:00:03.274196Z",
+  "requested_action": "schedule_daily",
+  "requested_channels": [
+    "x",
+    "instagram",
+    "youtube"
+  ],
+  "required_daily_channels": [
+    "x",
+    "instagram",
+    "youtube"
+  ],
+  "daily_target_due_at": "2026-12-02T11:00:00Z",
+  "channel_identity": [
+    {
+      "id": "6ab14319ea19ca0bdea627e2",
+      "name": "Logging Chance",
+      "service": "youtube",
+      "serviceId": "UCq-PscVBAKjmVE39qb2NyCg",
+      "externalLink": "https://www.youtube.com/channel/UCq-PscVBAKjmVE39qb2NyCg",
+      "isDisconnected": false,
+      "isLocked": false,
+      "isQueuePaused": false,
+      "timezone": "America/Denver"
+    },
+    {
+      "id": "6844cc71d6d25b49a1de682e",
+      "name": "northeastforests",
+      "service": "instagram",
+      "serviceId": "17841412643805979",
+      "externalLink": "https://instagram.com/northeastforests",
+      "isDisconnected": false,
+      "isLocked": false,
+      "isQueuePaused": false,
+      "timezone": "America/Denver"
+    },
+    {
+      "id": "6843193ed6d25b49a145ff6e",
+      "name": "ForestBizSchool",
+      "service": "twitter",
+      "serviceId": "1487833905197637637",
+      "externalLink": "https://twitter.com/ForestBizSchool",
+      "isDisconnected": false,
+      "isLocked": false,
+      "isQueuePaused": false,
+      "timezone": "America/Denver"
+    }
+  ],
+  "due_at": "2026-12-02T11:00:00Z",
+  "preflight_by_channel": {
+    "x": {
+      "page": {
+        "url": "https://woodsrun.forestenterprise.org/2026/12/02/",
+        "final_url": "https://woodsrun.forestenterprise.org/2026/12/02/",
+        "http_status": 200,
+        "content_type": "text/html",
+        "content_verified": true
+      },
+      "link_card": {
+        "page_url": "https://woodsrun.forestenterprise.org/2026/12/02/",
+        "image_url": "https://woodsrun.forestenterprise.org/assets/cards/2026-12-02.png",
+        "card": "summary_large_image",
+        "image_bytes": 208375,
+        "metadata_verified": true
+      },
+      "card": {
+        "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/cards/2026-12-02.png",
+        "dimensions": [
+          1200,
+          630
+        ],
+        "bytes": 208375,
+        "public": {
+          "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/cards/2026-12-02.png",
+          "final_url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/cards/2026-12-02.png",
+          "http_status": 200,
+          "content_type": "image/png",
+          "content_verified": true
+        }
+      }
+    },
+    "instagram": {
+      "page": {
+        "url": "https://woodsrun.forestenterprise.org/2026/12/02/",
+        "final_url": "https://woodsrun.forestenterprise.org/2026/12/02/",
+        "http_status": 200,
+        "content_type": "text/html",
+        "content_verified": true
+      },
+      "video": {
+        "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-02.mp4",
+        "dimensions": [
+          [
+            1080,
+            1920
+          ]
+        ],
+        "bytes": 1623636,
+        "public": {
+          "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-02.mp4",
+          "final_url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-02.mp4",
+          "http_status": 200,
+          "content_type": "application/octet-stream",
+          "content_verified": true
+        }
+      }
+    },
+    "youtube": {
+      "page": {
+        "url": "https://woodsrun.forestenterprise.org/2026/12/02/",
+        "final_url": "https://woodsrun.forestenterprise.org/2026/12/02/",
+        "http_status": 200,
+        "content_type": "text/html",
+        "content_verified": true
+      },
+      "video": {
+        "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-02.mp4",
+        "dimensions": [
+          [
+            1080,
+            1920
+          ]
+        ],
+        "bytes": 1623636,
+        "public": {
+          "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-02.mp4",
+          "final_url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-02.mp4",
+          "http_status": 200,
+          "content_type": "application/octet-stream",
+          "content_verified": true
+        }
+      }
+    }
+  },
+  "all_scheduled": true,
+  "daily_idempotent": true,
+  "all_provider_sent": false,
+  "all_public_verified": false,
+  "all_daily_channels_provider_sent": false,
+  "all_daily_channels_scheduled": true,
+  "email_verified": false,
+  "complete": false
+}
