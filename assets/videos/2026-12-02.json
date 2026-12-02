@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-02",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1125,
+  "duration_seconds": 37.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "What happens after a hardwood sawmill closes?",
+      "body": "A new Forest Business School report follows what happens to equipment, mill sites and log markets after hardwood sawmills close. Its case studies track auctioned equipment, sites that become log yards, and the cost to loggers when the next\u2026",
+      "region": "NORTHEAST & MID-ATLANTIC \u2014 FBS Original",
+      "image": null
+    },
+    {
+      "headline": "Interfor audit finds gaps in pile-burning safeguards",
+      "body": "British Columbia\u2019s Forest Practices Board found significant non-compliance with pile-burning fuel-break requirements at Interfor\u2019s Castlegar division on Tree Farm Licence 3. Its December 1 audit reports damage to standing trees in six of 11\u2026",
+      "region": "CANADA \u2014 BRITISH COLUMBIA / DECEMBER 1 AUDIT",
+      "image": null
+    },
+    {
+      "headline": "Soil microbes give replanted conifers an early boost",
+      "body": "Washington State University researchers are testing whether native soil microbial communities can help conifer seedlings establish after wildfire. In 2024, the team collected seedlings and root-zone soil from the Big Hollow Fire area in\u2026",
+      "region": "WASHINGTON \u2014 REFORESTATION RESEARCH / DECEMBER 1 REPORT",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "Timber Harvesting Economics in Early Commercial Thinning and Group Selection Prescriptions",
+    "description": "This coauthored northern Maine field study compares cut-to-length harvesting productivity and stump-to-landing costs under two prescriptions and shows how PATH and machine-rate estimates differ.",
+    "url": "https://crojfe.com/archive/volume-45-no-2/timber-harvesting-economics-in-early-commercial-thinning-and-group-selection-prescriptions/",
+    "kind": "paper"
+  },
+  "publication_attempted": false
+}
