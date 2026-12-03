@@ -3,16 +3,17 @@
   "text": "Repair priorities start with a field inventory: Forest Service crews assessed 384 road-stream crossings in Georgia and South Carolina during fiscal 2026, connecting access needs with aquatic passage.",
   "due_at": "2026-12-03T17:00:00Z",
   "channel_id": "6843193ed6d25b49a145ff6e",
-  "state": "accepted",
+  "state": "sent",
   "attempt_started_at": "2026-12-03T16:50:19.172119Z",
   "post_id": "6b119dcd0d0c71d806758bf6",
   "history_checked": 440,
   "source": "native-daily-striking",
   "email_attempted": false,
   "visual": null,
-  "provider_status": "scheduled",
+  "provider_status": "sent",
   "provider_due_at": "2026-12-03T17:00:00.000Z",
-  "external_url": null,
+  "external_url": "https://x.com/1487833905197637637/status/2128534828177916347",
   "accepted_at": "2026-12-03T16:50:21.552855Z",
-  "schedule_verified": true
+  "schedule_verified": true,
+  "verified_at": "2026-12-03T17:01:38.370435Z"
 }
