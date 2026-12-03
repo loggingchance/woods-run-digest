@@ -1,5 +1,144 @@
 [
   {
+    "date": "2026-12-03",
+    "summary": "UBC tests recyclable boards made from wood waste; Ontario partners seek a route to refinery-ready biocrude; southern forests rank stream crossings for repair.",
+    "socialText": "Wood waste, pressed into a board and recycled again: UBC researchers report a new fibre process. Today’s Woods Run Digest follows the tests, Ontario’s forest-to-refinery plans and practical road-crossing work in the South.",
+    "cardTeaser": "Wood waste gets another turn",
+    "cardSubhead": "UBC tests boards that can be broken down and pressed again",
+    "strikingText": "Repair priorities start with a field inventory: Forest Service crews assessed 384 road-stream crossings in Georgia and South Carolina during fiscal 2026, connecting access needs with aquatic passage.",
+    "xMorningHook": "UBC researchers broke wood-based boards down in water and pressed the recovered fibres into new panels. After ten recycling cycles, the material retained 84% of its original bending strength.",
+    "marketObservations": {
+      "diesel": {
+        "status": "verified",
+        "latest": "US$5.474/gal",
+        "observed": "Week of November 30, 2026; released December 1",
+        "change": [
+          "−US$0.221/gal",
+          "−3.880597%"
+        ],
+        "comparison": "Versus November 23: US$5.695/gal",
+        "detail": "EIA U.S. on-highway diesel; taxes included",
+        "sources": [
+          {
+            "label": "EIA U.S. on-highway diesel; taxes included",
+            "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=EMD_EPD2D_PTE_NUS_DPG"
+          },
+          {
+            "label": "EIA December 1 release",
+            "url": "https://www.eia.gov/petroleum/gasdiesel/"
+          }
+        ]
+      },
+      "lumber_futures": {
+        "status": "verified",
+        "latest": "US$530.00/MBF",
+        "observed": "December 2, 2026 settlement",
+        "change": [
+          "Unavailable"
+        ],
+        "comparison": "November 25 same-contract settlement not independently reverified; checked December 3",
+        "detail": "January 2027 lumber futures (CME LBRF27)",
+        "sources": [
+          {
+            "label": "Investing.com named-contract table",
+            "url": "https://www.investing.com/commodities/lumber-contracts"
+          }
+        ]
+      },
+      "madisons": {
+        "status": "verified",
+        "latest": "US$445.00/MBF",
+        "observed": "Week ending November 27, 2026",
+        "change": [
+          "+US$5.00/MBF",
+          "+1.136% (calculated)"
+        ],
+        "comparison": "Versus week ending November 20: US$440.00/MBF",
+        "detail": "Madison’s weekly lumber index; latest dated publisher report checked December 3",
+        "sources": [
+          {
+            "label": "Madison’s November 27 index",
+            "url": "https://madisonsreport.com/madisons-lumber-prices-index-nov-27-2026-us445-mfbm/"
+          },
+          {
+            "label": "Madison’s latest dated reports",
+            "url": "https://madisonsreport.com/"
+          }
+        ]
+      },
+      "hardwood_ppi": {
+        "status": "verified",
+        "latest": "284.331 index points",
+        "observed": "October 2026; released November 13",
+        "change": [
+          "−1.251 points",
+          "−0.438%"
+        ],
+        "comparison": "Versus September 2026: 285.582",
+        "detail": "BLS WPU0812; 1982=100; not seasonally adjusted",
+        "sources": [
+          {
+            "label": "BLS hardwood lumber PPI via FRED",
+            "url": "https://fred.stlouisfed.org/data/WPU0812"
+          }
+        ]
+      },
+      "housing_starts": {
+        "status": "verified",
+        "latest": "864,000 units (SAAR)",
+        "observed": "October 2026; released November 18",
+        "change": [
+          "+33,000 units (SAAR)",
+          "+4.0%"
+        ],
+        "comparison": "Versus revised September 2026: 831,000",
+        "detail": "Census U.S. single-family starts; annualized estimate",
+        "sources": [
+          {
+            "label": "Census U.S. single-family starts; annualized estimate",
+            "url": "https://www.census.gov/construction/nrc/pdf/newresconst.pdf"
+          }
+        ]
+      },
+      "cad_usd": {
+        "status": "verified",
+        "latest": "C$1.4235 per US$1",
+        "observed": "Daily average, December 2, 2026",
+        "change": [
+          "−C$0.0030 per US$1",
+          "−0.2103049%"
+        ],
+        "comparison": "Versus December 1: C$1.4265 per US$1; Canadian dollar strengthened",
+        "detail": "Bank of Canada; Canadian dollars per U.S. dollar",
+        "sources": [
+          {
+            "label": "Bank of Canada daily averages",
+            "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2026-12-01&end_date=2026-12-02"
+          }
+        ]
+      }
+    },
+    "marketCaveats": [
+      "The October single-family starts monthly change has a published ±9.0-percentage-point 90% confidence interval and is not statistically significant.",
+      "The January 2027 named-contract table verifies the December 2 settlement at US$530.00. The November 25 same-contract settlement was not independently reverified during this run; that comparison is explicitly unavailable.",
+      "Display rounding follows the approved format. Changes are calculated from unrounded observations, so rounded currency levels may look unchanged even when a small movement occurred."
+    ],
+    "featuredResource": {
+      "date": "2026-12-03",
+      "source": "daily-sheet",
+      "item": {
+        "title": "Impacts of Forestry Best Management Practices on Logging Costs and Productivity in the Northeastern USA",
+        "kind": "paper",
+        "description": "This coauthored study uses harvest observations and a contractor survey to examine how best management practices can affect bids, costs and productivity. Michigan Tech provides the abstract and the publisher link.",
+        "source_url": "https://digitalcommons.mtu.edu/michigantech-p/3241/",
+        "url": "https://digitalcommons.mtu.edu/michigantech-p/3241/"
+      },
+      "cached": false
+    },
+    "displayDate": "December 3, 2026",
+    "url": "/2026/12/03/"
+  },
+  {
     "date": "2026-12-02",
     "summary": "Cease Saw follows hardwood mill closures beyond the shutdown; a British Columbia audit examines post-harvest obligations; new research tests soil microbes for forest restoration.",
     "socialText": "What happens after a hardwood sawmill closes? Cease Saw follows the equipment, mill sites and log markets after the shutdown. Read today’s Woods Run Digest.",
