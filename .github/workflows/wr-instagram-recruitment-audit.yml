@@ -32,3 +32,5 @@ jobs:
 # Scheduled fact-card queue reconciliation: 2026-11-18T02:30Z.
 
 # Read-only December 2 and December 4 fact-card slot reconciliation.
+
+# Read-only fact-card queue reconciliation: 2026-12-04.
