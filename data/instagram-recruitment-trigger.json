@@ -1,39 +1,15 @@
 {
-  "action": "audit",
+  "action": "publish",
   "items": [
     {
-      "slot": "2026-12-03",
-      "asset": "assets/instagram-recruitment/2026-12-03-hardwood-marking.jpg",
-      "sha256": "78c44c360436303fd2b47eaa4fd9abcf70f10d7b3726aa731da75e5c6ed86e7e",
-      "caption": "A paint mark is the end of one decision and the start of another.\n\nThe Woods Run Digest brings you forestry and wood-products news. Subscribe free using the link in bio, then confirm your email.\n\n#Forestry #WoodProducts #WoodsRunDigest"
-    },
-    {
-      "slot": "2026-12-08",
-      "asset": "assets/instagram-recruitment/2026-12-08-kiln-mill.jpg",
-      "sha256": "d07a7f5b218c7539dadbc2ef062a320b6df877828ff2bd7caea08ef75f497a4b",
-      "caption": "Drying lumber well starts before the kiln door closes.\n\nThe Woods Run Digest brings you forestry and wood-products news. Subscribe free using the link in bio, then confirm your email.\n\n#Forestry #WoodProducts #WoodsRunDigest"
-    },
-    {
-      "slot": "2026-12-10",
-      "asset": "assets/instagram-recruitment/2026-12-10-snow-bridge.jpg",
-      "sha256": "3f2ef8e66fa3bb98fb6223a3ad9b6fb5c8ef256ea612af8ae00df585b909d543",
-      "caption": "A woods road is only as useful as its crossings.\n\nThe Woods Run Digest brings you forestry and wood-products news. Subscribe free using the link in bio, then confirm your email.\n\n#Forestry #WoodProducts #WoodsRunDigest"
-    },
-    {
-      "slot": "2026-12-15",
-      "asset": "assets/instagram-recruitment/2026-12-15-veneer-wood.jpg",
-      "sha256": "6034ffd7fe2d955a19e9e68a6bf070ae7216f780b007836f406d06055303bc86",
-      "caption": "Follow the grain from the woods to the mill.\n\nThe Woods Run Digest brings you forestry and wood-products news. Subscribe free using the link in bio, then confirm your email.\n\n#Forestry #WoodProducts #WoodsRunDigest"
-    },
-    {
-      "slot": "2026-12-02",
+      "slot": "2026-12-04",
       "campaign": "facts",
-      "asset": "assets/instagram-recruitment/2026-12-02-haines-forest-plan.jpg",
-      "sha256": "c8ec448abe17d6528483eb51576eef46fb6e94831a94bbb1c33ef7d901489720",
-      "caption": "The Woods Run Digest. Alaska’s updated Haines forest plan and land classification order cover about 280,000 acres.\n\nThat’s the planning area, not the acreage opened for timber harvest. From the November 26 edition.\n\nWoods Run Digest subscribers already knew that.\n\nSubscribe free • Link in bio.\n\n#Forestry #WoodProducts #WoodsRunDigest",
-      "fact": "Alaska’s updated Haines forest plan and land classification order cover about 280,000 acres.",
-      "source_issue": "https://woodsrun.forestenterprise.org/2026/11/26/",
-      "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225974"
+      "asset": "assets/instagram-recruitment/2026-12-04-wood-waste-recycling.jpg",
+      "sha256": "11895867a522425c672ec2a975e3b0dec0b398b11d95b560af3111a754e0d7b2",
+      "caption": "The Woods Run Digest. In lab tests, a board made from wood waste kept 84% of its bending strength after ten recycling cycles.\n\nUniversity of British Columbia researchers recovered the wood fibres in water and pressed them into new boards. From the December 3 edition.\n\nWoods Run Digest subscribers already knew that.\n\nSubscribe free • Link in bio.\n#Forestry #WoodProducts #WoodsRunDigest",
+      "fact": "In lab tests, a board made from wood waste kept 84% of its bending strength after ten recycling cycles.",
+      "source_issue": "https://woodsrun.forestenterprise.org/2026/12/03/",
+      "source_url": "https://forestry.ubc.ca/news/turning-wood-waste-into-recyclable-structural-boards/"
     }
   ]
 }
