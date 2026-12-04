@@ -1,0 +1,19 @@
+{
+  "slot": "2026-12-04",
+  "request": {
+    "slot": "2026-12-04",
+    "campaign": "facts",
+    "asset": "assets/instagram-recruitment/2026-12-04-wood-waste-recycling.jpg",
+    "sha256": "11895867a522425c672ec2a975e3b0dec0b398b11d95b560af3111a754e0d7b2",
+    "caption": "The Woods Run Digest. In lab tests, a board made from wood waste kept 84% of its bending strength after ten recycling cycles.\n\nUniversity of British Columbia researchers recovered the wood fibres in water and pressed them into new boards. From the December 3 edition.\n\nWoods Run Digest subscribers already knew that.\n\nSubscribe free • Link in bio.\n#Forestry #WoodProducts #WoodsRunDigest",
+    "fact": "In lab tests, a board made from wood waste kept 84% of its bending strength after ten recycling cycles.",
+    "source_issue": "https://woodsrun.forestenterprise.org/2026/12/03/",
+    "source_url": "https://forestry.ubc.ca/news/turning-wood-waste-into-recyclable-structural-boards/"
+  },
+  "duplicate_search": {
+    "complete": true,
+    "posts_checked": 360
+  },
+  "checked_at": "2026-12-04T02:23:28.259656+00:00",
+  "attempt_started_at": "2026-12-04T02:23:28.551613+00:00"
+}
