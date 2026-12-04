@@ -1,5 +1,163 @@
 [
   {
+    "date": "2026-12-04",
+    "summary": "Carbon capture begins at Québec’s Wayagamack mill; new western silviculture guidance plans the work after thinning.",
+    "socialText": "Carbon capture is running inside Québec’s Wayagamack paper mill. Today’s Woods Run Digest follows the demonstration and new guidance for the work after western forest thinning.",
+    "cardTeaser": "Carbon capture goes to work",
+    "cardSubhead": "A demonstration starts inside Québec’s Wayagamack paper mill",
+    "strikingText": "In western frequent-fire forests, young trees can become ladder fuels beneath older trees. New guidance puts regeneration in openings and follows thinning into the next entry, when shrubs and woody fuels return.",
+    "xMorningHook": "At Québec’s Wayagamack paper mill, a carbon-capture demonstration is operating during normal production. Its captured gas is intended for use in papermaking.",
+    "marketObservations": {
+      "diesel": {
+        "status": "verified",
+        "latest": "US$5.474/gal",
+        "observed": "Week of November 30, 2026; released December 1",
+        "change": [
+          "−US$0.221/gal",
+          "−3.880597%"
+        ],
+        "comparison": "Versus November 23: US$5.695/gal",
+        "detail": "EIA U.S. on-highway diesel; taxes included",
+        "sources": [
+          {
+            "label": "EIA U.S. on-highway diesel; taxes included",
+            "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=EMD_EPD2D_PTE_NUS_DPG"
+          },
+          {
+            "label": "EIA December 1 release",
+            "url": "https://www.eia.gov/petroleum/gasdiesel/"
+          }
+        ]
+      },
+      "lumber_futures": {
+        "status": "verified",
+        "latest": "US$533.00/MBF",
+        "observed": "December 3, 2026 settlement",
+        "change": [
+          "Unavailable"
+        ],
+        "comparison": "Prior-week same-contract settlement unavailable; checked December 4",
+        "detail": "January 2027 lumber futures (CME LBRF27)",
+        "sources": [
+          {
+            "label": "Investing.com named-contract table",
+            "url": "https://www.investing.com/commodities/lumber-contracts"
+          }
+        ]
+      },
+      "madisons": {
+        "status": "verified",
+        "latest": "US$445.00/MBF",
+        "observed": "Week ending November 27, 2026",
+        "change": [
+          "+US$5.00/MBF",
+          "+1.136% (calculated)"
+        ],
+        "comparison": "Versus week ending November 20: US$440.00/MBF",
+        "detail": "Madison’s weekly lumber index; latest dated publisher report checked December 4",
+        "sources": [
+          {
+            "label": "Madison’s November 27 index",
+            "url": "https://madisonsreport.com/madisons-lumber-prices-index-nov-27-2026-us445-mfbm/"
+          },
+          {
+            "label": "Madison’s latest dated reports",
+            "url": "https://madisonsreport.com/"
+          }
+        ]
+      },
+      "hardwood_ppi": {
+        "status": "verified",
+        "latest": "284.331 index points",
+        "observed": "October 2026; released November 13",
+        "change": [
+          "−1.251 points",
+          "−0.438%"
+        ],
+        "comparison": "Versus September 2026: 285.582",
+        "detail": "BLS WPU0812; 1982=100; not seasonally adjusted",
+        "sources": [
+          {
+            "label": "BLS hardwood lumber PPI via FRED",
+            "url": "https://fred.stlouisfed.org/data/WPU0812"
+          }
+        ]
+      },
+      "housing_starts": {
+        "status": "verified",
+        "latest": "864,000 units (SAAR)",
+        "observed": "October 2026; released November 18",
+        "change": [
+          "+33,000 units (SAAR)",
+          "+4.0%"
+        ],
+        "comparison": "Versus revised September 2026: 831,000",
+        "detail": "Census U.S. single-family starts; annualized estimate",
+        "sources": [
+          {
+            "label": "Census U.S. single-family starts; annualized estimate",
+            "url": "https://www.census.gov/construction/nrc/pdf/newresconst.pdf"
+          }
+        ]
+      },
+      "cad_usd": {
+        "status": "verified",
+        "latest": "C$1.4266 per US$1",
+        "observed": "Daily average, December 3, 2026",
+        "change": [
+          "+C$0.0031 per US$1",
+          "+0.2177731%"
+        ],
+        "comparison": "Versus December 2: C$1.4235 per US$1; Canadian dollar weakened",
+        "detail": "Bank of Canada; Canadian dollars per U.S. dollar",
+        "sources": [
+          {
+            "label": "Bank of Canada daily averages",
+            "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2026-12-02&end_date=2026-12-03"
+          }
+        ]
+      }
+    },
+    "marketCaveats": [
+      "The October single-family starts monthly change has a published ±9.0-percentage-point 90% confidence interval and is not statistically significant.",
+      "The January 2027 named-contract table verifies the December 3 settlement at US$533.00. A comparable prior-week same-contract settlement was not independently verified during this run; that comparison is explicitly unavailable.",
+      "Display rounding follows the approved format. Changes are calculated from unrounded observations, so rounded currency levels may look unchanged even when a small movement occurred."
+    ],
+    "editorialWatch": {
+      "kind": "trade_policy",
+      "items": [
+        {
+          "text": "The International Trade Commission’s December 2 notice opens the final phase of its China wooden-fence-components injury investigations. The commission found a reasonable indication of injury from allegedly dumped and subsidized imports. Commerce’s investigations continue; this is not a final duty order. The new notice also explains that parties already entered in the preliminary phase need not file a separate final-phase appearance.",
+          "sources": [
+            {
+              "label": "ITC: December2 determination and finalphase notice",
+              "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-02/pdf/2026-24415.pdf"
+            },
+            {
+              "label": "ITC: November20 preliminaryinjury vote",
+              "url": "https://www.usitc.gov/press_room/news_release/2026/er1120_69541.htm"
+            }
+          ],
+          "verified_on": "2026-12-04"
+        }
+      ]
+    },
+    "featuredResource": {
+      "date": "2026-12-04",
+      "source": "daily-sheet",
+      "item": {
+        "title": "Woods to Wheels: Every Gallon Counts",
+        "kind": "website",
+        "description": "This Forest Business School research site brings together evidence on fuel use in timber harvesting and log trucking, regional comparisons, linked studies and fuel-and-cost calculators. Its public research notebook helps readers explore questions for their organization or region.",
+        "source_url": "https://fuel.vtfbs.com/",
+        "url": "https://fuel.vtfbs.com/"
+      },
+      "cached": false
+    },
+    "displayDate": "December 4, 2026",
+    "url": "/2026/12/04/"
+  },
+  {
     "date": "2026-12-03",
     "summary": "UBC tests recyclable boards made from wood waste; Ontario partners seek a route to refinery-ready biocrude; southern forests rank stream crossings for repair.",
     "socialText": "Wood waste, pressed into a board and recycled again: UBC researchers report a new fibre process. Today’s Woods Run Digest follows the tests, Ontario’s forest-to-refinery plans and practical road-crossing work in the South.",
