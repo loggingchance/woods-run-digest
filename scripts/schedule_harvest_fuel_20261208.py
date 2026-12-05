@@ -12,7 +12,7 @@ DUE = '2026-12-08T14:00:00Z'
 ASSET = 'assets/promos/2026-12-08-harvest-fuel.jpg'
 X = 'USDA wants harvest fuel data by Dec. 10. This is a request for industry evidence, not an application deadline. Timber eligibility is still open. Woods to Wheels separates fuel in the woods from trucking.\n\nhttps://fuel.vtfbs.com/\nhttps://www.fsa.usda.gov/hfr'
 IG = 'USDA wants harvest fuel data by Dec. 10. The Farm Service Agency is asking for representative on-farm equipment fuel use per treated acre, by harvest practice, with road trucking reported separately.\n\nThis is a request for industry evidence, not an application deadline. USDA has not announced whether timber qualifies.\n\nThe Forest Business School’s Woods to Wheels briefing separates harvesting from road haul and links to regional field studies: fuel.vtfbs.com\n\nOfficial instructions: fsa.usda.gov/hfr'
-TARGETS = [('twitter','ForestBizSchool',X),('instagram','northeastforests',IG)]
+TARGETS = [('instagram','northeastforests',IG)] # X already verified; do not touch.
 RECEIPT = Path('harvest-fuel-buffer-receipt.json')
 MARK = 'USDA wants harvest fuel data by Dec. 10.'
 
@@ -54,7 +54,7 @@ def main():
                          'saveToDraft':False,'needsApproval':False}
                 if service=='instagram':
                     payload['assets']=[{'image':{'url':url}}]
-                    payload['metadata']={'instagram':{'type':'post'}}
+                    payload['metadata']={'instagram':{'type':'post','shouldShareToFeed':True}}
                 q=('mutation M($input: CreatePostInput!) { createPost(input:$input) { '
                    '... on PostActionSuccess { post { '+b.POST_FIELDS+' } } ... on MutationError { message } } }')
                 result=b.gql(q,{'input':payload}).get('createPost',{})

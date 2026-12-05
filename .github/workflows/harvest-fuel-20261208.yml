@@ -1,4 +1,4 @@
-name: Queue Dec 8 standalone Harvest Fuel posts
+name: Queue Dec 8 Harvest Fuel Instagram follow-up
 on:
   push:
     branches: [main]
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify and schedule only the authorized two posts
+      - name: Verify and schedule only Instagram after schema rejection
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: python scripts/schedule_harvest_fuel_20261208.py
