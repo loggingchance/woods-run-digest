@@ -3,16 +3,17 @@
   "text": "At Ryan Mingarelli’s Charlestown job, the forwarder left separate piles for sawlogs, pulpwood and firewood. Timber mats kept trucks off soft ground. The landing was arranged around the next operator: the trucker.",
   "due_at": "2026-12-05T17:00:00Z",
   "channel_id": "6843193ed6d25b49a145ff6e",
-  "state": "accepted",
+  "state": "sent",
   "attempt_started_at": "2026-12-05T16:43:37.695635Z",
   "post_id": "6b143f3b6eec0b01ffb7a728",
   "history_checked": 447,
   "source": "native-daily-striking",
   "email_attempted": false,
   "visual": null,
-  "provider_status": "scheduled",
+  "provider_status": "sent",
   "provider_due_at": "2026-12-05T17:00:00.000Z",
-  "external_url": null,
+  "external_url": "https://x.com/1487833905197637637/status/2129259605842620613",
   "accepted_at": "2026-12-05T16:43:39.661852Z",
-  "schedule_verified": true
+  "schedule_verified": true,
+  "verified_at": "2026-12-05T17:01:37.466438Z"
 }
