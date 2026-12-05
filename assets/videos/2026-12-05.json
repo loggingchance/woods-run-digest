@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-05",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 915,
+  "duration_seconds": 30.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "NorSask upgrades target more value from economy boards",
+      "body": "CANADA \u2014 SASKATCHEWAN / DECEMBER 4 INVESTMENT ANNOUNCEMENT",
+      "region": "WOODS RUN",
+      "image": null
+    },
+    {
+      "headline": "Berea harvests affected white oak as researchers investigate decay",
+      "body": "U.S. \u2014 KENTUCKY / DECEMBER 4 FIELD REPORT",
+      "region": "WOODS RUN",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "Adirondack Forest Owner\u2019s Manual",
+    "description": "Steve Bick\u2019s 2007 manual introduces practical forest ownership decisions, from management plans and timber sales to land valuation and conservation easements. Verify current requirements separately.",
+    "url": "https://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/Adirondack%20Forest%20Owner%27s%20Manual-0001.pdf",
+    "kind": "book"
+  },
+  "publication_attempted": false
+}

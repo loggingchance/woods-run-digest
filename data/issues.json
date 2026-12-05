@@ -1,5 +1,44 @@
 [
   {
+    "date": "2026-12-05",
+    "summary": "NorSask plans to recover more value from economy boards; a Kentucky white-oak harvest proceeds alongside research into decay.",
+    "socialText": "NorSask’s new equipment funding targets higher-grade products from economy boards. Saturday’s Woods Run Digest also follows a Kentucky white-oak harvest and the research into what is damaging the trees.",
+    "cardTeaser": "More value from economy boards",
+    "cardSubhead": "NorSask plans sawmill upgrades and a route toward mass timber",
+    "xMorningHook": "NorSask’s planned upgrades include remanufacturing 2-by-6 economy boards into higher-grade products. The funding announcement includes conditional support; no added output has been reported.",
+    "strikingText": "At Ryan Mingarelli’s Charlestown job, the forwarder left separate piles for sawlogs, pulpwood and firewood. Timber mats kept trucks off soft ground. The landing was arranged around the next operator: the trucker.",
+    "strikingSkip": false,
+    "strikingSource": "weekend_feature",
+    "weekendFeature": {
+      "kind": "profile",
+      "topic_id": "ryan-mingarelli-2026-12-05",
+      "title": "Ryan Mingarelli keeps the landing ready for the trucker",
+      "summary": "Ryan Mingarelli runs a cut-to-length logging business in Sutton, New Hampshire, with one employee. The New Hampshire Timberland Owners Association’s committee describes an operator who went out on his own in 2011 and works largely through consulting foresters.\n\nAt a Charlestown job, the committee found timber mats in the landing to keep trucks from sinking and carrying mud onto the town road. The forwarder left separate piles of sawlogs, hardwood and softwood pulpwood, and firewood so truckers could load quickly. Tops protected travel routes in the woods.\n\nThose are the committee’s field observations, reported in the association’s November 3 announcement of its 2027 Outstanding Logger award. The landing arrangements connect the two-person harvesting crew with the trucker who moves each product to market.",
+      "sources": [
+        {
+          "label": "New Hampshire Timberland Owners Association: committee’s account",
+          "url": "https://nhtoa.org/2027-outstanding-logger-ryan-mingarelli/"
+        }
+      ],
+      "striking_text": "At Ryan Mingarelli’s Charlestown job, the forwarder left separate piles for sawlogs, pulpwood and firewood. Timber mats kept trucks off soft ground. The landing was arranged around the next operator: the trucker."
+    },
+    "weekendFeatureStatus": "approved",
+    "featuredResource": {
+      "date": "2026-12-05",
+      "source": "daily-sheet",
+      "item": {
+        "title": "Adirondack Forest Owner’s Manual",
+        "kind": "book",
+        "description": "Steve Bick’s 2007 manual introduces practical forest ownership decisions, from management plans and timber sales to land valuation and conservation easements. Verify current requirements separately.",
+        "source_url": "https://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/Adirondack%20Forest%20Owner%27s%20Manual-0001.pdf",
+        "url": "https://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/Adirondack%20Forest%20Owner%27s%20Manual-0001.pdf"
+      },
+      "cached": false
+    },
+    "displayDate": "December 5, 2026",
+    "url": "/2026/12/05/"
+  },
+  {
     "date": "2026-12-04",
     "summary": "Carbon capture begins at Québec’s Wayagamack mill; new western silviculture guidance plans the work after thinning.",
     "socialText": "Carbon capture is running inside Québec’s Wayagamack paper mill. Today’s Woods Run Digest follows the demonstration and new guidance for the work after western forest thinning.",
