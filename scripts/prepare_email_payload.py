@@ -138,6 +138,34 @@ def newsletter_service_panel(article, day):
     return panel
 
 
+def wet_woods_christmas_panel(article, day):
+    panels = article.select('section.wet-woods-christmas')
+    if not panels:
+        return None
+    dates = {f'2026-12-{n:02}' for n in (6,8,10,13,15,17,20,22,24)}
+    if len(panels) != 1 or day not in dates:
+        raise ValueError('Unexpected Wet Woods Christmas placement')
+    panel = panels[0]
+    images = panel.find_all('img')
+    anchors = panel.find_all('a')
+    if (panel.get('data-ad-date') != day or len(images) != 1 or
+            images[0].get('src') != SITE + '/assets/wet-woods-christmas/' + day + '.jpg' or
+            not images[0].get('alt') or
+            [a.get('href') for a in anchors] != ['https://a.co/d/0g0a51td', 'https://wetwoods.xyz/'] or
+            not panel.select_one('table#wet-woods-christmas-ad')):
+        raise ValueError('Invalid Wet Woods Christmas painting or book links')
+    allowed = {
+        'table': {'id','data-ad','width','cellpadding','cellspacing','border','role','style'},
+        'tr': set(), 'td': {'style'}, 'img': {'src','width','height','border','alt','style'},
+        'p': {'style'}, 'h2': {'style'}, 'i': set(), 'a': {'href','style'},
+    }
+    for node in panel.find_all(True):
+        if (node.name not in allowed or node.attrs.keys() - allowed[node.name] or
+                re.search(r'url\s*\(|expression\s*\(|@|\\', node.get('style',''), re.I)):
+            raise ValueError('Unsupported Wet Woods Christmas markup')
+    return panel
+
+
 def compile_payload(page: str, issue: dict) -> dict:
     soup=BeautifulSoup(page,'html.parser')
     article=soup.select_one('article.edition-wrap')
@@ -159,6 +187,7 @@ def compile_payload(page: str, issue: dict) -> dict:
         service_footer.decompose()
     sponsor = validate_sponsor(article, issue['date'])
     service_panel = newsletter_service_panel(article, issue['date'])
+    wet_ad = wet_woods_christmas_panel(article, issue['date'])
     # Approved cards retain the sharing section immediately after the card.
     for element in article.select('nav, .edition-nav' if sponsor or service_panel else 'nav, .edition-nav, .growth-strip'):
         element.decompose()
@@ -172,6 +201,15 @@ def compile_payload(page: str, issue: dict) -> dict:
             urls.update(a['href'] for a in sponsor.find_all('a', href=True))
             urls.update(i['src'] for i in sponsor.find_all('img', src=True))
             continue
+        if node is wet_ad:
+            body.append(str(wet_ad))
+            lines = [part.get_text(' ', strip=True) for part in wet_ad.select('p,h2,a[href]')]
+            links = [normalize_url(a['href']) for a in wet_ad.find_all('a', href=True)]
+            plain.extend(lines + links)
+            source_paragraphs.extend(lines)
+            urls.update(links)
+            urls.update(i['src'] for i in wet_ad.find_all('img', src=True))
+            continue
         if node is service_panel:
             body.append(str(service_panel))
             lines = [part.get_text(' ', strip=True) for part in service_panel.select('p,h2,a[href]')]
@@ -180,7 +218,7 @@ def compile_payload(page: str, issue: dict) -> dict:
             source_paragraphs.extend(lines)
             urls.update(links)
             continue
-        if node.name == 'section' or node.find_parent('section', class_=('brandx-sponsor', 'newsletter-service-ad')):
+        if node.name == 'section' or node.find_parent('section', class_=('brandx-sponsor', 'newsletter-service-ad', 'wet-woods-christmas')):
             continue
         if node.name == 'div' and not ((sponsor or service_panel) and 'growth-actions' in node.get('class', [])):
             continue
