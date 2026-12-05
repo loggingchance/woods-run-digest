@@ -59,6 +59,33 @@ class EditorialHandoffTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(page, issue)
 
+    def test_complete_weekend_profile_counts_as_canonical_story_content(self):
+        issue = {'date': '2026-12-05', 'displayDate': 'December 5, 2026',
+                 'url': '/2026/12/05/', 'summary': 'summary', 'socialText': 'social',
+                 'cardTeaser': 'teaser', 'cardSubhead': 'subhead', 'strikingText': 'observation',
+                 'featuredResource': {
+                     'date': '2026-12-05', 'source': 'daily-sheet', 'cached': False,
+                     'item': {'title': 'Adirondack Forest Owner’s Manual', 'kind': 'book',
+                              'description': 'A useful guide for forest owners.',
+                              'source_url': 'https://example.org/manual.pdf',
+                              'url': 'https://example.org/manual.pdf'}}}
+        page = (
+            '<article class="edition-wrap"><h1>December 5, 2026</h1>'
+            '<section class="issue-section"><article class="story"><h3>Lead</h3>'
+            '<p>One.</p><p>Two.</p><p><a href="https://example.org/lead">Source</a></p>'
+            '</article></section>'
+            '<section class="issue-section weekend-feature"><h2>Forestry &amp; Wood Products Profile</h2>'
+            '<h3>Profile</h3><p>One.</p><p>Two.</p><p>Three.</p></section>'
+            '<section class="issue-section"><h2>Under the Radar</h2>'
+            '<article class="story"><h3>Under</h3><p>One.</p><p>Two.</p>'
+            '<p><a href="https://example.org/under">Source</a></p></article></section>'
+            '<section class="wet-woods-box"><h2>Today\'s Featured Resource</h2>'
+            '<h3>Adirondack Forest Owner’s Manual</h3>'
+            '<p>A useful guide for forest owners.</p>'
+            '<p><a href="https://example.org/manual.pdf">Explore</a></p></section>'
+            '</article>')
+        validate(page, issue)
+
     def test_missing_official_artwork_is_fatal(self):
         original = generate_social_cards.ART_FILE
         try:
