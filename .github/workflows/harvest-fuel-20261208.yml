@@ -1,0 +1,31 @@
+name: Queue Dec 8 standalone Harvest Fuel posts
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/harvest-fuel-20261208.yml'
+permissions:
+  contents: read
+concurrency:
+  group: harvest-fuel-20261208-once
+  cancel-in-progress: false
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify and schedule only the authorized two posts
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python scripts/schedule_harvest_fuel_20261208.py
+      - name: Retain per-channel receipts even on partial failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harvest-fuel-buffer-receipt
+          path: harvest-fuel-buffer-receipt.json
+          if-no-files-found: warn
