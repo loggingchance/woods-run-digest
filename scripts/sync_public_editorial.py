@@ -70,7 +70,14 @@ def validate(page, issue):
     validate_sponsor(article, issue['date'])
     if issue['date'] >= RESOURCE_START:
         validate_feature(article, issue)
-    if len(article.find_all('p')) < 10 or len(article.select('article.story')) < 3:
+    # Weekend profile editions place one substantive profile in a dedicated
+    # section instead of wrapping it as article.story. Count that canonical
+    # feature alongside the two ordinary stories without weakening weekday checks.
+    stories = article.select('article.story')
+    weekend_features = article.select('section.weekend-feature')
+    profile_weekend = day.weekday() >= 5 and len(weekend_features) == 1
+    minimum_stories = 2 if profile_weekend else 3
+    if len(article.find_all('p')) < 10 or len(stories) < minimum_stories:
         raise ValueError('Canonical edition is incomplete')
     return article
 
