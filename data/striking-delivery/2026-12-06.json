@@ -3,11 +3,16 @@
   "text": "Ernie Evernden’s hockey-stick patent specified three pieces joined at a double-ended wedge, eliminating the bending step. A hockey stick’s turn became a joint to make, rather than a blank to bend.",
   "due_at": "2026-12-06T17:00:00Z",
   "channel_id": "6843193ed6d25b49a145ff6e",
-  "state": "attempt_started",
+  "state": "accepted",
   "attempt_started_at": "2026-12-06T16:47:05.767972Z",
-  "post_id": null,
+  "post_id": "6b15918b0b3f568c37bd298f",
   "history_checked": 451,
   "source": "native-daily-striking",
   "email_attempted": false,
-  "visual": null
+  "visual": null,
+  "provider_status": "scheduled",
+  "provider_due_at": "2026-12-06T17:00:00.000Z",
+  "external_url": null,
+  "accepted_at": "2026-12-06T16:47:07.455013Z",
+  "schedule_verified": true
 }
