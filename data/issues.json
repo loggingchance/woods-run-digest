@@ -1,5 +1,48 @@
 [
   {
+    "summary": "Weyerhaeuser links reduced mill output with Pacific Northwest harvest adjustments; new Canadian sawmill figures separate production from shipments; Ernie Evernden’s hockey-stick design gets its due.",
+    "socialText": "Weyerhaeuser is trimming fourth-quarter mill output and adjusting the Pacific Northwest harvest feeding it. Today’s Woods Run Digest also reads Canada’s newest sawmill figures and credits the designer behind a Rocket Richard stick.",
+    "cardTeaser": "When mills slow, the woods feel it",
+    "cardSubhead": "Weyerhaeuser adjusts output and Pacific Northwest harvest plans",
+    "date": "2026-12-06",
+    "strikingText": "Ernie Evernden’s hockey-stick patent specified three pieces joined at a double-ended wedge, eliminating the bending step. A hockey stick’s turn became a joint to make, rather than a blank to bend.",
+    "xMorningHook": "Weyerhaeuser expects fourth-quarter wood-products output 5–10% below its initial plan—and is adjusting Pacific Northwest harvest volumes to match reduced mill operations.",
+    "strikingSkip": false,
+    "strikingSource": "weekend_feature",
+    "weekendFeature": {
+      "kind": "human_interest",
+      "topic_id": "rock-elm-and-the-rocket-2026-12-06",
+      "title": "Rock Elm and the Rocket",
+      "summary": "Ernie Evernden put his name on a stick Maurice “Rocket” Richard used. Richard covered it with tape. The Montreal-area machinist’s real signature was at the heel: a double-ended wedge joining a separate shaft and blade so makers could skip bending a one-piece blank. Evernden filed for a U.S. patent in 1934 and received it the following year. Dave Stubbs identifies the C.C.M. stick in the dressing-room photo as Wisconsin rock elm.",
+      "sources": [
+        {
+          "label": "Read Dave Stubbs’s story at NHL.com",
+          "url": "https://www.nhl.com/news/montreal-canadiens-legend-maurice-richard-assisted-by-unheralded-stick-maker"
+        },
+        {
+          "label": "See Evernden’s patent drawing",
+          "url": "https://patentimages.storage.googleapis.com/3c/c2/a7/40270a1cd6c2c7/US2023728.pdf"
+        }
+      ],
+      "striking_text": "Ernie Evernden’s hockey-stick patent specified three pieces joined at a double-ended wedge, eliminating the bending step. A hockey stick’s turn became a joint to make, rather than a blank to bend."
+    },
+    "weekendFeatureStatus": "approved",
+    "featuredResource": {
+      "date": "2026-12-06",
+      "source": "daily-sheet",
+      "item": {
+        "title": "Can a Minimalist Entrepreneur Work in the Woods?",
+        "kind": "article",
+        "description": "Steve Bick’s Northern Logger article applies small-business ideas about customer needs, cash flow and manageable growth to people working in forestry and wood products.",
+        "source_url": "https://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/Minimalist%20Entrepreneurs%20in%20the%20Woods.pdf",
+        "url": "https://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/Minimalist%20Entrepreneurs%20in%20the%20Woods.pdf"
+      },
+      "cached": false
+    },
+    "displayDate": "December 6, 2026",
+    "url": "/2026/12/06/"
+  },
+  {
     "date": "2026-12-05",
     "summary": "NorSask plans to recover more value from economy boards; a Kentucky white-oak harvest proceeds alongside research into decay.",
     "socialText": "NorSask’s new equipment funding targets higher-grade products from economy boards. Saturday’s Woods Run Digest also follows a Kentucky white-oak harvest and the research into what is damaging the trees.",
