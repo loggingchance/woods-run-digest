@@ -4,16 +4,16 @@
   "channels": {
     "x": {
       "format": "morning_x_thread_trial",
-      "thread_config_verified": false,
+      "thread_config_verified": true,
       "provider_sent": false,
-      "existing_delivery": false,
-      "schedule_verified": false,
+      "existing_delivery": true,
+      "schedule_verified": true,
       "public_visibility": "not_independently_verified",
       "duplicate_search": {
         "complete": true,
         "posts_checked": 453
       },
-      "attempt_started_at": "2026-12-07T09:50:34.456101Z",
+      "attempt_started_at": "2026-12-07T12:01:05.019053Z",
       "expected_thread": [
         {
           "text": "A Québec sawmill raised its debarker ring speed from 330 to 370 rpm with a cooling retrofit. The installation took one weekend, its director says."
@@ -22,7 +22,18 @@
           "text": "Today’s Woods Run Digest: https://woodsrun.forestenterprise.org/2026/12/07/"
         }
       ],
-      "error": "Previous submission outcome unresolved; no automatic duplicate retry"
+      "error": null,
+      "original_x_attempt_started_at": "2026-12-07T09:50:34.456101Z",
+      "x_recovery_started_at": "2026-12-07T12:01:05.019032Z",
+      "newly_created": true,
+      "post_id": "6b16a0011dc6df33c0571a5f",
+      "status": "scheduled",
+      "due_at": "2026-12-07T12:04:00.000Z",
+      "created_at": "2026-12-07T12:01:05.535Z",
+      "external_url": null,
+      "assets": [],
+      "provider_text": "A Québec sawmill raised its debarker ring speed from 330 to 370 rpm with a cooling retrofit. The installation took one weekend, its director says.",
+      "delivery_state": "scheduled"
     },
     "instagram": {
       "schedule_verified": true,
@@ -77,12 +88,10 @@
       "public_visibility": "not_independently_verified"
     }
   },
-  "checked_at": "2026-12-07T09:52:43.019501Z",
+  "checked_at": "2026-12-07T12:00:53.763981Z",
   "requested_action": "schedule_daily",
   "requested_channels": [
-    "x",
-    "instagram",
-    "youtube"
+    "x"
   ],
   "required_daily_channels": [
     "x",
@@ -125,7 +134,7 @@
       "timezone": "America/Denver"
     }
   ],
-  "due_at": "2026-12-07T11:00:00Z",
+  "due_at": "2026-12-07T12:04:00.000Z",
   "preflight_by_channel": {
     "x": {
       "page": {
@@ -211,8 +220,8 @@
       }
     }
   },
-  "all_scheduled": false,
-  "daily_idempotent": false,
+  "all_scheduled": true,
+  "daily_idempotent": true,
   "all_provider_sent": false,
   "all_public_verified": false,
   "all_daily_channels_provider_sent": false,
