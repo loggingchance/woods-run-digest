@@ -7,6 +7,9 @@
   "sha256": "2020786251e24148417df8a1942effe5279b30e9b00a1ec97ddb185b46677ab8",
   "history_checked": 455,
   "attempt_started_at": "2026-12-07T13:55:33.138547+00:00",
-  "state": "accepted",
-  "post_id": "6b16badb9ebe2030043c5990"
+  "state": "not_sent",
+  "post_id": "6b16badb9ebe2030043c5990",
+  "thread_config_verified": true,
+  "image_verified": true,
+  "provider_status": "error"
 }
