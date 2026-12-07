@@ -1,0 +1,27 @@
+name: Publish updated Quebec sawmill map on X
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/x-eastern-sawmills-retry-20261207.yml']
+permissions:
+  contents: write
+concurrency:
+  group: wrd-x-eastern-sawmills-retry-20261207
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Configure durable receipt author
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Verify account, submit once, and confirm publication
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python3 scripts/x_eastern_sawmills_retry_20261207.py
