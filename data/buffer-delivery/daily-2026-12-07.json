@@ -22,7 +22,7 @@
           "text": "Today’s Woods Run Digest: https://woodsrun.forestenterprise.org/2026/12/07/"
         }
       ],
-      "error": "Buffer request failed; see preceding provider error"
+      "error": "Previous submission outcome unresolved; no automatic duplicate retry"
     },
     "instagram": {
       "schedule_verified": true,
@@ -32,7 +32,7 @@
       "delivery_state": "scheduled",
       "duplicate_search": {
         "complete": true,
-        "posts_checked": 365
+        "posts_checked": 366
       },
       "attempt_started_at": "2026-12-07T09:50:36.234013Z",
       "newly_created": true,
@@ -53,7 +53,7 @@
     "youtube": {
       "duplicate_search": {
         "complete": true,
-        "posts_checked": 134
+        "posts_checked": 135
       },
       "attempt_started_at": "2026-12-07T09:50:37.530189Z",
       "newly_created": true,
@@ -77,7 +77,7 @@
       "public_visibility": "not_independently_verified"
     }
   },
-  "checked_at": "2026-12-07T09:50:31.989227Z",
+  "checked_at": "2026-12-07T09:52:43.019501Z",
   "requested_action": "schedule_daily",
   "requested_channels": [
     "x",
