@@ -3,9 +3,11 @@
   "channel": "6843193ed6d25b49a145ff6e",
   "caption": "In 1933, Canadian painter Emily Carr bought a caravan she called “the Elephant” so she could live and paint in the woods near Victoria, British Columbia.",
   "source_reply": "https://artbooks.artcanada.com/emily-carr/style-and-technique",
-  "state": "accepted",
+  "state": "sent",
   "attempt_started": "2026-12-07T14:50:32.369220Z",
   "post_id": "6b16c7ba61e966098b025ecc",
   "provider_status": "sent",
-  "thread_verified": true
+  "thread_verified": true,
+  "external_url": "https://twitter.com/ForestBizSchool/status/2129951710621700426",
+  "sent_at": "2026-12-07T14:50:35.458Z"
 }
