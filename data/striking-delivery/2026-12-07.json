@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-07",
+  "text": "A rescue balloon can mark a place without calling for help. In an Austrian AirMarker drill, rescuers were already alerted by phone before wind pushed the balloon into the trees; it remained partly visible from below.",
+  "due_at": "2026-12-07T17:00:00Z",
+  "channel_id": "6843193ed6d25b49a145ff6e",
+  "state": "attempt_started",
+  "attempt_started_at": "2026-12-07T12:38:09.648817Z",
+  "post_id": null,
+  "history_checked": 454,
+  "source": "native-daily-striking",
+  "email_attempted": false,
+  "visual": null,
+  "expected_thread": [
+    {
+      "text": "A rescue balloon can mark a place without calling for help. In an Austrian AirMarker drill, rescuers were already alerted by phone before wind pushed the balloon into the trees; it remained partly visible from below."
+    },
+    {
+      "text": "The Austrian mountain-rescue field test: https://www.bergsteigen.com/produkte/praxistest-airmarker-mit-bergrettung/"
+    }
+  ]
+}
