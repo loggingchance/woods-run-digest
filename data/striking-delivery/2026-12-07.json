@@ -22,5 +22,6 @@
   "provider_due_at": "2026-12-07T17:00:00.000Z",
   "external_url": null,
   "accepted_at": "2026-12-07T12:38:11.805687Z",
-  "schedule_verified": true
+  "schedule_verified": true,
+  "thread_config_verified": true
 }
