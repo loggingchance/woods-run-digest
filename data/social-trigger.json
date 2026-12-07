@@ -1,11 +1,10 @@
 {
   "action": "schedule_daily",
-  "date": "2026-11-19",
-  "due_at": "2026-11-19T18:13:00Z",
+  "date": "2026-12-07",
+  "due_at": "2026-12-07T12:04:00.000Z",
   "channels": [
-    "instagram"
+    "x"
   ],
-  "replace_mismatched_instagram_post_id": "6af5f2993e88d8443f46e5fc",
-  "triggered_at": "2026-11-19T18:09:09.463Z",
-  "reason": "Owner-authorized November 19 Instagram-only recovery following exact reel identity fix. Full Buffer history check before one canonical daily reel. No effect on recruitment, X, YouTube, or email."
+  "recover_x_502_attempt_at": "2026-12-07T09:50:34.456101Z",
+  "reason": "Owner-requested retry of the December 7 morning X edition after the original Buffer 502; X only after fresh duplicate checks."
 }

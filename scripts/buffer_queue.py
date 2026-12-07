@@ -359,7 +359,31 @@ def run(request, verify=False):
                 continue
             else:
                 if result.get('attempt_started_at'):
-                    raise ValueError('Previous submission outcome unresolved; no automatic duplicate retry')
+                    failed_at = request.get('recover_x_502_attempt_at')
+                    eligible = (
+                        trial and selected == ['x'] and action == 'schedule_daily'
+                        and date == '2026-12-07'
+                        and failed_at == '2026-12-07T09:50:34.456101Z'
+                        and result['attempt_started_at'] == failed_at
+                        and not result.get('x_recovery_started_at')
+                        and not result.get('post_id') and not result.get('unresolved_provider_post_id')
+                        and now() >= parse_time(failed_at) + timedelta(hours=2)
+                    )
+                    if not eligible:
+                        raise ValueError('Previous submission outcome unresolved; no automatic duplicate retry')
+                    # The original 502 is preserved. Require a fresh full-channel read
+                    # and also reject standalone or partial editions outside exact slots.
+                    hook, reply = [part['text'] for part in morning_thread(issue)]
+                    if any(
+                        p.get('text') in (hook, reply)
+                        or matches(p, issue, None, key='x')
+                        or any(part.get('text') == reply for part in (p.get('metadata') or {}).get('thread') or [])
+                        for p in posts
+                    ):
+                        raise ValueError('Existing or partial December 7 X post; not submitting another')
+                    pending_recovery = failed_at
+                else:
+                    pending_recovery = None
                 if any(channel.get(k) for k in ('isDisconnected', 'isLocked', 'isQueuePaused')):
                     raise ValueError('Channel disconnected, locked, or queue paused')
                 if not due or parse_time(due) < now() + timedelta(seconds=60):
@@ -368,6 +392,9 @@ def run(request, verify=False):
                     assets[key] = preflight(issue, [key])
                     record.setdefault('preflight_by_channel', {})[key] = assets[key]
                 payload = make_input(key, channel, issue, assets[key], due, marker, trial=trial)
+                if pending_recovery:
+                    result['original_x_attempt_started_at'] = pending_recovery
+                    result['x_recovery_started_at'] = iso(now())
                 result['attempt_started_at'] = iso(now())
                 if trial:
                     result['expected_thread'] = payload['metadata']['twitter']['thread']
