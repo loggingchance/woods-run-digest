@@ -104,6 +104,27 @@ def inline(node, urls: set[str]) -> str:
     return children
 
 
+
+def canonical_market_table(table, urls):
+    """Preserve the checked Site table's typography and weekday spotlight."""
+    rows = table_cells(table)
+    for row in rows:
+        for cell in row:
+            inline(cell, urls)  # Retain URL validation and active-content rejection.
+    safe = BeautifulSoup(str(table), 'html.parser').table
+    allowed_tags = {'table','colgroup','col','thead','tbody','tr','th','td','span','br','a','strong','b','em','i'}
+    allowed_attrs = {'id','aria-label','border','cellpadding','cellspacing','width','style','scope','align','bgcolor','data-featured-indicator','href'}
+    for node in [safe] + safe.find_all(True):
+        if node.name not in allowed_tags:
+            raise ValueError('Unsupported element in canonical market table')
+        if re.search(r'url\s*\(|expression\s*\(|@|\\', node.get('style', ''), re.I):
+            raise ValueError('Unsafe style in canonical market table')
+        node.attrs = {key:value for key,value in node.attrs.items() if key in allowed_attrs}
+        if node.name == 'a':
+            node['href'] = normalize_url(node.get('href', ''))
+    return str(safe)
+
+
 def newsletter_service_panel(article, day):
     """Recognize the canonical service ad without treating its layout as market data."""
     panels = article.select('section.newsletter-service-ad')
@@ -226,7 +247,7 @@ def compile_payload(page: str, issue: dict) -> dict:
         if node.find_parent('table'):continue
         if node.name == 'table':
             rows = table_cells(node)
-            body.append(table_html([[inline(cell, urls) for cell in row] for row in rows]))
+            body.append(canonical_market_table(node, urls))
             plain.append('Indicator | Latest | Change')
             for row in rows:
                 texts = [' '.join(cell.get_text(' ', strip=True).split()) for cell in row]
