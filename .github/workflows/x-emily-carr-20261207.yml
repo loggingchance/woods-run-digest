@@ -1,0 +1,84 @@
+name: Publish the Emily Carr fact on X
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/x-emily-carr-20261207.yml']
+permissions:
+  contents: write
+concurrency:
+  group: wrd-x-emily-carr-20261207
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Submit the authorized standalone fact once
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 - <<'PY'
+          import os,sys,time,json,subprocess
+          from datetime import timedelta
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import buffer_queue as b
+          day="2026-12-07"
+          assert b.now().date().isoformat()==day
+          target="6843193ed6d25b49a145ff6e"
+          fact="In 1933, Canadian painter Emily Carr bought a caravan she called “the Elephant” so she could live and paint in the woods near Victoria, British Columbia."
+          link="https://artbooks.artcanada.com/emily-carr/style-and-technique"
+          receipt=Path("data/x-oneoffs/2026-12-07-emily-carr.json")
+          assert not receipt.exists(), "Attempt already recorded; no automatic resend"
+          org,channels=b.get_channels()
+          assert any(c["id"]==target and c["name"]=="ForestBizSchool" and c["service"]=="twitter" and not any(c[k] for k in ("isDisconnected","isLocked","isQueuePaused")) for c in channels)
+          prior=b.recent(org,target)
+          assert not any("emily carr" in (p.get("text") or "").lower() and "elephant" in (p.get("text") or "").lower() for p in prior)
+          def git(*args):
+              subprocess.run(["git",*args],check=True)
+          def record(**kv):
+              journal.update(kv)
+              b.save(receipt,journal)
+              git("add",str(receipt))
+              if subprocess.run(["git","diff","--cached","--quiet"]).returncode == 1:
+                  git("commit","-m","Record Emily Carr X post status")
+                  git("pull","--rebase","origin","main")
+                  git("push","origin","HEAD:main")
+              print("CARR_RECEIPT",json.dumps(journal,ensure_ascii=False),flush=True)
+          journal=dict(date=day,channel=target,caption=fact,source_reply=link)
+          record(state="attempting",attempt_started=b.iso(b.now()))
+          fields=b.X_TRIAL_FIELDS+" sentAt error { message }"
+          thread=[{"text":fact,"assets":[]},{"text":link,"assets":[]}]
+          inp=dict(channelId=target,text=fact,assets=[],mode="shareNow",schedulingType="automatic",saveToDraft=False,needsApproval=False,metadata={"twitter":{"thread":thread}})
+          mutation="mutation Create($input: CreatePostInput!){createPost(input:$input){... on PostActionSuccess{post{"+fields+"}} ... on MutationError{message}}}"
+          ans=b.gql(mutation,{"input":inp})["createPost"]
+          if not ans.get("post"):
+              record(state="rejected",error=ans.get("message"))
+              sys.exit(1)
+          p=ans["post"]
+          pid=p["id"]
+          record(state="accepted",post_id=pid,provider_status=p["status"],thread_verified=[t["text"] for t in (p.get("metadata") or {}).get("thread",[])]==[fact,link])
+          q="query Check($org: OrganizationId!, $channel: ChannelId!){posts(first:15,input:{organizationId:$org,filter:{channelIds:[$channel]},sort:[{field:createdAt,direction:desc}]}){edges{node{"+fields+"}}}}"
+          for step in range(20):
+              ps=p["status"]
+              if ps=="sent" and p.get("externalLink"):
+                  record(state="sent",provider_status=ps,external_url=p["externalLink"],sent_at=p.get("sentAt"),thread_verified=[t["text"] for t in (p.get("metadata") or {}).get("thread",[])]==[fact,link])
+                  sys.exit(0)
+              if ps=="error":
+                  record(state="failed",provider_status=ps,error=(p.get("error") or {}).get("message"),external_url=p.get("externalLink"),sent_at=p.get("sentAt"))
+                  sys.exit(1)
+              time.sleep(8)
+              try:
+                  data=b.gql(q,{"org":org,"channel":target})["posts"]["edges"]
+                  p=next((e["node"] for e in data if e["node"]["id"]==pid),p)
+              except (RuntimeError,KeyError):
+                  continue
+          record(state="unconfirmed",provider_status=p["status"])
+          sys.exit(1)
+          PY
