@@ -1,0 +1,28 @@
+name: Read-only audit of Eastern Canada map X delivery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/x-eastern-sawmills-audit-20261207.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read provider outcome without sending
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          PYTHONPATH: scripts
+        run: |
+          python3 - <<'PY'
+          import json
+          import buffer_queue as b
+          org, channels = b.get_channels()
+          channel = "6843193ed6d25b49a145ff6e"
+          posts = b.recent(org, channel, b.X_TRIAL_FIELDS + " error { message supportUrl } sentAt allowedActions")
+          targeted = [p for p in posts if p["id"] in ("6b16badb9ebe2030043c5990", "6b16a0011dc6df33c0571a5f")
+                      or "1958 Map of Sawmills" in (p.get("text") or "")]
+          print("MAP_POST_AUDIT " + json.dumps(targeted, ensure_ascii=False))
+          PY
