@@ -1,5 +1,148 @@
 [
   {
+    "summary": "A cooling retrofit raises debarker speed at Carrier Bégin in Québec; USDA seeks industry fuel data; historical rescue-balloon trials reveal canopy limits; a new FBS episode explains the daily briefing.",
+    "socialText": "At Carrier Bégin in Québec, a cooling retrofit lets an existing debarker run faster. Today’s Woods Run Digest reports what the supplier and mill director say changed—and keeps the result specific to that processing line.",
+    "cardTeaser": "A cooler ring, a faster debarker",
+    "cardSubhead": "Carrier Bégin reports results from a Québec mill retrofit",
+    "xMorningHook": "A Québec sawmill raised its debarker ring speed from 330 to 370 rpm with a cooling retrofit. The installation took one weekend, its director says.",
+    "date": "2026-12-07",
+    "marketObservations": {
+      "diesel": {
+        "status": "verified",
+        "latest": "US$5.474/gal",
+        "observed": "Week of November 30, 2026; released December 1",
+        "change": [
+          "−US$0.221/gal",
+          "−3.880597%"
+        ],
+        "comparison": "Versus November 23: US$5.695/gal",
+        "detail": "EIA U.S. on-highway diesel; taxes included",
+        "sources": [
+          {
+            "label": "EIA U.S. on-highway diesel; taxes included",
+            "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=EMD_EPD2D_PTE_NUS_DPG"
+          },
+          {
+            "label": "EIA December 1 release",
+            "url": "https://www.eia.gov/petroleum/gasdiesel/"
+          }
+        ]
+      },
+      "lumber_futures": {
+        "status": "verified",
+        "latest": "US$539.50/MBF",
+        "observed": "December 4, 2026 settlement",
+        "change": [
+          "−US$14.50/MBF",
+          "−2.6173285%"
+        ],
+        "comparison": "Versus November 27, 2026: US$554.00/MBF, same January 2027 contract",
+        "detail": "January 2027 lumber futures (CME LBRF27)",
+        "sources": [
+          {
+            "label": "Investing.com named-contract table",
+            "url": "https://www.investing.com/commodities/lumber-contracts"
+          },
+          {
+            "label": "DTN named January 2027 quote, November 27",
+            "url": "https://www.sublettecoop.com/index.cfm?show=62&subtype=19"
+          }
+        ]
+      },
+      "madisons": {
+        "status": "verified",
+        "latest": "US$445.00/MBF",
+        "observed": "Week ending December 4, 2026",
+        "change": [
+          "US$0.00/MBF",
+          "0.0%"
+        ],
+        "comparison": "Versus week ending November 27: US$445.00/MBF",
+        "detail": "Madison’s weekly lumber index; latest dated publisher report checked December 7",
+        "sources": [
+          {
+            "label": "Madison’s December 4 index",
+            "url": "https://madisonsreport.com/madisons-lumber-prices-index-dec-04-2026-us445-mfbm/"
+          },
+          {
+            "label": "Madison’s latest dated reports",
+            "url": "https://madisonsreport.com/"
+          }
+        ]
+      },
+      "hardwood_ppi": {
+        "status": "verified",
+        "latest": "284.331 index points",
+        "observed": "October 2026; released November 13",
+        "change": [
+          "−1.251 points",
+          "−0.438%"
+        ],
+        "comparison": "Versus September 2026: 285.582",
+        "detail": "BLS WPU0812; 1982=100; not seasonally adjusted",
+        "sources": [
+          {
+            "label": "BLS hardwood lumber PPI via FRED",
+            "url": "https://fred.stlouisfed.org/data/WPU0812"
+          }
+        ]
+      },
+      "housing_starts": {
+        "status": "verified",
+        "latest": "864,000 units (SAAR)",
+        "observed": "October 2026; released November 18",
+        "change": [
+          "+33,000 units (SAAR)",
+          "+4.0%"
+        ],
+        "comparison": "Versus revised September 2026: 831,000",
+        "detail": "Census U.S. single-family starts; annualized estimate",
+        "sources": [
+          {
+            "label": "Census U.S. single-family starts; annualized estimate",
+            "url": "https://www.census.gov/construction/nrc/pdf/newresconst.pdf"
+          }
+        ]
+      },
+      "cad_usd": {
+        "status": "verified",
+        "latest": "C$1.4213 per US$1",
+        "observed": "Daily average, December 4, 2026",
+        "change": [
+          "−C$0.0053 per US$1",
+          "−0.3715127%"
+        ],
+        "comparison": "Versus December 3: C$1.4266 per US$1; Canadian dollar strengthened",
+        "detail": "Bank of Canada; Canadian dollars per U.S. dollar",
+        "sources": [
+          {
+            "label": "Bank of Canada daily averages",
+            "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2026-12-03&end_date=2026-12-04"
+          }
+        ]
+      }
+    },
+    "marketCaveats": [
+      "The October single-family starts monthly change has a published ±9.0-percentage-point 90% confidence interval and is not statistically significant.",
+      "Display rounding follows the approved format. Changes are calculated from unrounded observations, so rounded currency levels may look unchanged even when a small movement occurred."
+    ],
+    "strikingText": "A rescue balloon can mark a place without calling for help. In an Austrian AirMarker drill, rescuers were already alerted by phone before wind pushed the balloon into the trees; it remained partly visible from below.",
+    "featuredResource": {
+      "date": "2026-12-07",
+      "source": "daily-sheet",
+      "item": {
+        "title": "Northern Tree and Timber Volume Tables",
+        "kind": "book",
+        "description": "Steve Bick’s printable reference provides standing-tree and timber volume tables in board feet, cubic feet, cords and weight for field and office use.",
+        "source_url": "https://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/Northern%20Tree%20and%20Timber%20Volume%20Tables%20latest.pdf",
+        "url": "https://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/Northern%20Tree%20and%20Timber%20Volume%20Tables%20latest.pdf"
+      },
+      "cached": false
+    },
+    "displayDate": "December 7, 2026",
+    "url": "/2026/12/07/"
+  },
+  {
     "summary": "Weyerhaeuser links reduced mill output with Pacific Northwest harvest adjustments; new Canadian sawmill figures separate production from shipments; Ernie Evernden’s hockey-stick design gets its due.",
     "socialText": "Weyerhaeuser is trimming fourth-quarter mill output and adjusting the Pacific Northwest harvest feeding it. Today’s Woods Run Digest also reads Canada’s newest sawmill figures and credits the designer behind a Rocket Richard stick.",
     "cardTeaser": "When mills slow, the woods feel it",

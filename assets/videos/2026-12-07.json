@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-07",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1335,
+  "duration_seconds": 44.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "A cooling retrofit lifts debarker speed at a Qu\u00e9bec sawmill",
+      "body": "CANADA \u2014 QU\u00c9BEC / MILL PRODUCTIVITY",
+      "region": "WOODS RUN",
+      "image": null
+    },
+    {
+      "headline": "USDA wants harvest fuel data by Thursday. What can forestry show?",
+      "body": "U.S. \u2014 INDUSTRY FUEL EVIDENCE",
+      "region": "WOODS RUN",
+      "image": null
+    },
+    {
+      "headline": "An SOS above the treetops?",
+      "body": "EUROPE \u2014 FIELD-SAFETY TRIALS",
+      "region": "WOODS RUN",
+      "image": null
+    },
+    {
+      "headline": "New FBS episode explains how the daily briefing is assembled",
+      "body": "THE FBS PODCAST / DECEMBER 6 RELEASE",
+      "region": "WOODS RUN",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "Northern Tree and Timber Volume Tables",
+    "description": "Steve Bick\u2019s printable reference provides standing-tree and timber volume tables in board feet, cubic feet, cords and weight for field and office use.",
+    "url": "https://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/Northern%20Tree%20and%20Timber%20Volume%20Tables%20latest.pdf",
+    "kind": "book"
+  },
+  "publication_attempted": false
+}
