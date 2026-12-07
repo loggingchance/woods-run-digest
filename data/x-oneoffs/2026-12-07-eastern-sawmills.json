@@ -7,12 +7,13 @@
   "sha256": "2020786251e24148417df8a1942effe5279b30e9b00a1ec97ddb185b46677ab8",
   "history_checked": 455,
   "attempt_started_at": "2026-12-07T13:55:33.138547+00:00",
-  "state": "retry_attempting",
+  "state": "retry_accepted",
   "post_id": "6b16badb9ebe2030043c5990",
   "thread_config_verified": true,
   "image_verified": true,
-  "provider_status": "error",
+  "provider_status": "scheduled",
   "retry_started_at": "2026-12-07T13:58:45.233730Z",
   "updated_caption": "1958 Map of Sawmills in Quebec and beyond.",
-  "old_provider_error": "An unknown error has occurred. Please retry the post again, and get in touch if this persists."
+  "old_provider_error": "An unknown error has occurred. Please retry the post again, and get in touch if this persists.",
+  "retry_due_at": "2026-12-07T14:00:33.552Z"
 }
