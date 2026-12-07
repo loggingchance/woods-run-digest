@@ -94,6 +94,9 @@ def prepare(root, now):
                'reason': 'Standing daily striking handoff from verified current preparation'}
     if recovery:
         request['recovery_approval'] = previous['recovery_approval']
+    if (date == '2026-12-07' and previous.get('date') == date and
+            previous.get('owner_approval') == 'rescue-balloon-2026-12-07'):
+        request['owner_approval'] = previous['owner_approval']
     (root / 'data/striking-trigger.json').write_text(json.dumps(request, indent=2) + '\n')
     return True
 

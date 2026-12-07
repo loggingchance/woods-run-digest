@@ -26,6 +26,26 @@ CHANNEL_ID = '6843193ed6d25b49a145ff6e'
 BLOCKING = {'sent', 'scheduled', 'sending', 'processing', 'pending', 'buffer'}
 
 
+RESCUE_DATE = '2026-12-07'
+RESCUE_APPROVAL = 'rescue-balloon-2026-12-07'
+RESCUE_SOURCE = 'https://www.bergsteigen.com/produkte/praxistest-airmarker-mit-bergrettung/'
+
+
+def rescue_thread(request, text):
+    if request.get('date') == RESCUE_DATE and request.get('owner_approval') == RESCUE_APPROVAL:
+        return [{'text': text}, {'text': 'The Austrian mountain-rescue field test: ' + RESCUE_SOURCE}]
+    return None
+
+
+def check_rescue_thread(post, thread):
+    parts = (post.get('metadata') or {}).get('thread') or []
+    expected = [part['text'] for part in thread]
+    require(post.get('text') == expected[0] and not post.get('assets')
+            and all(not part.get('assets') for part in parts)
+            and [part.get('text') for part in parts] in (expected, expected[1:]),
+            'The approved rescue-balloon reply is not verified in the provider thread')
+
+
 def require(value, message):
     if not value:
         raise ValueError(message)
@@ -96,14 +116,17 @@ def load_request():
     return r, issue, text, due
 
 
-def history(text):
+def history(text, thread=None):
     org, channels = buffer.get_channels()
     matched = [c for c in channels if c['id'] == CHANNEL_ID and c.get('name') == 'ForestBizSchool' and c.get('service') == 'twitter']
     require(len(matched) == 1, 'X ForestBizSchool identity missing or ambiguous')
     require(not any(matched[0].get(k) for k in ('isDisconnected', 'isLocked', 'isQueuePaused')),
             'Target X channel is unavailable or paused')
-    posts = buffer.recent(org, CHANNEL_ID)
+    posts = buffer.recent(org, CHANNEL_ID, buffer.X_TRIAL_FIELDS) if thread else buffer.recent(org, CHANNEL_ID)
     found = [p for p in posts if (p.get('text') or '').strip() == text]
+    if thread:
+        require(not any(RESCUE_SOURCE in (post.get('text') or '') for post in posts if post not in found),
+                'A source-bearing rescue-balloon post already exists; do not create another')
     require(len(found) <= 1, 'Multiple exact striking posts; do not create another')
     return posts, found[0] if found else None
 
@@ -176,6 +199,7 @@ def edit_slashscan_once(path, record, text, due):
 
 def schedule():
     request, issue, text, due = load_request()
+    thread = rescue_thread(request, text)
     path = receipt_path(request['date'])
     record = json.loads(path.read_text()) if path.exists() else None
     if is_slashscan_selection(request, text):
@@ -185,8 +209,12 @@ def schedule():
     if record:
         require(record.get('text') == text and record.get('due_at') == buffer.iso(due),
                 'An earlier striking attempt targets different content or time')
-    posts, found = history(text)
+    posts, found = history(text, thread)
     if found:
+        if thread:
+            check_rescue_thread(found, thread)
+            require(found.get('dueAt') and abs((buffer.parse_time(found['dueAt']) - due).total_seconds()) <= 2,
+                    'Existing rescue-balloon thread has a different scheduled time')
         require(found.get('status') in BLOCKING, 'Existing striking post is in an unverified failure state')
         if not record:
             record = {'date':request['date'],'text':text,'due_at':buffer.iso(due),
@@ -194,6 +222,8 @@ def schedule():
         record.update(provider_status=found['status'], post_id=found['id'],
                       provider_due_at=found.get('dueAt'), external_url=found.get('externalLink'),
                       verified_at=buffer.iso(buffer.now()))
+        if thread:
+            record.update(expected_thread=thread, thread_config_verified=True)
         persist(path, record)
         print('STRIKING_EXISTING '+json.dumps(record, ensure_ascii=False), flush=True)
         return
@@ -228,14 +258,19 @@ def schedule():
               'attempt_started_at':buffer.iso(buffer.now()),
               'post_id':None,'history_checked':len(posts),'source':'native-daily-striking',
               'email_attempted':False, 'visual':visual}
+    if thread:
+        record['expected_thread'] = thread
     persist(path, record)
     payload = {'channelId':CHANNEL_ID, 'text':text,
                'assets':[{'image': {'url':visual['url']}}] if visual else [],
                'mode':'customScheduled', 'schedulingType':'automatic',
                'dueAt':buffer.iso(due), 'source':'woods-run-striking-daily',
                'saveToDraft':False, 'needsApproval':False}
+    if thread:
+        payload['metadata'] = {'twitter': {'thread': thread}}
+    post_fields = buffer.X_TRIAL_FIELDS if thread else buffer.POST_FIELDS
     query = ('mutation Schedule($input: CreatePostInput!) { createPost(input: $input) { '
-             '... on PostActionSuccess { post { '+buffer.POST_FIELDS+' } } '
+             '... on PostActionSuccess { post { '+post_fields+' } } '
              '... on MutationError { message } } }')
     result = buffer.gql(query, {'input':payload}).get('createPost', {})
     require(not result.get('message'), 'Buffer rejected native striking schedule: '+str(result.get('message')))
@@ -247,6 +282,10 @@ def schedule():
     record['schedule_verified'] = bool(post.get('dueAt') and
         abs((buffer.parse_time(post['dueAt'])-due).total_seconds()) <= 2 and post.get('status') in BLOCKING)
     persist(path, record)
+    if thread:
+        check_rescue_thread(post, thread)
+        record['thread_config_verified'] = True
+        persist(path, record)
     print('STRIKING_SCHEDULE_RESULT '+json.dumps(record, ensure_ascii=False), flush=True)
     require(record['schedule_verified'], 'Buffer has not verified the exact 10 AM scheduled time')
     if visual:
@@ -255,6 +294,7 @@ def schedule():
 
 def verify():
     request, issue, text, due = load_request()
+    thread = rescue_thread(request, text)
     path = receipt_path(request['date'])
     require(path.exists(), 'No striking provider receipt')
     record = json.loads(path.read_text())
@@ -262,11 +302,13 @@ def verify():
     if due.timestamp()+95-time.time() >= 1500:
         # Morning preparation queues well ahead of delivery. The daily cron
         # performs the post-due check; do not occupy a runner for hours.
-        posts, found = history(text)
+        posts, found = history(text, thread)
         require(found and found.get('id') == record['post_id'] and
                 found.get('status') in BLOCKING and found.get('dueAt') and
                 abs((buffer.parse_time(found['dueAt'])-due).total_seconds()) <= 2,
                 'Advance striking schedule no longer verified')
+        if thread:
+            check_rescue_thread(found, thread)
         if record.get('visual'):
             striking_visual.validate_provider_asset(found, record['visual'])
         print('STRIKING_SCHEDULE_VERIFIED; publication pending scheduled time', flush=True)
@@ -275,8 +317,12 @@ def verify():
     if delay > 0:
         require(delay < 1500, 'Post-delivery verification wait exceeds bound')
         time.sleep(delay)
-    posts, found = history(text)
+    posts, found = history(text, thread)
     require(found and found.get('id') == record['post_id'], 'Buffer returned a different striking post')
+    if thread:
+        check_rescue_thread(found, thread)
+        if found.get('externalLink'):
+            record['public_probe'] = buffer.probe(found['externalLink'], [text[:38]])
     if record.get('visual'):
         striking_visual.validate_provider_asset(found, record['visual'])
     record.update(verified_at=buffer.iso(buffer.now()),provider_status=found.get('status'),
