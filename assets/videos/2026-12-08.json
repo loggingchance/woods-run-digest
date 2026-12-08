@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-08",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1125,
+  "duration_seconds": 37.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "A B.C. pallet pilot would put smaller treatment logs to work",
+      "body": "Sunshine Coast Community Forest and Advance Lumber & Pallet are exploring a route from smaller, lower-value wildfire-treatment logs to pallet manufacturing. Their December joint announcement proposes having local millers saw suitable logs\u2026",
+      "region": "CANADA \u2014 BRITISH COLUMBIA / PROPOSED WOOD OUTLET",
+      "image": null
+    },
+    {
+      "headline": "Vermont parks seek kiln-dried firewood for 2027",
+      "body": "Vermont\u2019s Northwest parks seek kiln-dried camping firewood for the 2027 season. Estimated demand totals 212 cords across Grand Isle, Lake Carmi, Burton Island and Underhill; quantities are not guaranteed. Vendors may price one park or a\u2026",
+      "region": "VERMONT \u2014 NORTHWEST PARKS / FIREWOOD PROCUREMENT",
+      "image": null
+    },
+    {
+      "headline": "Northern Border grants back white-pine products and logger training",
+      "body": "The Northern Border Regional Commission awarded US$1 million to Hudson Valley Agri-Business Development Corp to work with Mead Lumber and the State University of New York College of Environmental Science and Forestry on higher-value products\u2026",
+      "region": "NEW YORK / VERMONT \u2014 DECEMBER 4 GRANT AWARDS",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "Seasonal Climate Change in Vermont: County-level Monthly Temperature and Precipitation Data Compilation for the Forest Products Supply Chain, 1970\u20132019",
+    "description": "This PDF report compiles historical monthly temperature and precipitation patterns for Vermont counties using NOAA data. Its tables and comparisons provide context for harvest scheduling, road and trail work, and wood procurement\u2014not a current weather forecast.",
+    "url": "https://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/Seasonal%20Climate%20Change%20in%20Vermont.pdf",
+    "kind": "report"
+  },
+  "publication_attempted": false
+}

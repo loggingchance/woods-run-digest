@@ -1,5 +1,148 @@
 [
   {
+    "summary": "A proposed British Columbia pallet supply chain would test smaller treatment logs, milling costs and transport. Also: a Vermont parks firewood bid and a New York white-pine manufacturing award.",
+    "socialText": "A proposed British Columbia pilot connects smaller wildfire-treatment logs with pallet manufacturing. The partners plan to test log suitability, milling costs and transport before building a longer-term supply relationship.",
+    "cardTeaser": "A proposed new outlet for smaller logs",
+    "cardSubhead": "B.C. partners explore a route from treatment logs to pallet stock",
+    "strikingText": "Vermont’s Burton Island firewood bid calls for four cords per trip on a single-axle truck carried by landing craft. Access to the customer is part of the delivery specification—and the quoted price must include fuel.",
+    "xMorningHook": "A proposed B.C. pilot would saw suitable wildfire-treatment logs into cants for pallet stock. Partners plan to test log suitability, milling costs and transport before building a longer-term supply relationship.",
+    "date": "2026-12-08",
+    "marketObservations": {
+      "diesel": {
+        "status": "verified",
+        "latest": "US$5.474/gal",
+        "observed": "Week of November 30, 2026; released December 1",
+        "change": [
+          "−US$0.221/gal",
+          "−3.880597%"
+        ],
+        "comparison": "Versus November 23: US$5.695/gal",
+        "detail": "EIA U.S. on-highway diesel; taxes included",
+        "sources": [
+          {
+            "label": "EIA U.S. on-highway diesel; taxes included",
+            "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=EMD_EPD2D_PTE_NUS_DPG"
+          },
+          {
+            "label": "EIA December 1 release",
+            "url": "https://www.eia.gov/petroleum/gasdiesel/"
+          }
+        ]
+      },
+      "lumber_futures": {
+        "status": "verified",
+        "latest": "US$546.00/MBF",
+        "observed": "December 7, 2026 settlement",
+        "change": [
+          "+US$9.00/MBF",
+          "+1.6759777%"
+        ],
+        "comparison": "Versus November 30, 2026: US$537.00/MBF, same January 2027 contract",
+        "detail": "January 2027 lumber futures (CME LBRF27)",
+        "sources": [
+          {
+            "label": "Investing.com named-contract table",
+            "url": "https://www.investing.com/commodities/lumber-contracts"
+          },
+          {
+            "label": "Investing.com November 30 historical reading",
+            "url": "https://www.investing.com/commodities/lumber-historical-data"
+          }
+        ]
+      },
+      "madisons": {
+        "status": "verified",
+        "latest": "US$445.00/MBF",
+        "observed": "Week ending December 4, 2026",
+        "change": [
+          "US$0.00/MBF",
+          "0.0%"
+        ],
+        "comparison": "Versus week ending November 27: US$445.00/MBF",
+        "detail": "Madison’s weekly lumber index; latest dated publisher report checked December 8",
+        "sources": [
+          {
+            "label": "Madison’s December 4 index",
+            "url": "https://madisonsreport.com/madisons-lumber-prices-index-dec-04-2026-us445-mfbm/"
+          },
+          {
+            "label": "Madison’s latest dated reports",
+            "url": "https://madisonsreport.com/"
+          }
+        ]
+      },
+      "hardwood_ppi": {
+        "status": "verified",
+        "latest": "284.331 index points",
+        "observed": "October 2026; released November 13",
+        "change": [
+          "−1.251 points",
+          "−0.438%"
+        ],
+        "comparison": "Versus September 2026: 285.582",
+        "detail": "BLS WPU0812; 1982=100; not seasonally adjusted",
+        "sources": [
+          {
+            "label": "BLS hardwood lumber PPI via FRED",
+            "url": "https://fred.stlouisfed.org/data/WPU0812"
+          }
+        ]
+      },
+      "housing_starts": {
+        "status": "verified",
+        "latest": "864,000 units (SAAR)",
+        "observed": "October 2026; released November 18",
+        "change": [
+          "+33,000 units (SAAR)",
+          "+4.0%"
+        ],
+        "comparison": "Versus revised September 2026: 831,000",
+        "detail": "Census U.S. single-family starts; annualized estimate",
+        "sources": [
+          {
+            "label": "Census U.S. single-family starts; annualized estimate",
+            "url": "https://www.census.gov/construction/nrc/pdf/newresconst.pdf"
+          }
+        ]
+      },
+      "cad_usd": {
+        "status": "verified",
+        "latest": "C$1.4239 per US$1",
+        "observed": "Daily average, December 7, 2026",
+        "change": [
+          "+C$0.0026 per US$1",
+          "+0.1829311%"
+        ],
+        "comparison": "Versus December 4: C$1.4213 per US$1; Canadian dollar weakened",
+        "detail": "Bank of Canada; Canadian dollars per U.S. dollar",
+        "sources": [
+          {
+            "label": "Bank of Canada daily averages",
+            "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2026-12-04&end_date=2026-12-07"
+          }
+        ]
+      }
+    },
+    "marketCaveats": [
+      "The October single-family starts monthly change has a published ±9.0-percentage-point 90% confidence interval and is not statistically significant.",
+      "Display rounding follows the approved format. Changes are calculated from unrounded observations, so rounded currency levels may look unchanged even when a small movement occurred."
+    ],
+    "featuredResource": {
+      "date": "2026-12-08",
+      "source": "daily-sheet",
+      "item": {
+        "title": "Seasonal Climate Change in Vermont: County-level Monthly Temperature and Precipitation Data Compilation for the Forest Products Supply Chain, 1970–2019",
+        "kind": "report",
+        "description": "This PDF report compiles historical monthly temperature and precipitation patterns for Vermont counties using NOAA data. Its tables and comparisons provide context for harvest scheduling, road and trail work, and wood procurement—not a current weather forecast.",
+        "source_url": "https://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/Seasonal%20Climate%20Change%20in%20Vermont.pdf",
+        "url": "https://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/Seasonal%20Climate%20Change%20in%20Vermont.pdf"
+      },
+      "cached": false
+    },
+    "displayDate": "December 8, 2026",
+    "url": "/2026/12/08/"
+  },
+  {
     "summary": "A cooling retrofit raises debarker speed at Carrier Bégin in Québec; USDA seeks industry fuel data; historical rescue-balloon trials reveal canopy limits; a new FBS episode explains the daily briefing.",
     "socialText": "At Carrier Bégin in Québec, a cooling retrofit lets an existing debarker run faster. Today’s Woods Run Digest reports what the supplier and mill director say changed—and keeps the result specific to that processing line.",
     "cardTeaser": "A cooler ring, a faster debarker",
