@@ -15,6 +15,12 @@ Updated October 13, 2026. All issue dates and daily times use America/Denver.
 
 ## Editorial format contract — effective October 15, 2026
 
+### Story selection — effective after the December 8, 2026 issue
+
+- Do not run stories about the Northern Border Regional Commission (NBRC), its grants, or its award announcements. Drop them from future candidate lists and editions; leave already published issues unchanged.
+- Keep looking for worthwhile Canadian forestry and forest-products news, but there is no daily Canada quota. If no Canadian item meets the editorial bar, publish without one. Do not add filler or flag an issue as incomplete for that reason. This is a story-selection rule, not a change to the Canada-related market indicators.
+
+
 - After the edition header, go directly into the lead story. Do not put a recap/list of the day's stories above the stories and then report the same material again below.
 - Effective October 22, 2026, remove all FBS takes/perspectives and relabeled commentary from new editions. Immediately after the lead story, before story two, include the canonical `By the Numbers` price tracker: EIA U.S. on-highway diesel (US$/gal, weekly versus prior week), named-contract lumber futures (US$/MBF, latest available close versus same-contract prior-week close), and Madison’s index (US$/MBF, latest reported week versus prior week). Reuse the established EIA series EMD_EPD2D_PTE_NUS_DPG, Investing.com lumber historical data, and madisonsreport.com sources. Include source links and observation/comparison dates; never present stale numbers as current. If a value cannot be verified, keep its source-linked, dated row explicitly unavailable rather than inventing prices or comparisons. Canonical Site README and scripts/issue.py define the markup/validation. The mirror and complete HTML/text email must preserve that block in the same position. Other standalone figures remain optional. Historical issues remain unchanged.
 - For future editions beginning October 25, 2026, make story summaries approximately 10–15% shorter than their recent typical length by removing redundancy. Retain key facts, business implications, source qualifications and links; use editorial judgment rather than a rigid word cap. Do not rewrite already published editions.
