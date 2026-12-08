@@ -11,5 +11,21 @@
     "posts_checked": 369
   },
   "checked_at": "2026-12-08T16:07:47.816091+00:00",
-  "attempt_started_at": "2026-12-08T16:07:47.946859+00:00"
+  "attempt_started_at": "2026-12-08T16:07:47.946859+00:00",
+  "post_id": "6b182b55e6860d8a243af7a1",
+  "provider_post": {
+    "id": "6b182b55e6860d8a243af7a1",
+    "text": "A good timber joint starts with a careful layout.\n\nThe Woods Run Digest covers forestry and wood products across North America. Subscribe free through the link in bio.\n\n#Forestry #WoodProducts #WoodsRunDigest",
+    "status": "scheduled",
+    "createdAt": "2026-12-08T16:07:49.876Z",
+    "dueAt": "2026-12-24T15:00:00.000Z",
+    "channelId": "6844cc71d6d25b49a1de682e",
+    "externalLink": null,
+    "assets": [
+      {
+        "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/instagram-recruitment/2026-12-24-timber-frame-joint.jpg",
+        "mimeType": "image/jpeg"
+      }
+    ]
+  }
 }
