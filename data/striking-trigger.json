@@ -1,7 +1,6 @@
 {
   "action": "schedule_striking",
-  "date": "2026-12-07",
-  "due_at": "2026-12-07T17:00:00Z",
-  "owner_approval": "rescue-balloon-2026-12-07",
+  "date": "2026-12-08",
+  "due_at": "2026-12-08T17:00:00Z",
   "reason": "native Buffer scheduled daily striking observation"
 }
