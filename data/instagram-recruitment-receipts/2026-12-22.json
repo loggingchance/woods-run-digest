@@ -11,5 +11,21 @@
     "posts_checked": 368
   },
   "checked_at": "2026-12-08T16:07:42.092654+00:00",
-  "attempt_started_at": "2026-12-08T16:07:42.236172+00:00"
+  "attempt_started_at": "2026-12-08T16:07:42.236172+00:00",
+  "post_id": "6b182b50e6860d8a243af465",
+  "provider_post": {
+    "id": "6b182b50e6860d8a243af465",
+    "text": "The next forest can start on a nursery bench.\n\nThe Woods Run Digest covers forestry and wood products across North America. Subscribe free through the link in bio.\n\n#Forestry #WoodProducts #WoodsRunDigest",
+    "status": "scheduled",
+    "createdAt": "2026-12-08T16:07:44.010Z",
+    "dueAt": "2026-12-22T15:00:00.000Z",
+    "channelId": "6844cc71d6d25b49a1de682e",
+    "externalLink": null,
+    "assets": [
+      {
+        "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/instagram-recruitment/2026-12-22-forest-nursery.jpg",
+        "mimeType": "image/jpeg"
+      }
+    ]
+  }
 }
