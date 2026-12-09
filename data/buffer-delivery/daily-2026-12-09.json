@@ -1,0 +1,231 @@
+{
+  "run_id": "daily-2026-12-09",
+  "date": "2026-12-09",
+  "channels": {
+    "x": {
+      "format": "morning_x_thread_trial",
+      "thread_config_verified": true,
+      "provider_sent": false,
+      "existing_delivery": true,
+      "schedule_verified": true,
+      "public_visibility": "not_independently_verified",
+      "duplicate_search": {
+        "complete": true,
+        "posts_checked": 461
+      },
+      "attempt_started_at": "2026-12-09T09:51:38.036977Z",
+      "expected_thread": [
+        {
+          "text": "Many forest businesses have wheels instead of a storefront. A new Forest Business School report asks how assistance programs see those firms—and how to measure whether help reaches them."
+        },
+        {
+          "text": "Today’s Woods Run Digest: https://woodsrun.forestenterprise.org/2026/12/09/"
+        }
+      ],
+      "newly_created": true,
+      "post_id": "6b1924aa8d93045528a77461",
+      "status": "scheduled",
+      "due_at": "2026-12-09T11:00:00.000Z",
+      "created_at": "2026-12-09T09:51:38.168Z",
+      "external_url": null,
+      "assets": [],
+      "provider_text": "Many forest businesses have wheels instead of a storefront. A new Forest Business School report asks how assistance programs see those firms—and how to measure whether help reaches them.",
+      "error": null,
+      "delivery_state": "scheduled"
+    },
+    "instagram": {
+      "schedule_verified": true,
+      "provider_sent": false,
+      "existing_delivery": true,
+      "public_visibility": "not_independently_verified",
+      "delivery_state": "scheduled",
+      "duplicate_search": {
+        "complete": true,
+        "posts_checked": 372
+      },
+      "attempt_started_at": "2026-12-09T09:51:40.498905Z",
+      "newly_created": true,
+      "post_id": "6b1924ac5f26c0863ee2fa08",
+      "status": "scheduled",
+      "due_at": "2026-12-09T11:00:00.000Z",
+      "created_at": "2026-12-09T09:51:40.896Z",
+      "external_url": null,
+      "assets": [
+        {
+          "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-09.mp4",
+          "mimeType": "video/mp4"
+        }
+      ],
+      "provider_text": "Woods Run Digest — December 9, 2026\n\nDaily North American forestry & forest-products intelligence from The Forest Business School.\n\nRead today’s edition: https://woodsrun.forestenterprise.org/2026/12/09/\n\nToday's Featured Resource\nSmartphone Timber Harvest Weight Tables for the Northeast\nhttps://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/Smartphone%20Timber%20Harvest%20Weight%20Tables%20for%20th.pdf",
+      "error": null
+    },
+    "youtube": {
+      "duplicate_search": {
+        "complete": true,
+        "posts_checked": 136
+      },
+      "attempt_started_at": "2026-12-09T09:51:42.038320Z",
+      "newly_created": true,
+      "post_id": "6b1924aea408a7127a8bf8c6",
+      "status": "scheduled",
+      "due_at": "2026-12-09T11:00:00.000Z",
+      "created_at": "2026-12-09T09:51:42.399Z",
+      "external_url": null,
+      "assets": [
+        {
+          "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-09.mp4",
+          "mimeType": "video/mp4"
+        }
+      ],
+      "provider_text": "Woods Run Digest — December 9, 2026\n\nToo Small to Fail? examines assistance for small forest businesses in the U.S. and Canada, alongside today’s forest-policy and industry reporting.\n\nRead the full edition: https://woodsrun.forestenterprise.org/2026/12/09/\n\nDaily forestry & forest-products intelligence from The Forest Business School.\n\nToday's Featured Resource\nSmartphone Timber Harvest Weight Tables for the Northeast\nhttps://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/Smartphone%20Timber%20Harvest%20Weight%20Tables%20for%20th.pdf",
+      "error": null,
+      "schedule_verified": true,
+      "provider_sent": false,
+      "delivery_state": "scheduled",
+      "existing_delivery": true,
+      "public_visibility": "not_independently_verified"
+    }
+  },
+  "checked_at": "2026-12-09T09:51:33.928355Z",
+  "requested_action": "schedule_daily",
+  "requested_channels": [
+    "x",
+    "instagram",
+    "youtube"
+  ],
+  "required_daily_channels": [
+    "x",
+    "instagram",
+    "youtube"
+  ],
+  "daily_target_due_at": "2026-12-09T11:00:00Z",
+  "channel_identity": [
+    {
+      "id": "6ab14319ea19ca0bdea627e2",
+      "name": "Logging Chance",
+      "service": "youtube",
+      "serviceId": "UCq-PscVBAKjmVE39qb2NyCg",
+      "externalLink": "https://www.youtube.com/channel/UCq-PscVBAKjmVE39qb2NyCg",
+      "isDisconnected": false,
+      "isLocked": false,
+      "isQueuePaused": false,
+      "timezone": "America/Denver"
+    },
+    {
+      "id": "6844cc71d6d25b49a1de682e",
+      "name": "northeastforests",
+      "service": "instagram",
+      "serviceId": "17841412643805979",
+      "externalLink": "https://instagram.com/northeastforests",
+      "isDisconnected": false,
+      "isLocked": false,
+      "isQueuePaused": false,
+      "timezone": "America/Denver"
+    },
+    {
+      "id": "6843193ed6d25b49a145ff6e",
+      "name": "ForestBizSchool",
+      "service": "twitter",
+      "serviceId": "1487833905197637637",
+      "externalLink": "https://twitter.com/ForestBizSchool",
+      "isDisconnected": false,
+      "isLocked": false,
+      "isQueuePaused": false,
+      "timezone": "America/Denver"
+    }
+  ],
+  "due_at": "2026-12-09T11:00:00Z",
+  "preflight_by_channel": {
+    "x": {
+      "page": {
+        "url": "https://woodsrun.forestenterprise.org/2026/12/09/",
+        "final_url": "https://woodsrun.forestenterprise.org/2026/12/09/",
+        "http_status": 200,
+        "content_type": "text/html",
+        "content_verified": true
+      },
+      "link_card": {
+        "page_url": "https://woodsrun.forestenterprise.org/2026/12/09/",
+        "image_url": "https://woodsrun.forestenterprise.org/assets/cards/2026-12-09.png",
+        "card": "summary_large_image",
+        "image_bytes": 198475,
+        "metadata_verified": true
+      },
+      "card": {
+        "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/cards/2026-12-09.png",
+        "dimensions": [
+          1200,
+          630
+        ],
+        "bytes": 198475,
+        "public": {
+          "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/cards/2026-12-09.png",
+          "final_url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/cards/2026-12-09.png",
+          "http_status": 200,
+          "content_type": "image/png",
+          "content_verified": true
+        }
+      }
+    },
+    "instagram": {
+      "page": {
+        "url": "https://woodsrun.forestenterprise.org/2026/12/09/",
+        "final_url": "https://woodsrun.forestenterprise.org/2026/12/09/",
+        "http_status": 200,
+        "content_type": "text/html",
+        "content_verified": true
+      },
+      "video": {
+        "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-09.mp4",
+        "dimensions": [
+          [
+            1080,
+            1920
+          ]
+        ],
+        "bytes": 1416496,
+        "public": {
+          "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-09.mp4",
+          "final_url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-09.mp4",
+          "http_status": 200,
+          "content_type": "application/octet-stream",
+          "content_verified": true
+        }
+      }
+    },
+    "youtube": {
+      "page": {
+        "url": "https://woodsrun.forestenterprise.org/2026/12/09/",
+        "final_url": "https://woodsrun.forestenterprise.org/2026/12/09/",
+        "http_status": 200,
+        "content_type": "text/html",
+        "content_verified": true
+      },
+      "video": {
+        "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-09.mp4",
+        "dimensions": [
+          [
+            1080,
+            1920
+          ]
+        ],
+        "bytes": 1416496,
+        "public": {
+          "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-09.mp4",
+          "final_url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-09.mp4",
+          "http_status": 200,
+          "content_type": "application/octet-stream",
+          "content_verified": true
+        }
+      }
+    }
+  },
+  "all_scheduled": true,
+  "daily_idempotent": true,
+  "all_provider_sent": false,
+  "all_public_verified": false,
+  "all_daily_channels_provider_sent": false,
+  "all_daily_channels_scheduled": true,
+  "email_verified": false,
+  "complete": false
+}
