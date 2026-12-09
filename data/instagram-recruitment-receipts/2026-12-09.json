@@ -15,5 +15,21 @@
     "posts_checked": 371
   },
   "checked_at": "2026-12-09T02:47:31.791631+00:00",
-  "attempt_started_at": "2026-12-09T02:47:31.914960+00:00"
+  "attempt_started_at": "2026-12-09T02:47:31.914960+00:00",
+  "post_id": "6b18c14694ff621856324dc0",
+  "provider_post": {
+    "id": "6b18c14694ff621856324dc0",
+    "text": "Tla’amin Nation’s forestry partnership acquired a British Columbia operation covering about 154,000 hectares.\n\nThe November 5 edition of The Woods Run Digest covered the completed acquisition near Powell River. The approximately 154,000 hectares describe the area covered by the tree farm licence.\n\nWoods Run Digest subscribers already knew that.\n\nSubscribe free • Link in bio\n\n#Forestry #WoodProducts #WoodsRunDigest",
+    "status": "scheduled",
+    "createdAt": "2026-12-09T02:47:34.027Z",
+    "dueAt": "2026-12-09T15:00:00.000Z",
+    "channelId": "6844cc71d6d25b49a1de682e",
+    "externalLink": null,
+    "assets": [
+      {
+        "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/instagram-recruitment/2026-12-09-tlaamin-stillwater.jpg",
+        "mimeType": "image/jpeg"
+      }
+    ]
+  }
 }
