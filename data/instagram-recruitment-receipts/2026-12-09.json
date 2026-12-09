@@ -1,0 +1,19 @@
+{
+  "slot": "2026-12-09",
+  "request": {
+    "slot": "2026-12-09",
+    "campaign": "facts",
+    "asset": "assets/instagram-recruitment/2026-12-09-tlaamin-stillwater.jpg",
+    "sha256": "e713e200290f90374af87db1256cf7cf5db75d2b4825a1933b0044abd65bee7e",
+    "caption": "Tla’amin Nation’s forestry partnership acquired a British Columbia operation covering about 154,000 hectares.\n\nThe November 5 edition of The Woods Run Digest covered the completed acquisition near Powell River. The approximately 154,000 hectares describe the area covered by the tree farm licence.\n\nWoods Run Digest subscribers already knew that.\n\nSubscribe free • Link in bio\n\n#Forestry #WoodProducts #WoodsRunDigest",
+    "fact": "Tla’amin Nation’s forestry partnership acquired a British Columbia operation covering about 154,000 hectares.",
+    "source_issue": "https://woodsrun.forestenterprise.org/2026/11/05/",
+    "source_url": "https://www.tlaaminnation.com/a-seven-generations-outlook-is-needed-now-more-than-ever/"
+  },
+  "duplicate_search": {
+    "complete": true,
+    "posts_checked": 371
+  },
+  "checked_at": "2026-12-09T02:47:31.791631+00:00",
+  "attempt_started_at": "2026-12-09T02:47:31.914960+00:00"
+}
