@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-09",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1125,
+  "duration_seconds": 37.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "Too Small to Fail?",
+      "body": "Who helps the small businesses that keep the forest economy working? A new Forest Business School report examines how assistance programs reach logging contractors, foresters, haulers, small sawmills and firewood businesses in the United\u2026",
+      "region": "FBS Original \u00b7 U.S. / CANADA",
+      "image": null
+    },
+    {
+      "headline": "Negotiated forest bill would track local contracting",
+      "body": "A newly negotiated Fix Our Forests Act would require the Forest Service to consider awarding certain hazardous-fuel and fireshed-management work to defined local contractors. Section 113 would also require reports to Congress on the number\u2026",
+      "region": "U.S. \u2014 DECEMBER 6 NEGOTIATED LEGISLATION",
+      "image": null
+    },
+    {
+      "headline": "A new directory puts forest certification schemes side by side",
+      "body": "The European Commission launched its EU Deforestation Regulation certification-schemes repository December 4, putting information about certification and independent verification systems in one place. The Sustainable Forestry Initiative says\u2026",
+      "region": "U.S. / CANADA \u2014 EXPORT DOCUMENTATION",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "Smartphone Timber Harvest Weight Tables for the Northeast",
+    "description": "This PDF is a phone-friendly reference for estimating green timber weight from Northeastern field measurements. Its tables credit Montieth\u2019s New York whole-tree weight tables.",
+    "url": "https://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/Smartphone%20Timber%20Harvest%20Weight%20Tables%20for%20th.pdf",
+    "kind": "article"
+  },
+  "publication_attempted": false
+}
