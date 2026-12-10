@@ -3,11 +3,16 @@
   "text": "After seven or eight years, about 800 of 2,400 Fraser firs were dead in one NC State field trial, mainly from root rot. The crop’s long growing cycle lets soilborne disease put years of production at risk.",
   "due_at": "2026-12-10T17:00:00Z",
   "channel_id": "6843193ed6d25b49a145ff6e",
-  "state": "attempt_started",
+  "state": "accepted",
   "attempt_started_at": "2026-12-10T16:50:01.131881Z",
-  "post_id": null,
+  "post_id": "6b1ad83af7517c9e7cfd0f64",
   "history_checked": 467,
   "source": "native-daily-striking",
   "email_attempted": false,
-  "visual": null
+  "visual": null,
+  "provider_status": "scheduled",
+  "provider_due_at": "2026-12-10T17:00:00.000Z",
+  "external_url": null,
+  "accepted_at": "2026-12-10T16:50:03.278483Z",
+  "schedule_verified": true
 }
