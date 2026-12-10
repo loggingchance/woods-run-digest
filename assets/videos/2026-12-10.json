@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-10",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1125,
+  "duration_seconds": 37.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "West Fraser plans a smaller capital budget for 2027",
+      "body": "West Fraser expects to spend US$200\u2013250 million on capital projects in 2027, compared with US$300\u2013350 million expected for 2026. Most of the planned spending will support maintenance, safety, environmental work and completion of previously\u2026",
+      "region": "U.S. / CANADA \u2014 DECEMBER 9 COMPANY OUTLOOK",
+      "image": null
+    },
+    {
+      "headline": "Root rot puts years of Fraser fir production at risk",
+      "body": "One NC State Fraser fir field trial had lost about 800 of its 2,400 trees after seven or eight years, mainly to Phytophthora root rot, the university reports. The soilborne disease kills roots and leaves growers with losses after years of\u2026",
+      "region": "U.S. \u2014 NORTH CAROLINA / DECEMBER 9 FIELD REPORT",
+      "image": null
+    },
+    {
+      "headline": "Michigan hardwood research looks beyond simply opening the canopy",
+      "body": "A long-running Michigan State University\u2013Michigan DNR study is testing why northern hardwood seedlings fail to become the next stand. Researchers compared harvest intensities across 141 stands cut in 2017, alongside understory treatments.",
+      "region": "U.S. \u2014 GREAT LAKES / DECEMBER 4 RESEARCH ACCOUNT",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "The Hardwood Log Desktop Reference Book",
+    "description": "This PDF reference book brings together hardwood log-volume tables, log-rule conversions, defect deductions and grading and bucking guidance. It helps loggers, foresters and buyers compare measurements and estimate log value using consistent reference tables.",
+    "url": "https://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/The%20Hardwood%20Log%20Desktop%20Reference%20Book-0001.pdf",
+    "kind": "book"
+  },
+  "publication_attempted": false
+}
