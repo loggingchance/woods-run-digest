@@ -3,11 +3,16 @@
   "text": "Wisconsin’s new forest-sector assessment counts 1,984 forestry supply-chain jobs in 2025. More than half were self-employed. A mill’s wood supply rests heavily on businesses whose owner is also part of the crew.",
   "due_at": "2026-12-11T17:00:00Z",
   "channel_id": "6843193ed6d25b49a145ff6e",
-  "state": "attempt_started",
+  "state": "accepted",
   "attempt_started_at": "2026-12-11T16:48:20.640293Z",
-  "post_id": null,
+  "post_id": "6b1c2956a005c256b6005f45",
   "history_checked": 469,
   "source": "native-daily-striking",
   "email_attempted": false,
-  "visual": null
+  "visual": null,
+  "provider_status": "scheduled",
+  "provider_due_at": "2026-12-11T17:00:00.000Z",
+  "external_url": null,
+  "accepted_at": "2026-12-11T16:48:22.436375Z",
+  "schedule_verified": true
 }
