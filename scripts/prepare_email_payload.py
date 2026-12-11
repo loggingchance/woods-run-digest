@@ -220,9 +220,18 @@ def compile_payload(page: str, issue: dict) -> dict:
             if (part.name not in allowed or part.attrs.keys() - allowed[part.name] or
                     re.search(r'url\s*\(|expression\s*\(|@|\\', part.get('style',''), re.I)):
                 raise ValueError('Unsupported publisher-note markup')
+        # The owner approved exactly this public reader form for the milestone
+        # archive and the Saturday recovery box. Keep all other links restricted.
+        approved_survey = "https://docs.google.com/forms/d/e/1FAIpQLSeji-WYH7mLkCOJkwmxX5Njz3j_lj0IAKVLXr3BLmWRD1Gugw/viewform?usp=header"
+        approved_id = {'2026-12-11': 'publisher-note-heading',
+                       '2026-12-12': 'reader-survey-heading'}.get(issue['date'])
         for link in publisher_note.find_all('a', href=True):
-            if not link['href'].startswith(SITE + '/'):
-                raise ValueError('Publisher note must link to the canonical Site')
+            if link['href'].startswith(SITE + '/'):
+                continue
+            if (approved_id and publisher_note.get('aria-labelledby') == approved_id
+                    and link['href'] == approved_survey):
+                continue
+            raise ValueError('Publisher note must link to the canonical Site or the approved reader survey')
     # Approved cards retain the sharing section immediately after the card.
     for element in article.select('nav, .edition-nav' if sponsor or service_panel else 'nav, .edition-nav, .growth-strip'):
         element.decompose()
