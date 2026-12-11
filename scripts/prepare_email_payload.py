@@ -209,12 +209,36 @@ def compile_payload(page: str, issue: dict) -> dict:
     sponsor = validate_sponsor(article, issue['date'])
     service_panel = newsletter_service_panel(article, issue['date'])
     wet_ad = wet_woods_christmas_panel(article, issue['date'])
+    publisher_notes = article.select('section.publisher-note')
+    if len(publisher_notes) > 1:
+        raise ValueError('Duplicate publisher note')
+    publisher_note = publisher_notes[0] if publisher_notes else None
+    if publisher_note:
+        allowed = {'section': {'class','aria-labelledby','style'}, 'h2': {'id','style'},
+                   'p': {'style'}, 'a': {'href','style'}}
+        for part in [publisher_note] + publisher_note.find_all(True):
+            if (part.name not in allowed or part.attrs.keys() - allowed[part.name] or
+                    re.search(r'url\s*\(|expression\s*\(|@|\\', part.get('style',''), re.I)):
+                raise ValueError('Unsupported publisher-note markup')
+        for link in publisher_note.find_all('a', href=True):
+            if not link['href'].startswith(SITE + '/'):
+                raise ValueError('Publisher note must link to the canonical Site')
     # Approved cards retain the sharing section immediately after the card.
     for element in article.select('nav, .edition-nav' if sponsor or service_panel else 'nav, .edition-nav, .growth-strip'):
         element.decompose()
     validate_market_table(article, issue['date'])
     urls=set(); body=[]; plain=[]; source_paragraphs=[]
     for node in article.find_all(['section','div','h1','h2','h3','p','li','blockquote','figure','table']):
+        if node is publisher_note:
+            body.append(str(publisher_note))
+            lines = [part.get_text(' ', strip=True) for part in publisher_note.select('h2,p')]
+            links = [normalize_url(a['href']) for a in publisher_note.find_all('a', href=True)]
+            plain.extend(lines + links)
+            source_paragraphs.extend(lines)
+            urls.update(links)
+            continue
+        if publisher_note and publisher_note in node.parents:
+            continue
         if node is sponsor:
             body.append(str(sponsor))
             texts = sponsor_plain(sponsor)
@@ -324,5 +348,6 @@ def main():
     print(json.dumps({'email_payload_ready':str(output.relative_to(ROOT)),'date':today,'links_preserved':True,'source_paragraph_count':payload['source_paragraph_count'],'featured_item':payload['featured_item'],'featured_book':payload['featured_book'],'email_sent':False}))
 
 if __name__=='__main__':main()
+
 
 
