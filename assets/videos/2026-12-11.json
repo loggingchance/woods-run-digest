@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-11",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1125,
+  "duration_seconds": 37.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "Meadow Lake pulp deal centers on keeping the mill running",
+      "body": "A Domtar affiliate has agreed to sell its shares in Meadow Lake Mechanical Pulp to BMI Group. The Saskatchewan mill makes bleached chemi-thermomechanical pulp; Domtar says the sale would take it out of that market.",
+      "region": "CANADA \u2014 SASKATCHEWAN / DECEMBER 8 AGREEMENT",
+      "image": null
+    },
+    {
+      "headline": "Wisconsin report finds a smaller wood-supply workforce",
+      "body": "The first Wisconsin Forests FIRST assessment estimates 1,984 jobs in its forestry supply-chain category in 2025, down 28% from 2015. About 1,131 of those positions\u201457%\u2014were self-employed. The category covers forestry, logging, timber tract\u2026",
+      "region": "U.S. \u2014 WISCONSIN / NEWLY RELEASED INDUSTRY ASSESSMENT",
+      "image": null
+    },
+    {
+      "headline": "A fuel-treatment scorecard puts trade-offs on the table",
+      "body": "Gimme a (Fuel) Break, a Silviculture Innovation Program resource highlighted by the Forest Enhancement Society of BC on December 8, gives forest and fire practitioners a scorecard and four illustrative treatment approaches for planning\u2026",
+      "region": "CANADA \u2014 BRITISH COLUMBIA / PLANNING TOOL",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "Throughput Accounting for Loggers",
+    "description": "Steve Bick\u2019s article explains how to compare the net profit and return on investment of individual timber harvests rather than relying only on period totals.",
+    "url": "https://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/Throughput%20Accounting%20for%20Loggers.pdf",
+    "kind": "article"
+  },
+  "publication_attempted": false
+}

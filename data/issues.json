@@ -1,5 +1,148 @@
 [
   {
+    "summary": "BMI’s agreement to buy Meadow Lake emphasizes operating continuity; a Wisconsin assessment measures the wood-supply workforce; and a B.C. scorecard helps weigh wildfire-treatment trade-offs.",
+    "socialText": "Meadow Lake’s pulp-mill sale agreement centers on keeping operations, fibre supply and deliveries moving. Also: Wisconsin’s wood-supply workforce and a wildfire-treatment scorecard.",
+    "cardTeaser": "Keeping Meadow Lake running",
+    "cardSubhead": "BMI agrees to buy the Saskatchewan pulp mill",
+    "strikingText": "Wisconsin’s new forest-sector assessment counts 1,984 forestry supply-chain jobs in 2025. More than half were self-employed. A mill’s wood supply rests heavily on businesses whose owner is also part of the crew.",
+    "date": "2026-12-11",
+    "marketObservations": {
+      "diesel": {
+        "status": "verified",
+        "latest": "US$5.286/gal",
+        "observed": "Week of December 7, 2026; released December 8",
+        "change": [
+          "−US$0.188/gal",
+          "−3.4344172%"
+        ],
+        "comparison": "Versus November 30: US$5.474/gal",
+        "detail": "EIA U.S. on-highway diesel; taxes included",
+        "sources": [
+          {
+            "label": "EIA U.S. on-highway diesel; taxes included",
+            "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=EMD_EPD2D_PTE_NUS_DPG"
+          },
+          {
+            "label": "EIA December 8 release",
+            "url": "https://www.eia.gov/petroleum/gasdiesel/"
+          }
+        ]
+      },
+      "lumber_futures": {
+        "status": "verified",
+        "latest": "US$551.50/MBF",
+        "observed": "December 10, 2026 settlement",
+        "change": [
+          "+US$18.50/MBF",
+          "+3.4709193%"
+        ],
+        "comparison": "Versus December 3, 2026: US$533.00/MBF, same January 2027 contract",
+        "detail": "January 2027 lumber futures (CME LBRF27)",
+        "sources": [
+          {
+            "label": "Investing.com named-contract table",
+            "url": "https://www.investing.com/commodities/lumber-contracts"
+          },
+          {
+            "label": "Investing.com December 3 historical reading",
+            "url": "https://www.investing.com/commodities/lumber-historical-data"
+          }
+        ]
+      },
+      "madisons": {
+        "status": "verified",
+        "latest": "US$445.00/MBF",
+        "observed": "Week ending December 4, 2026",
+        "change": [
+          "US$0.00/MBF",
+          "0.0%"
+        ],
+        "comparison": "Versus week ending November 27: US$445.00/MBF",
+        "detail": "Madison’s weekly lumber index; latest dated publisher report checked December 11",
+        "sources": [
+          {
+            "label": "Madison’s December 4 index",
+            "url": "https://madisonsreport.com/madisons-lumber-prices-index-dec-04-2026-us445-mfbm/"
+          },
+          {
+            "label": "Madison’s latest dated reports",
+            "url": "https://madisonsreport.com/"
+          }
+        ]
+      },
+      "hardwood_ppi": {
+        "status": "verified",
+        "latest": "284.331 index points",
+        "observed": "October 2026; released November 13",
+        "change": [
+          "−1.251 points",
+          "−0.438%"
+        ],
+        "comparison": "Versus September 2026: 285.582",
+        "detail": "BLS WPU0812; 1982=100; not seasonally adjusted",
+        "sources": [
+          {
+            "label": "BLS hardwood lumber PPI via FRED",
+            "url": "https://fred.stlouisfed.org/data/WPU0812"
+          }
+        ]
+      },
+      "housing_starts": {
+        "status": "verified",
+        "latest": "864,000 units (SAAR)",
+        "observed": "October 2026; released November 18",
+        "change": [
+          "+33,000 units (SAAR)",
+          "+4.0%"
+        ],
+        "comparison": "Versus revised September 2026: 831,000",
+        "detail": "Census U.S. single-family starts; annualized estimate",
+        "sources": [
+          {
+            "label": "Census U.S. single-family starts; annualized estimate",
+            "url": "https://www.census.gov/construction/nrc/pdf/newresconst.pdf"
+          }
+        ]
+      },
+      "cad_usd": {
+        "status": "verified",
+        "latest": "C$1.4378 per US$1",
+        "observed": "Daily average, December 10, 2026",
+        "change": [
+          "+C$0.0090 per US$1",
+          "+0.6298992%"
+        ],
+        "comparison": "Versus December 9: C$1.4288 per US$1; Canadian dollar weakened",
+        "detail": "Bank of Canada; Canadian dollars per U.S. dollar",
+        "sources": [
+          {
+            "label": "Bank of Canada daily averages",
+            "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2026-12-09&end_date=2026-12-10"
+          }
+        ]
+      }
+    },
+    "marketCaveats": [
+      "The October single-family starts monthly change has a published ±9.0-percentage-point 90% confidence interval and is not statistically significant.",
+      "Display rounding follows the approved format. Changes are calculated from unrounded observations, so rounded currency levels may look unchanged even when a small movement occurred."
+    ],
+    "xMorningHook": "Meadow Lake’s proposed pulp-mill sale is a share deal: Domtar says mill-based employment will transfer at closing while fibre supply and deliveries continue normally until then.",
+    "featuredResource": {
+      "date": "2026-12-11",
+      "source": "daily-sheet",
+      "item": {
+        "title": "Throughput Accounting for Loggers",
+        "kind": "article",
+        "description": "Steve Bick’s article explains how to compare the net profit and return on investment of individual timber harvests rather than relying only on period totals.",
+        "source_url": "https://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/Throughput%20Accounting%20for%20Loggers.pdf",
+        "url": "https://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/Throughput%20Accounting%20for%20Loggers.pdf"
+      },
+      "cached": false
+    },
+    "displayDate": "December 11, 2026",
+    "url": "/2026/12/11/"
+  },
+  {
     "summary": "West Fraser plans lower capital spending in 2027. Also: Fraser fir root-rot losses and resistant-rootstock work, plus Michigan research on the next generation of hardwoods.",
     "socialText": "West Fraser’s 2027 capital plan puts upkeep and committed projects first. Today’s Woods Run Digest also follows Fraser fir root-rot work and Michigan hardwood regeneration.",
     "cardTeaser": "West Fraser plans a smaller capital budget",
