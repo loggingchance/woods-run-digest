@@ -15,5 +15,21 @@
     "posts_checked": 375
   },
   "checked_at": "2026-12-11T02:26:02.706102+00:00",
-  "attempt_started_at": "2026-12-11T02:26:02.909474+00:00"
+  "attempt_started_at": "2026-12-11T02:26:02.909474+00:00",
+  "post_id": "6b1b5f3da46e408d209913e9",
+  "provider_post": {
+    "id": "6b1b5f3da46e408d209913e9",
+    "text": "In one western North Carolina trial, about 800 of 2,400 Fraser firs died after seven or eight years, mostly from root rot.\n\nSource: NC State University, covered in the December 10 edition of The Woods Run Digest. Subscribe free through the link in bio.\n\n#Forestry #ChristmasTreeFarming #WoodsRunDigest",
+    "status": "scheduled",
+    "createdAt": "2026-12-11T02:26:05.094Z",
+    "dueAt": "2026-12-11T15:00:00.000Z",
+    "channelId": "6844cc71d6d25b49a1de682e",
+    "externalLink": null,
+    "assets": [
+      {
+        "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/instagram-recruitment/2026-12-11-fraser-fir-root-rot.jpg",
+        "mimeType": "image/jpeg"
+      }
+    ]
+  }
 }
