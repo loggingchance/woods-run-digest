@@ -122,6 +122,11 @@ def read_featured_resource(source, date, issue=None):
             raise ValueError('Featured resource selection date mismatch')
         if 'item' not in selection:
             raise ValueError('Featured resource selection is missing item')
+        # The December 12 owner-approved survey is web/email only.
+        # Keep the public selection intact without promoting it on social.
+        if (date == '2026-12-12' and isinstance(selection['item'], dict)
+                and selection['item'].get('url') == 'https://docs.google.com/forms/d/e/1FAIpQLSeji-WYH7mLkCOJkwmxX5Njz3j_lj0IAKVLXr3BLmWRD1Gugw/viewform?usp=header'):
+            return None
         return None if selection['item'] is None else _resource(selection['item'])
 
     page = source / date.replace('-', '/') / 'index.html'
