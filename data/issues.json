@@ -1,5 +1,50 @@
 [
   {
+    "summary": "Andy Aldrich combines maple, Christmas trees and firewood on a Vermont family farm; Québec lowers its future public-forest harvest ceiling; and new CLT storm-shelter research publishes test details.",
+    "socialText": "Andy Aldrich combines maple syrup, Christmas trees and firewood on one Vermont family farm. His approach joins seasonal sales, sugaring technology and succession planning.",
+    "cardTeaser": "Three businesses, one family farm",
+    "cardSubhead": "Andy Aldrich’s Vermont woods, maple and Christmas trees",
+    "date": "2026-12-12",
+    "strikingText": "Andy Aldrich makes maple syrup, Christmas trees and firewood fit one Vermont farm. Choose-and-cut sales and sugaring technology help him run it as a sole operator while planning for the next generation. https://woodsrun.forestenterprise.org/2026/12/12/",
+    "xMorningHook": "Andy Aldrich’s Vermont farm combines choose-and-cut Christmas trees, bulk maple syrup and firewood. His sugaring equipment and sales format help him manage the operation as a sole operator.",
+    "strikingSkip": false,
+    "strikingSource": "weekend_feature",
+    "weekendFeature": {
+      "kind": "profile",
+      "topic_id": "andy-aldrich-2026-12-12",
+      "title": "Andy Aldrich makes three forest businesses fit one farm",
+      "summary": "Andy Aldrich returned to his family’s Richmond, Vermont, farm as he wound down a home-building career. His aim was to make the property viable again and leave an operation the next generation could take over. Maple syrup, Christmas trees and timber helped finance the rebuilding, alongside personal savings.\n\nOn 150 acres, Aldrich grows about 4,000 Christmas trees, runs a 2,700-tap maple operation and cuts firewood. In his Vermont Agency of Agriculture questionnaire, he explains how choose-and-cut sales reduce the seasonal harvest burden, while tubing monitoring, reverse osmosis and an efficient evaporator help him manage sugaring as a sole operator.\n\nThe agency’s 2026 Fantastic Farmer profile also follows the land work: river buffers, grassed strips between Christmas-tree rows and protected sugarbush access. Aldrich says succession planning is under way. This is an account of an established family operation, recognized for stewardship and adaptation, rather than a newly launched farm.",
+      "sources": [
+        {
+          "label": "Andy Aldrich: first-person agency questionnaire",
+          "url": "https://agriculture.vermont.gov/2026-fantastic-farmer-andy-aldrich-aldrich-tree-and-maple-farm"
+        },
+        {
+          "label": "Vermont agency: farm and 2026 recognition",
+          "url": "https://agriculture.vermont.gov/maple-and-christmas-tree-farmer-recognized-2026-fantastic-farmer"
+        }
+      ],
+      "striking_text": "Andy Aldrich makes maple syrup, Christmas trees and firewood fit one Vermont farm. Choose-and-cut sales and sugaring technology help him run it as a sole operator while planning for the next generation. https://woodsrun.forestenterprise.org/2026/12/12/",
+      "placement": "lead"
+    },
+    "weekendFeatureStatus": "approved",
+    "featuredResource": {
+      "date": "2026-12-12",
+      "source": "daily-sheet",
+      "item": {
+        "title": "Woods Run Digest Reader Survey",
+        "kind": "survey",
+        "description": "Tell us what you’d like to see more of in this brief survey. We’ll use your answers to shape what we cover next.",
+        "source_url": "https://docs.google.com/forms/d/e/1FAIpQLSeji-WYH7mLkCOJkwmxX5Njz3j_lj0IAKVLXr3BLmWRD1Gugw/viewform?usp=header",
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLSeji-WYH7mLkCOJkwmxX5Njz3j_lj0IAKVLXr3BLmWRD1Gugw/viewform?usp=header"
+      },
+      "cached": false,
+      "editorial_override": "100th-edition-reader-survey"
+    },
+    "displayDate": "December 12, 2026",
+    "url": "/2026/12/12/"
+  },
+  {
     "summary": "BMI’s agreement to buy Meadow Lake emphasizes operating continuity; a Wisconsin assessment measures the wood-supply workforce; and a B.C. scorecard helps weigh wildfire-treatment trade-offs.",
     "socialText": "Meadow Lake’s pulp-mill sale agreement centers on keeping operations, fibre supply and deliveries moving. Also: Wisconsin’s wood-supply workforce and a wildfire-treatment scorecard.",
     "cardTeaser": "Keeping Meadow Lake running",
