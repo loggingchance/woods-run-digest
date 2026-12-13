@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-13",
+  "checked_at": "2026-12-13T09:54:19.554199+00:00",
+  "source_sha256": "3af7da5e7a0ff41cc6b1120edce95af6e701f89e0b1a6fb22d7a3b6516ced162",
+  "renderer_sha256": "f745c419dda7e8833fb49a3f0f168c4f76ee1bc9f01518c76a7b2be664f345ce",
+  "page_path": "2026/12/13/index.html",
+  "ready": true,
+  "generated_this_run": [
+    "card",
+    "video"
+  ],
+  "card": {
+    "path": "assets/cards/2026-12-13.png",
+    "dimensions": [
+      1200,
+      630
+    ],
+    "sha256": "f66781ed833908098b6879857a48c03c4dfb1bb03cee7125fe2043497bc81d14"
+  },
+  "video": {
+    "path": "assets/videos/2026-12-13.mp4",
+    "dimensions": [
+      1080,
+      1920
+    ],
+    "sha256": "50232b587f29d289f96db2689cd950a762da899abbc01110308af5bde2c4472e"
+  },
+  "publication_attempted": false,
+  "email_attempted": false
+}

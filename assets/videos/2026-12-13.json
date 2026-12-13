@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-13",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1125,
+  "duration_seconds": 37.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "Regents approve Cloquet land return and a research partnership",
+      "body": "University of Minnesota regents unanimously approved returning about 3,400 acres at the Cloquet Forestry Center to the Fond du Lac Band of Lake Superior Chippewa on December 10. The center lies entirely within the Band\u2019s reservation. The\u2026",
+      "region": "U.S. \u2014 MINNESOTA / DECEMBER 10 REGENTS VOTE",
+      "image": null
+    },
+    {
+      "headline": "Ponsse lowers its profit outlook as machine buyers hold back",
+      "body": "Ponsse now expects its 2026 euro-denominated operating profit to finish slightly below 2025\u2019s \u20ac41.6 million, replacing its earlier forecast of a result on par with last year.",
+      "region": "EQUIPMENT \u2014 GLOBAL / DECEMBER 10 COMPANY UPDATE",
+      "image": null
+    },
+    {
+      "headline": "Trex finances a rice-hull alternative for siding and trim",
+      "body": "Trex\u2019s December 8 alliance with Modern Mill supplies an initial US$25 million in financing, with additional contingent funding bringing potential total growth capital to US$75 million. Modern Mill makes ACRE, a rice-hull-and-PVC composite\u2026",
+      "region": "U.S. \u2014 MISSISSIPPI / EXTERIOR BUILDING MATERIALS",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "Timber Harvesting Systems in the Northeastern US / Northeastern Logging Productivity Spectrum",
+    "description": "This two-page PDF infographic presents northeastern timber-harvesting systems and the factors that influence logging productivity. It highlights how timber size, harvest intensity, terrain, extraction distance and operator skill affect the balance between felling and wood extraction.",
+    "url": "https://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/Timber%20Harvesting%20Systems%20and%20Harvesting%20Produ.pdf",
+    "kind": "infographic"
+  },
+  "publication_attempted": false
+}

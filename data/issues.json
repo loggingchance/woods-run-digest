@@ -1,5 +1,47 @@
 [
   {
+    "summary": "Cloquet’s land-return approval preserves forestry research through a new partnership; Ponsse lowers its machine-business outlook; and Trex finances an alternative siding platform. Sunday’s feature follows Glenn Reedy’s wooden tribute to his mother.",
+    "socialText": "Cloquet’s land-return approval pairs Fond du Lac ownership with continuing forestry research. Read about the partnership, forest-machine demand and an alternative-materials investment in today’s Digest.",
+    "cardTeaser": "Cloquet land return approved",
+    "cardSubhead": "A new partnership keeps forestry research on site",
+    "date": "2026-12-13",
+    "strikingText": "Some machines Glenn Reedy used for his roughly 7,000-piece wooden Christmas tribute were bought in 1979 to make pieces for his mother’s decorative painting. Decades later, they helped make her memorial. https://woodsrun.forestenterprise.org/2026/12/13/",
+    "strikingSkip": false,
+    "strikingSource": "weekend_feature",
+    "weekendFeature": {
+      "kind": "human_interest",
+      "topic_id": "glenn-reedy-2026-12-13",
+      "title": "The workshop behind Wrapped in Light",
+      "summary": "Glenn Reedy built Wrapped in Light from about 7,000 wooden pieces to honor his late mother, Dorris Sorensen. The Utah woodworker had spent years making custom circular staircases. For this project, cherry wood became a rotating Christmas display with music and more than 1,800 LEDs.\n\nAnnette Campbell’s November 29 KSL account traces the tools back to 1979, when the family bought woodworking equipment to make pieces for Sorensen’s decorative painting. Some of those same machines helped Reedy make his tribute decades later. KSL and FOX 13 reported on the piece as an entry for the Festival of Trees benefiting Primary Children’s Hospital.",
+      "sources": [
+        {
+          "label": "Annette Campbell, KSL: the craft and family history",
+          "url": "https://www.ksl.com/article/51648765/one-of-a-kind-festival-of-trees-entry-honors-mothers-legacy-through-light-and-craftsmanship"
+        },
+        {
+          "label": "FOX 13: Glenn Reedy’s dedication",
+          "url": "https://www.fox13now.com/news/local-news/utah-county/son-carefully-crafts-christmas-dedication-to-his-late-mother"
+        }
+      ],
+      "striking_text": "Some machines Glenn Reedy used for his roughly 7,000-piece wooden Christmas tribute were bought in 1979 to make pieces for his mother’s decorative painting. Decades later, they helped make her memorial. https://woodsrun.forestenterprise.org/2026/12/13/"
+    },
+    "weekendFeatureStatus": "approved",
+    "featuredResource": {
+      "date": "2026-12-13",
+      "source": "daily-sheet",
+      "item": {
+        "title": "Timber Harvesting Systems in the Northeastern US / Northeastern Logging Productivity Spectrum",
+        "kind": "infographic",
+        "description": "This two-page PDF infographic presents northeastern timber-harvesting systems and the factors that influence logging productivity. It highlights how timber size, harvest intensity, terrain, extraction distance and operator skill affect the balance between felling and wood extraction.",
+        "source_url": "https://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/Timber%20Harvesting%20Systems%20and%20Harvesting%20Produ.pdf",
+        "url": "https://img1.wsimg.com/blobby/go/b0235e40-160d-409a-a1fd-75965dacd99f/Timber%20Harvesting%20Systems%20and%20Harvesting%20Produ.pdf"
+      },
+      "cached": false
+    },
+    "displayDate": "December 13, 2026",
+    "url": "/2026/12/13/"
+  },
+  {
     "summary": "Andy Aldrich combines maple, Christmas trees and firewood on a Vermont family farm; Québec lowers its future public-forest harvest ceiling; and new CLT storm-shelter research publishes test details.",
     "socialText": "Andy Aldrich combines maple syrup, Christmas trees and firewood on one Vermont family farm. His approach joins seasonal sales, sugaring technology and succession planning.",
     "cardTeaser": "Three businesses, one family farm",
