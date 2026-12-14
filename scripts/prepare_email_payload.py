@@ -378,8 +378,9 @@ def compile_payload(page: str, issue: dict) -> dict:
         plain.append(text)
         for anchor in node.find_all('a',href=True):plain.append(normalize_url(anchor['href']))
     if len(source_paragraphs)<5:raise ValueError('Edition content is too short')
-    expected={normalize_url(a['href']) for a in article.find_all('a',href=True)}
-    if expected-urls:raise ValueError('Source link lost while compiling email')
+    all_expected={normalize_url(a['href']) for a in article.find_all('a',href=True)}
+    expected={link for link in all_expected if link not in ALPHA_CONTACT}
+    if all_expected-urls:raise ValueError('Source link lost while compiling email')
     item = (validate_feature(article, issue) if issue['date'] >= RESOURCE_START
             else featured_item(issue['date']))
     title, link = (item['title'], item['url']) if item else (None, None)
