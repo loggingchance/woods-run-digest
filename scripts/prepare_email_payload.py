@@ -231,7 +231,7 @@ def compile_payload(page: str, issue: dict) -> dict:
                    'p': {'style'}, 'a': {'href','style'}}
         for part in [publisher_note] + publisher_note.find_all(True):
             if (part.name not in allowed or part.attrs.keys() - allowed[part.name] or
-            if re.search(r'url\s*\(|expression\s*\(|@|\\', part.get('style', ''), re.I):
+                    re.search(r'url\\s*\\(|expression\\s*\\(|@|\\\\', part.get('style', ''), re.I)):
                 raise ValueError('Unsupported publisher-note markup')
         # The owner approved exactly this public reader form for the milestone
         # archive and the Saturday recovery box. Keep all other links restricted.
