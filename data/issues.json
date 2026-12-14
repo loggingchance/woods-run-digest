@@ -1,5 +1,162 @@
 [
   {
+    "date": "2026-12-14",
+    "summary": "An easement keeps Inland Northwest land in timber management; Fairmont changes from pulp to paper converting; Wisconsin seeks silviculture comments; Humboldt offers a forestry career-change degree.",
+    "socialText": "Inland Empire Paper sold development rights while retaining ownership and timber management on another 11,625 acres near Mount Spokane.",
+    "cardTeaser": "Development rights sold. Working forest retained.",
+    "cardSubhead": "Another 11,625 acres near Mount Spokane remain in forest use.",
+    "strikingText": "Humboldt’s new forestry master’s is for people with non-forestry degrees. Its capstone is a site-specific forest management plan, presented and defended publicly. https://woodsrun.forestenterprise.org/2026/12/14/",
+    "marketObservations": {
+      "diesel": {
+        "status": "verified",
+        "latest": "US$5.286/gal",
+        "observed": "Week of December 7, 2026; released December 8",
+        "change": [
+          "−US$0.188/gal",
+          "−3.4344172%"
+        ],
+        "comparison": "Versus November 30: US$5.474/gal",
+        "detail": "EIA U.S. on-highway diesel; taxes included",
+        "sources": [
+          {
+            "label": "EIA U.S. on-highway diesel; taxes included",
+            "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=EMD_EPD2D_PTE_NUS_DPG"
+          },
+          {
+            "label": "EIA December 8 release",
+            "url": "https://www.eia.gov/petroleum/gasdiesel/"
+          }
+        ]
+      },
+      "lumber_futures": {
+        "status": "verified",
+        "latest": "US$553.50/MBF",
+        "observed": "December 11, 2026 settlement",
+        "change": [
+          "+US$14.00/MBF",
+          "+2.595%"
+        ],
+        "comparison": "Versus December 4, 2026: US$539.50/MBF, same January 2027 contract",
+        "detail": "January 2027 lumber futures (CME LBRF27)",
+        "sources": [
+          {
+            "label": "Investing.com named-contract table",
+            "url": "https://www.investing.com/commodities/lumber-contracts"
+          },
+          {
+            "label": "Investing.com December 3 historical reading",
+            "url": "https://www.investing.com/commodities/lumber-historical-data"
+          }
+        ]
+      },
+      "madisons": {
+        "status": "verified",
+        "latest": "US$456.00/MBF",
+        "observed": "Week ending December 11, 2026",
+        "change": [
+          "+US$11.00/MBF",
+          "+2.472%"
+        ],
+        "comparison": "Versus week ending December 4: US$445.00/MBF",
+        "detail": "Madison’s weekly lumber index; dated publisher report checked December 14",
+        "sources": [
+          {
+            "label": "Madison’s December 11 index",
+            "url": "https://madisonsreport.com/madisons-lumber-prices-index-dec-11-2026-us456-mfbm/"
+          },
+          {
+            "label": "Madison’s current publisher reports",
+            "url": "https://madisonsreport.com/"
+          }
+        ]
+      },
+      "hardwood_ppi": {
+        "status": "verified",
+        "latest": "284.331 index points",
+        "observed": "October 2026; released November 13",
+        "change": [
+          "−1.251 points",
+          "−0.438%"
+        ],
+        "comparison": "Versus September 2026: 285.582",
+        "detail": "BLS WPU0812; 1982=100; not seasonally adjusted",
+        "sources": [
+          {
+            "label": "BLS hardwood lumber PPI via FRED",
+            "url": "https://fred.stlouisfed.org/data/WPU0812"
+          }
+        ]
+      },
+      "housing_starts": {
+        "status": "verified",
+        "latest": "864,000 units (SAAR)",
+        "observed": "October 2026; released November 18",
+        "change": [
+          "+33,000 units (SAAR)",
+          "+4.0%"
+        ],
+        "comparison": "Versus revised September 2026: 831,000",
+        "detail": "Census U.S. single-family starts; annualized estimate",
+        "sources": [
+          {
+            "label": "Census U.S. single-family starts; annualized estimate",
+            "url": "https://www.census.gov/construction/nrc/pdf/newresconst.pdf"
+          }
+        ]
+      },
+      "cad_usd": {
+        "status": "verified",
+        "latest": "C$1.4371 per US$1",
+        "observed": "Daily average, December 11, 2026",
+        "change": [
+          "−C$0.0007 per US$1",
+          "−0.04869%"
+        ],
+        "comparison": "Versus December 10: C$1.4378 per US$1; Canadian dollar strengthened",
+        "detail": "Bank of Canada; Canadian dollars per U.S. dollar",
+        "sources": [
+          {
+            "label": "Bank of Canada daily averages",
+            "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2026-12-10&end_date=2026-12-11"
+          }
+        ]
+      }
+    },
+    "marketCaveats": [
+      "The October single-family starts monthly change has a published ±9.0-percentage-point 90% confidence interval and is not statistically significant.",
+      "Display rounding follows the approved format. Changes are calculated from unrounded observations, so rounded currency levels may look unchanged even when a small movement occurred."
+    ],
+    "editorialWatch": {
+      "kind": "curtailment",
+      "items": [
+        {
+          "text": "ND Paper’s former Fairmont, West Virginia, recycled-pulp site is operating as ND Sheets Fairmont, converting rolls into copy paper. Paper Advance’s December 9 report describes a December 8 ceremony for a new eight-pocket sheeter, after industrial work resumed in spring. It reports about 3,500 tons converted in November against a 6,000-ton monthly target. This is a new downstream use of the site, not a restart of pulp production; no formal pulp-restart project or timetable has been announced.",
+          "sources": [
+            {
+              "label": "Paper Advance: Fairmont’s new use and limits",
+              "url": "https://www.paperadvance.com/news/industry-news/nd-paper-repurposes-former-fairmont-pulp-mill.html"
+            }
+          ],
+          "verified_on": "2026-12-14"
+        }
+      ]
+    },
+    "featuredResource": {
+      "date": "2026-12-14",
+      "source": "daily-sheet",
+      "item": {
+        "title": "PATH 4.0 — Planning & Analysis in Timber Harvesting",
+        "kind": "app",
+        "description": "PATH is a logging-business profitability app that brings overhead, equipment, labor, fuel and production into one analysis. Enter business and product figures to examine profit or loss for a selected operating period or job.",
+        "source_url": "https://path.lumbermen.org/",
+        "url": "https://path.lumbermen.org/"
+      },
+      "cached": false
+    },
+    "displayDate": "December 14, 2026",
+    "url": "/2026/12/14/"
+  },
+  {
     "summary": "Cloquet’s land-return approval preserves forestry research through a new partnership; Ponsse lowers its machine-business outlook; and Trex finances an alternative siding platform. Sunday’s feature follows Glenn Reedy’s wooden tribute to his mother.",
     "socialText": "Cloquet’s land-return approval pairs Fond du Lac ownership with continuing forestry research. Read about the partnership, forest-machine demand and an alternative-materials investment in today’s Digest.",
     "cardTeaser": "Cloquet land return approved",

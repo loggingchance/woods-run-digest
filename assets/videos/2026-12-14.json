@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-14",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1125,
+  "duration_seconds": 37.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "Development rights sold, working forest retained",
+      "body": "INLAND NORTHWEST \u2014 WORKING FORESTS / DECEMBER 9 AGREEMENT",
+      "region": "WOODS RUN",
+      "image": null
+    },
+    {
+      "headline": "Wisconsin asks foresters to review regeneration guidance",
+      "body": "GREAT LAKES \u2014 WISCONSIN / SILVICULTURE GUIDANCE",
+      "region": "WOODS RUN",
+      "image": null
+    },
+    {
+      "headline": "A forestry degree for people trained in something else",
+      "body": "U.S. WEST \u2014 CALIFORNIA / DECEMBER 10 WORKFORCE ANNOUNCEMENT",
+      "region": "WOODS RUN",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "PATH 4.0 \u2014 Planning & Analysis in Timber Harvesting",
+    "description": "PATH is a logging-business profitability app that brings overhead, equipment, labor, fuel and production into one analysis. Enter business and product figures to examine profit or loss for a selected operating period or job.",
+    "url": "https://path.lumbermen.org/",
+    "kind": "app"
+  },
+  "publication_attempted": false
+}
