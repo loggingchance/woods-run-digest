@@ -72,6 +72,8 @@ def social_follow_html():
 
 def normalize_url(value: str) -> str:
     value=urljoin(SITE+'/', value.strip())
+    if value == 'tel:+12698577804':
+        return value
     parsed=urlsplit(value)
     if parsed.scheme not in ('https','http','mailto'):
         raise ValueError('Unsafe link in public issue')
@@ -187,6 +189,40 @@ def wet_woods_christmas_panel(article, day):
     return panel
 
 
+ALPHA_DAYS = {'2026-12-15', '2026-12-18'}
+ALPHA_TRACKER = 'https://woods-run-counter.steve760060.chatgpt.site/go/alpha?placement='
+ALPHA_IMAGE = SITE + '/assets/sponsors/alpha-nurseries-foliage.jpg'
+ALPHA_CONTACT = ['mailto:sales@alphanurseries.com', 'tel:+12698577804']
+
+
+def alpha_panel(article, day):
+    panels = article.select('section.alpha-nurseries-ad')
+    if not panels:
+        # Tracking is noncritical: an absent ad must never stop the digest.
+        return None
+    if len(panels) != 1 or day not in ALPHA_DAYS:
+        raise ValueError('Unexpected Alpha Nurseries placement')
+    panel = panels[0]
+    web_link = ALPHA_TRACKER + day + '-web'
+    email_link = ALPHA_TRACKER + day + '-email'
+    links = panel.select('a')
+    if (panel.get('data-ad-date') != day or
+            [a.get('href') for a in links] != [web_link, web_link] + ALPHA_CONTACT or
+            [img.get('src') for img in panel.select('img')] != [ALPHA_IMAGE] or
+            panel.select_one('a a')):
+        raise ValueError('Invalid Alpha Nurseries ad links or asset')
+    allowed = {'table': {'width','cellpadding','cellspacing','border','role','style'},
+               'tr': set(), 'td': {'style'}, 'a': {'href','style'},
+               'img': {'src','width','alt','style'}, 'span': {'style'}, 'br': set(), 'strong': set()}
+    for node in panel.find_all(True):
+        if (node.name not in allowed or node.attrs.keys() - allowed[node.name] or
+                re.search(r'url\s*\(|expression\s*\(|@|\\', node.get('style',''), re.I)):
+            raise ValueError('Unsupported Alpha Nurseries ad markup')
+    for a in links[:2]:
+        a['href'] = email_link
+    return panel
+
+
 def compile_payload(page: str, issue: dict) -> dict:
     soup=BeautifulSoup(page,'html.parser')
     article=soup.select_one('article.edition-wrap')
@@ -209,6 +245,7 @@ def compile_payload(page: str, issue: dict) -> dict:
     sponsor = validate_sponsor(article, issue['date'])
     service_panel = newsletter_service_panel(article, issue['date'])
     wet_ad = wet_woods_christmas_panel(article, issue['date'])
+    alpha_ad = alpha_panel(article, issue['date'])
     forest_art = article.select('section.forest-art')
     if len(forest_art) > 1 or (forest_art and date.fromisoformat(issue['date']).weekday() != 0):
         raise ValueError('Forest Art must be a single Monday feature')
@@ -277,6 +314,16 @@ def compile_payload(page: str, issue: dict) -> dict:
             plain.extend(texts); source_paragraphs.extend(texts)
             urls.update(a['href'] for a in sponsor.find_all('a', href=True))
             urls.update(i['src'] for i in sponsor.find_all('img', src=True))
+            continue
+        if node is alpha_ad:
+            body.append(str(alpha_ad))
+            lines = [row.get_text(' ', strip=True) for row in alpha_ad.select('tr')]
+            plain.extend(lines + ['Explore Alpha Nurseries: ' + ALPHA_TRACKER + issue['date'] + '-email'])
+            source_paragraphs.extend(lines)
+            urls.update(normalize_url(a['href']) for a in alpha_ad.select('a'))
+            urls.add(ALPHA_IMAGE)
+            continue
+        if alpha_ad and alpha_ad in node.parents:
             continue
         if node is wet_ad:
             body.append(str(wet_ad))
