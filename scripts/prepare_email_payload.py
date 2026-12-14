@@ -209,6 +209,19 @@ def compile_payload(page: str, issue: dict) -> dict:
     sponsor = validate_sponsor(article, issue['date'])
     service_panel = newsletter_service_panel(article, issue['date'])
     wet_ad = wet_woods_christmas_panel(article, issue['date'])
+    forest_art = article.select('section.forest-art')
+    if len(forest_art) > 1 or (forest_art and date.fromisoformat(issue['date']).weekday() != 0):
+        raise ValueError('Forest Art must be a single Monday feature')
+    forest_art = forest_art[0] if forest_art else None
+    if forest_art:
+        for part in [forest_art] + forest_art.find_all(True):
+            if part.name not in {'section', 'h2', 'p', 'a', 'strong', 'em'}:
+                raise ValueError('Unsupported Forest Art markup')
+            if re.search(r'url\s*\(|expression\s*\(|@|\\', part.get('style', ''), re.I):
+                raise ValueError('Unsafe Forest Art style')
+            part.attrs = {k: v for k, v in part.attrs.items() if k in {'class', 'style', 'href'}}
+            if part.name == 'a':
+                part['href'] = normalize_url(part.get('href', ''))
     publisher_notes = article.select('section.publisher-note')
     if len(publisher_notes) > 1:
         raise ValueError('Duplicate publisher note')
@@ -218,7 +231,7 @@ def compile_payload(page: str, issue: dict) -> dict:
                    'p': {'style'}, 'a': {'href','style'}}
         for part in [publisher_note] + publisher_note.find_all(True):
             if (part.name not in allowed or part.attrs.keys() - allowed[part.name] or
-                    re.search(r'url\s*\(|expression\s*\(|@|\\', part.get('style',''), re.I)):
+            if re.search(r'url\s*\(|expression\s*\(|@|\\', part.get('style', ''), re.I):
                 raise ValueError('Unsupported publisher-note markup')
         # The owner approved exactly this public reader form for the milestone
         # archive and the Saturday recovery box. Keep all other links restricted.
@@ -238,6 +251,16 @@ def compile_payload(page: str, issue: dict) -> dict:
     validate_market_table(article, issue['date'])
     urls=set(); body=[]; plain=[]; source_paragraphs=[]
     for node in article.find_all(['section','div','h1','h2','h3','p','li','blockquote','figure','table']):
+        if node is forest_art:
+            body.append(str(forest_art))
+            lines = [part.get_text(' ', strip=True) for part in forest_art.select('h2,p')]
+            links = [normalize_url(a['href']) for a in forest_art.find_all('a', href=True)]
+            plain.extend(['FOREST ART'] + lines[1:] + links)
+            source_paragraphs.extend(['FOREST ART'] + lines[1:])
+            urls.update(links)
+            continue
+        if forest_art and forest_art in node.parents:
+            continue
         if node is publisher_note:
             body.append(str(publisher_note))
             lines = [part.get_text(' ', strip=True) for part in publisher_note.select('h2,p')]
