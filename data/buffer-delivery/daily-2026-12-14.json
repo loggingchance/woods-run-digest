@@ -1,0 +1,221 @@
+{
+  "run_id": "daily-2026-12-14",
+  "date": "2026-12-14",
+  "channels": {
+    "x": {
+      "duplicate_search": {
+        "complete": true,
+        "posts_checked": 472
+      },
+      "attempt_started_at": "2026-12-14T09:59:06.458369Z",
+      "newly_created": true,
+      "post_id": "6b1fbdea393dc6031be4102b",
+      "status": "scheduled",
+      "due_at": "2026-12-14T11:00:00.000Z",
+      "created_at": "2026-12-14T09:59:06.548Z",
+      "external_url": null,
+      "assets": [],
+      "provider_text": "Inland Empire Paper sold development rights while retaining ownership and timber management on another 11,625 acres near Mount Spokane.\n\nhttps://woodsrun.forestenterprise.org/2026/12/14/",
+      "error": null,
+      "schedule_verified": true,
+      "provider_sent": false,
+      "delivery_state": "scheduled",
+      "existing_delivery": true,
+      "public_visibility": "not_independently_verified"
+    },
+    "instagram": {
+      "schedule_verified": true,
+      "provider_sent": false,
+      "existing_delivery": true,
+      "public_visibility": "not_independently_verified",
+      "delivery_state": "scheduled",
+      "duplicate_search": {
+        "complete": true,
+        "posts_checked": 380
+      },
+      "attempt_started_at": "2026-12-14T09:59:07.855640Z",
+      "newly_created": true,
+      "post_id": "6b1fbdec7d6611c6f4f9113f",
+      "status": "scheduled",
+      "due_at": "2026-12-14T11:00:00.000Z",
+      "created_at": "2026-12-14T09:59:08.177Z",
+      "external_url": null,
+      "assets": [
+        {
+          "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-14.mp4",
+          "mimeType": "video/mp4"
+        }
+      ],
+      "provider_text": "Woods Run Digest — December 14, 2026\n\nDaily North American forestry & forest-products intelligence from The Forest Business School.\n\nRead today’s edition: https://woodsrun.forestenterprise.org/2026/12/14/\n\nToday's Featured Resource\nPATH 4.0 — Planning & Analysis in Timber Harvesting\nhttps://path.lumbermen.org/",
+      "error": null
+    },
+    "youtube": {
+      "duplicate_search": {
+        "complete": true,
+        "posts_checked": 141
+      },
+      "attempt_started_at": "2026-12-14T09:59:08.876988Z",
+      "newly_created": true,
+      "post_id": "6b1fbdedb16071c04eaaf17a",
+      "status": "scheduled",
+      "due_at": "2026-12-14T11:00:00.000Z",
+      "created_at": "2026-12-14T09:59:09.469Z",
+      "external_url": null,
+      "assets": [
+        {
+          "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-14.mp4",
+          "mimeType": "video/mp4"
+        }
+      ],
+      "provider_text": "Woods Run Digest — December 14, 2026\n\nAn easement keeps Inland Northwest land in timber management; Fairmont changes from pulp to paper converting; Wisconsin seeks silviculture comments; Humboldt offers a forestry career-change degree.\n\nRead the full edition: https://woodsrun.forestenterprise.org/2026/12/14/\n\nDaily forestry & forest-products intelligence from The Forest Business School.\n\nToday's Featured Resource\nPATH 4.0 — Planning & Analysis in Timber Harvesting\nhttps://path.lumbermen.org/",
+      "error": null,
+      "schedule_verified": true,
+      "provider_sent": false,
+      "delivery_state": "scheduled",
+      "existing_delivery": true,
+      "public_visibility": "not_independently_verified"
+    }
+  },
+  "checked_at": "2026-12-14T09:59:04.089692Z",
+  "requested_action": "schedule_daily",
+  "requested_channels": [
+    "x",
+    "instagram",
+    "youtube"
+  ],
+  "required_daily_channels": [
+    "x",
+    "instagram",
+    "youtube"
+  ],
+  "daily_target_due_at": "2026-12-14T11:00:00Z",
+  "channel_identity": [
+    {
+      "id": "6ab14319ea19ca0bdea627e2",
+      "name": "Logging Chance",
+      "service": "youtube",
+      "serviceId": "UCq-PscVBAKjmVE39qb2NyCg",
+      "externalLink": "https://www.youtube.com/channel/UCq-PscVBAKjmVE39qb2NyCg",
+      "isDisconnected": false,
+      "isLocked": false,
+      "isQueuePaused": false,
+      "timezone": "America/Denver"
+    },
+    {
+      "id": "6844cc71d6d25b49a1de682e",
+      "name": "northeastforests",
+      "service": "instagram",
+      "serviceId": "17841412643805979",
+      "externalLink": "https://instagram.com/northeastforests",
+      "isDisconnected": false,
+      "isLocked": false,
+      "isQueuePaused": false,
+      "timezone": "America/Denver"
+    },
+    {
+      "id": "6843193ed6d25b49a145ff6e",
+      "name": "ForestBizSchool",
+      "service": "twitter",
+      "serviceId": "1487833905197637637",
+      "externalLink": "https://twitter.com/ForestBizSchool",
+      "isDisconnected": false,
+      "isLocked": false,
+      "isQueuePaused": false,
+      "timezone": "America/Denver"
+    }
+  ],
+  "due_at": "2026-12-14T11:00:00Z",
+  "preflight_by_channel": {
+    "x": {
+      "page": {
+        "url": "https://woodsrun.forestenterprise.org/2026/12/14/",
+        "final_url": "https://woodsrun.forestenterprise.org/2026/12/14/",
+        "http_status": 200,
+        "content_type": "text/html",
+        "content_verified": true
+      },
+      "link_card": {
+        "page_url": "https://woodsrun.forestenterprise.org/2026/12/14/",
+        "image_url": "https://woodsrun.forestenterprise.org/assets/cards/2026-12-14.png",
+        "card": "summary_large_image",
+        "image_bytes": 207449,
+        "metadata_verified": true
+      },
+      "card": {
+        "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/cards/2026-12-14.png",
+        "dimensions": [
+          1200,
+          630
+        ],
+        "bytes": 207449,
+        "public": {
+          "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/cards/2026-12-14.png",
+          "final_url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/cards/2026-12-14.png",
+          "http_status": 200,
+          "content_type": "image/png",
+          "content_verified": true
+        }
+      }
+    },
+    "instagram": {
+      "page": {
+        "url": "https://woodsrun.forestenterprise.org/2026/12/14/",
+        "final_url": "https://woodsrun.forestenterprise.org/2026/12/14/",
+        "http_status": 200,
+        "content_type": "text/html",
+        "content_verified": true
+      },
+      "video": {
+        "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-14.mp4",
+        "dimensions": [
+          [
+            1080,
+            1920
+          ]
+        ],
+        "bytes": 1430068,
+        "public": {
+          "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-14.mp4",
+          "final_url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-14.mp4",
+          "http_status": 200,
+          "content_type": "application/octet-stream",
+          "content_verified": true
+        }
+      }
+    },
+    "youtube": {
+      "page": {
+        "url": "https://woodsrun.forestenterprise.org/2026/12/14/",
+        "final_url": "https://woodsrun.forestenterprise.org/2026/12/14/",
+        "http_status": 200,
+        "content_type": "text/html",
+        "content_verified": true
+      },
+      "video": {
+        "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-14.mp4",
+        "dimensions": [
+          [
+            1080,
+            1920
+          ]
+        ],
+        "bytes": 1430068,
+        "public": {
+          "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-14.mp4",
+          "final_url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-14.mp4",
+          "http_status": 200,
+          "content_type": "application/octet-stream",
+          "content_verified": true
+        }
+      }
+    }
+  },
+  "all_scheduled": true,
+  "daily_idempotent": true,
+  "all_provider_sent": false,
+  "all_public_verified": false,
+  "all_daily_channels_provider_sent": false,
+  "all_daily_channels_scheduled": true,
+  "email_verified": false,
+  "complete": false
+}
