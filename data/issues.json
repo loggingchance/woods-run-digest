@@ -1,5 +1,170 @@
 [
   {
+    "date": "2026-12-15",
+    "summary": "North Yuba connects new funding with completed forest work; a Canada–India pact would change furniture tariffs; Massena plans a millwork expansion; and California’s Schlafer Logging explains how its crews fit together.",
+    "socialText": "North Yuba reports more than 4,800 acres treated in 2026 and a new award to keep forest work moving. Read today’s Woods Run Digest.",
+    "cardTeaser": "North Yuba keeps forest work moving",
+    "cardSubhead": "Completed treatments and a new award connect wood removal with watershed work.",
+    "strikingText": "Antone Schlafer runs mechanical, Cat and yarder crews as separate sides of one logging business. His reason: move through harvest units without the crews getting in one another’s way. https://woodsrun.forestenterprise.org/2026/12/15/",
+    "marketObservations": {
+      "diesel": {
+        "status": "verified",
+        "latest": "US$5.286/gal",
+        "observed": "Week of December 7, 2026; released December 8",
+        "change": [
+          "−US$0.188/gal",
+          "−3.4344172%"
+        ],
+        "comparison": "Versus November 30: US$5.474/gal",
+        "detail": "EIA U.S. on-highway diesel; taxes included",
+        "sources": [
+          {
+            "label": "EIA U.S. on-highway diesel; taxes included",
+            "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=EMD_EPD2D_PTE_NUS_DPG"
+          },
+          {
+            "label": "EIA December 8 release",
+            "url": "https://www.eia.gov/petroleum/gasdiesel/"
+          }
+        ]
+      },
+      "lumber_futures": {
+        "status": "verified",
+        "latest": "US$553.50/MBF",
+        "observed": "December 14, 2026 settlement",
+        "change": [
+          "+US$7.50/MBF",
+          "+1.373626%"
+        ],
+        "comparison": "Versus December 7, 2026: US$546.00/MBF, same January 2027 contract",
+        "detail": "January 2027 lumber futures (CME LBRF27)",
+        "sources": [
+          {
+            "label": "Investing.com named-contract table",
+            "url": "https://www.investing.com/commodities/lumber-contracts"
+          },
+          {
+            "label": "Investing.com December 7 comparison",
+            "url": "https://www.investing.com/commodities/lumber-historical-data"
+          },
+          {
+            "label": "DTN January settlement via Farm Credit East",
+            "url": "https://www.farmcrediteast.com/en/resources/DTNMarketWeather"
+          }
+        ]
+      },
+      "madisons": {
+        "status": "verified",
+        "latest": "US$456.00/MBF",
+        "observed": "Week ending December 11, 2026",
+        "change": [
+          "+US$11.00/MBF",
+          "+2.472%"
+        ],
+        "comparison": "Versus week ending December 4: US$445.00/MBF",
+        "detail": "Madison’s weekly lumber index; latest dated publisher report checked December 15",
+        "sources": [
+          {
+            "label": "Madison’s December 11 index",
+            "url": "https://madisonsreport.com/madisons-lumber-prices-index-dec-11-2026-us456-mfbm/"
+          },
+          {
+            "label": "Madison’s current publisher reports",
+            "url": "https://madisonsreport.com/"
+          }
+        ]
+      },
+      "hardwood_ppi": {
+        "status": "verified",
+        "latest": "284.331 index points",
+        "observed": "October 2026; released November 13",
+        "change": [
+          "−1.251 points",
+          "−0.438%"
+        ],
+        "comparison": "Versus September 2026: 285.582",
+        "detail": "BLS WPU0812; 1982=100; not seasonally adjusted",
+        "sources": [
+          {
+            "label": "BLS hardwood lumber PPI via FRED",
+            "url": "https://fred.stlouisfed.org/data/WPU0812"
+          }
+        ]
+      },
+      "housing_starts": {
+        "status": "verified",
+        "latest": "864,000 units (SAAR)",
+        "observed": "October 2026; released November 18",
+        "change": [
+          "+33,000 units (SAAR)",
+          "+4.0%"
+        ],
+        "comparison": "Versus revised September 2026: 831,000",
+        "detail": "Census U.S. single-family starts; annualized estimate",
+        "sources": [
+          {
+            "label": "Census U.S. single-family starts; annualized estimate",
+            "url": "https://www.census.gov/construction/nrc/pdf/newresconst.pdf"
+          }
+        ]
+      },
+      "cad_usd": {
+        "status": "verified",
+        "latest": "C$1.4428 per US$1",
+        "observed": "Daily average, December 14, 2026",
+        "change": [
+          "+C$0.0057 per US$1",
+          "+0.396632%"
+        ],
+        "comparison": "Versus December 11: C$1.4371 per US$1; Canadian dollar weakened",
+        "detail": "Bank of Canada; Canadian dollars per U.S. dollar",
+        "sources": [
+          {
+            "label": "Bank of Canada daily averages",
+            "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2026-12-11&end_date=2026-12-14"
+          }
+        ]
+      }
+    },
+    "marketCaveats": [
+      "The October single-family starts monthly change has a published ±9.0-percentage-point 90% confidence interval and is not statistically significant.",
+      "Display rounding follows the approved format. Changes are calculated from unrounded observations, so rounded currency levels may look unchanged even when a small movement occurred."
+    ],
+    "editorialWatch": {
+      "kind": "trade_policy",
+      "items": [
+        {
+          "text": "Canada and India concluded trade-agreement negotiations December 12. India’s December 13 backgrounder says Canadian tariffs of up to 18% on Indian wooden furniture and handicrafts would be removed upon entry into force. The countries are working toward signing in 2027; no effective date is established. For Canadian manufacturers and importers, this is a prospective change in market access, not a tariff reduction already available. It does not change Canadian lumber’s U.S. duty treatment.",
+          "sources": [
+            {
+              "label": "India: furniture tariff terms and signing plans",
+              "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=161052&reg=48&lang=2"
+            },
+            {
+              "label": "Canada: negotiations concluded December 12",
+              "url": "https://www.pm.gc.ca/en/news/speeches/2026/12/12/prime-minister-carney-deepens-partnership-india-across-trade-security"
+            }
+          ],
+          "verified_on": "2026-12-15"
+        }
+      ]
+    },
+    "featuredResource": {
+      "date": "2026-12-15",
+      "source": "daily-sheet",
+      "item": {
+        "title": "Business and Market Responses to the Loss of Low-Grade Wood Markets in the United States",
+        "kind": "report",
+        "description": "This online research report examines business and market responses when outlets for low-grade wood disappear. Its comparisons of processors, cooperative approaches, institutional demand and residual markets help readers assess replacement-market options and their operating constraints.",
+        "source_url": "https://pivot.vtfbs.com/",
+        "url": "https://pivot.vtfbs.com/"
+      },
+      "cached": false
+    },
+    "displayDate": "December 15, 2026",
+    "url": "/2026/12/15/"
+  },
+  {
     "date": "2026-12-14",
     "summary": "An easement keeps Inland Northwest land in timber management; Fairmont changes from pulp to paper converting; Wisconsin seeks silviculture comments; Humboldt offers a forestry career-change degree.",
     "socialText": "Inland Empire Paper sold development rights while retaining ownership and timber management on another 11,625 acres near Mount Spokane.",
