@@ -25,7 +25,10 @@ jobs:
           ch=[c for c in channels if c['id']=='6844cc71d6d25b49a1de682e']
           assert len(ch)==1 and ch[0]['name']=='northeastforests' and ch[0]['service']=='instagram'
           posts=b.recent(org,ch[0]['id'])
-          print('CAMPAIGN_AUDIT '+json.dumps({'channel':ch[0],'complete_history':True,'count':len(posts),'posts':posts},ensure_ascii=False))
+          slots=('2026-12-16T15:00:00.000Z','2026-12-18T15:00:00.000Z')
+          check={when:sum(p.get('dueAt')==when and p.get('status') in b.BLOCKING for p in posts) for when in slots}
+          prior=sum('schlafer' in p.get('text','').casefold() and ('27' in p.get('text','').casefold() or 'three people' in p.get('text','').casefold()) for p in posts)
+          print('CAMPAIGN_AUDIT '+json.dumps({'channel':ch[0]['name'],'complete_history':True,'count':len(posts),'slot_counts':check,'similar_story_count':prior,'channel_ready':not any(ch[0][k] for k in ('isDisconnected','isLocked','isQueuePaused'))}))
           PY
 # Instagram-only fact-card queue reconciliation: 2026-11-11.
 
@@ -38,3 +41,5 @@ jobs:
 # Read-only December 9 fact-card slot reconciliation.
 
 # Read-only December 11 fact-card slot reconciliation.
+
+# December 16 slot audit: report aggregate evidence only.
