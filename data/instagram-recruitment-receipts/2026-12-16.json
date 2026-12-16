@@ -15,5 +15,21 @@
     "posts_checked": 382
   },
   "checked_at": "2026-12-16T02:57:20.916148+00:00",
-  "attempt_started_at": "2026-12-16T02:57:21.051111+00:00"
+  "attempt_started_at": "2026-12-16T02:57:21.051111+00:00",
+  "post_id": "6b21fe133bd148c2c9a4236c",
+  "provider_post": {
+    "id": "6b21fe133bd148c2c9a4236c",
+    "text": "Mendocino-based Schlafer Logging grew from three employees to 27 over several years.\n\nSource: TimberWest’s interview with Antone Schlafer, covered in the Dec. 15 edition of The Woods Run Digest. Subscribe free through the link in bio.\n\n#Forestry #Logging #WoodsRunDigest",
+    "status": "scheduled",
+    "createdAt": "2026-12-16T02:57:23.044Z",
+    "dueAt": "2026-12-16T15:00:00.000Z",
+    "channelId": "6844cc71d6d25b49a1de682e",
+    "externalLink": null,
+    "assets": [
+      {
+        "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/instagram-recruitment/2026-12-16-schlafer-logging.jpg",
+        "mimeType": "image/jpeg"
+      }
+    ]
+  }
 }
