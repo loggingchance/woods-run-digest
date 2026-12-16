@@ -137,6 +137,8 @@ def newsletter_service_panel(article, day):
     link = panel.select('a[href]')
     expected_link = 'mailto:steve@northeastforests.com?subject=Weekly%20newsletter%20service'
     sharing = panel.find_next_sibling()
+    if day == '2026-12-18' and sharing and 'reader-survey-reminder' in sharing.get('class', []):
+        sharing = sharing.find_next_sibling()
     top = panel.find_all(recursive=False)
     if (len(panels) != 1 or day < '2026-11-17'
             or date.fromisoformat(day).weekday() not in (1, 4)
