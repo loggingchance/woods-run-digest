@@ -286,8 +286,28 @@ def compile_payload(page: str, issue: dict) -> dict:
     for element in article.select('nav, .edition-nav' if sponsor or service_panel else 'nav, .edition-nav, .growth-strip'):
         element.decompose()
     validate_market_table(article, issue['date'])
+    approved_survey = 'https://docs.google.com/forms/d/e/1FAIpQLSeji-WYH7mLkCOJkwmxX5Njz3j_lj0IAKVLXr3BLmWRD1Gugw/viewform?usp=header'
+    survey_callout = article.select_one('section.reader-survey-reminder') if '2026-12-16' <= issue['date'] <= '2026-12-18' else None
+    if survey_callout:
+        if len(article.select('section.reader-survey-reminder')) != 1:
+            raise ValueError('Duplicate outlined survey callout')
+        if survey_callout.get_text(' ', strip=True) != 'Help shape what we cover next. Take our brief reader survey.':
+            raise ValueError('Altered survey callout copy')
+        if [a.get('href') for a in survey_callout.select('a')] != [approved_survey]:
+            raise ValueError('Altered survey callout destination')
+        for part in [survey_callout] + survey_callout.find_all(True):
+            if part.name not in {'section', 'p', 'a'}:
+                raise ValueError('Unsupported survey callout markup')
     urls=set(); body=[]; plain=[]; source_paragraphs=[]
     for node in article.find_all(['section','div','h1','h2','h3','p','li','blockquote','figure','table']):
+        if node is survey_callout:
+            body.append(str(survey_callout))
+            plain.extend([survey_callout.get_text(' ', strip=True), approved_survey])
+            source_paragraphs.append(survey_callout.get_text(' ', strip=True))
+            urls.add(approved_survey)
+            continue
+        if survey_callout and survey_callout in node.parents:
+            continue
         if node is forest_art:
             body.append(str(forest_art))
             lines = [part.get_text(' ', strip=True) for part in forest_art.select('h2,p')]
