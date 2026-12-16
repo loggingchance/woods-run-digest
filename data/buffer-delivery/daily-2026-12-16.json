@@ -1,0 +1,221 @@
+{
+  "run_id": "daily-2026-12-16",
+  "date": "2026-12-16",
+  "channels": {
+    "x": {
+      "duplicate_search": {
+        "complete": true,
+        "posts_checked": 475
+      },
+      "attempt_started_at": "2026-12-16T09:53:50.106287Z",
+      "newly_created": true,
+      "post_id": "6b225fae49a8613af82f7274",
+      "status": "scheduled",
+      "due_at": "2026-12-16T11:00:00.000Z",
+      "created_at": "2026-12-16T09:53:50.220Z",
+      "external_url": null,
+      "assets": [],
+      "provider_text": "Boots & Body Cameras examines New York Forest Rangers’ rescue and stewardship work—and the field needs behind boots, trail repairs and campsite rehabilitation.\n\nhttps://woodsrun.forestenterprise.org/2026/12/16/",
+      "error": null,
+      "schedule_verified": true,
+      "provider_sent": false,
+      "delivery_state": "scheduled",
+      "existing_delivery": true,
+      "public_visibility": "not_independently_verified"
+    },
+    "instagram": {
+      "schedule_verified": true,
+      "provider_sent": false,
+      "existing_delivery": true,
+      "public_visibility": "not_independently_verified",
+      "delivery_state": "scheduled",
+      "duplicate_search": {
+        "complete": true,
+        "posts_checked": 383
+      },
+      "attempt_started_at": "2026-12-16T09:53:51.927709Z",
+      "newly_created": true,
+      "post_id": "6b225fb0b300b6f928280d46",
+      "status": "scheduled",
+      "due_at": "2026-12-16T11:00:00.000Z",
+      "created_at": "2026-12-16T09:53:52.241Z",
+      "external_url": null,
+      "assets": [
+        {
+          "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-16.mp4",
+          "mimeType": "video/mp4"
+        }
+      ],
+      "provider_text": "Woods Run Digest — December 16, 2026\n\nDaily North American forestry & forest-products intelligence from The Forest Business School.\n\nRead today’s edition: https://woodsrun.forestenterprise.org/2026/12/16/\n\nToday's Featured Resource\nThe FBS Podcast on Apple Podcasts\nhttps://podcasts.apple.com/us/podcast/the-fbs-podcast/id1787404977",
+      "error": null
+    },
+    "youtube": {
+      "duplicate_search": {
+        "complete": true,
+        "posts_checked": 143
+      },
+      "attempt_started_at": "2026-12-16T09:53:53.114950Z",
+      "newly_created": true,
+      "post_id": "6b225fb115afc7cfb0aadb29",
+      "status": "scheduled",
+      "due_at": "2026-12-16T11:00:00.000Z",
+      "created_at": "2026-12-16T09:53:53.399Z",
+      "external_url": null,
+      "assets": [
+        {
+          "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-16.mp4",
+          "mimeType": "video/mp4"
+        }
+      ],
+      "provider_text": "Woods Run Digest — December 16, 2026\n\nBoots & Body Cameras examines New York Rangers’ field needs; Conifex curtails Mackenzie sawing again; Washington State studies Christmas-tree aroma; and SilviCast explores integrative forest management.\n\nRead the full edition: https://woodsrun.forestenterprise.org/2026/12/16/\n\nDaily forestry & forest-products intelligence from The Forest Business School.\n\nToday's Featured Resource\nThe FBS Podcast on Apple Podcasts\nhttps://podcasts.apple.com/us/podcast/the-fbs-podcast/id1787404977",
+      "error": null,
+      "schedule_verified": true,
+      "provider_sent": false,
+      "delivery_state": "scheduled",
+      "existing_delivery": true,
+      "public_visibility": "not_independently_verified"
+    }
+  },
+  "checked_at": "2026-12-16T09:53:47.378441Z",
+  "requested_action": "schedule_daily",
+  "requested_channels": [
+    "x",
+    "instagram",
+    "youtube"
+  ],
+  "required_daily_channels": [
+    "x",
+    "instagram",
+    "youtube"
+  ],
+  "daily_target_due_at": "2026-12-16T11:00:00Z",
+  "channel_identity": [
+    {
+      "id": "6ab14319ea19ca0bdea627e2",
+      "name": "Logging Chance",
+      "service": "youtube",
+      "serviceId": "UCq-PscVBAKjmVE39qb2NyCg",
+      "externalLink": "https://www.youtube.com/channel/UCq-PscVBAKjmVE39qb2NyCg",
+      "isDisconnected": false,
+      "isLocked": false,
+      "isQueuePaused": false,
+      "timezone": "America/Denver"
+    },
+    {
+      "id": "6844cc71d6d25b49a1de682e",
+      "name": "northeastforests",
+      "service": "instagram",
+      "serviceId": "17841412643805979",
+      "externalLink": "https://instagram.com/northeastforests",
+      "isDisconnected": false,
+      "isLocked": false,
+      "isQueuePaused": false,
+      "timezone": "America/Denver"
+    },
+    {
+      "id": "6843193ed6d25b49a145ff6e",
+      "name": "ForestBizSchool",
+      "service": "twitter",
+      "serviceId": "1487833905197637637",
+      "externalLink": "https://twitter.com/ForestBizSchool",
+      "isDisconnected": false,
+      "isLocked": false,
+      "isQueuePaused": false,
+      "timezone": "America/Denver"
+    }
+  ],
+  "due_at": "2026-12-16T11:00:00Z",
+  "preflight_by_channel": {
+    "x": {
+      "page": {
+        "url": "https://woodsrun.forestenterprise.org/2026/12/16/",
+        "final_url": "https://woodsrun.forestenterprise.org/2026/12/16/",
+        "http_status": 200,
+        "content_type": "text/html",
+        "content_verified": true
+      },
+      "link_card": {
+        "page_url": "https://woodsrun.forestenterprise.org/2026/12/16/",
+        "image_url": "https://woodsrun.forestenterprise.org/assets/cards/2026-12-16.png",
+        "card": "summary_large_image",
+        "image_bytes": 203758,
+        "metadata_verified": true
+      },
+      "card": {
+        "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/cards/2026-12-16.png",
+        "dimensions": [
+          1200,
+          630
+        ],
+        "bytes": 203758,
+        "public": {
+          "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/cards/2026-12-16.png",
+          "final_url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/cards/2026-12-16.png",
+          "http_status": 200,
+          "content_type": "image/png",
+          "content_verified": true
+        }
+      }
+    },
+    "instagram": {
+      "page": {
+        "url": "https://woodsrun.forestenterprise.org/2026/12/16/",
+        "final_url": "https://woodsrun.forestenterprise.org/2026/12/16/",
+        "http_status": 200,
+        "content_type": "text/html",
+        "content_verified": true
+      },
+      "video": {
+        "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-16.mp4",
+        "dimensions": [
+          [
+            1080,
+            1920
+          ]
+        ],
+        "bytes": 1336192,
+        "public": {
+          "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-16.mp4",
+          "final_url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-16.mp4",
+          "http_status": 200,
+          "content_type": "application/octet-stream",
+          "content_verified": true
+        }
+      }
+    },
+    "youtube": {
+      "page": {
+        "url": "https://woodsrun.forestenterprise.org/2026/12/16/",
+        "final_url": "https://woodsrun.forestenterprise.org/2026/12/16/",
+        "http_status": 200,
+        "content_type": "text/html",
+        "content_verified": true
+      },
+      "video": {
+        "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-16.mp4",
+        "dimensions": [
+          [
+            1080,
+            1920
+          ]
+        ],
+        "bytes": 1336192,
+        "public": {
+          "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-16.mp4",
+          "final_url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-16.mp4",
+          "http_status": 200,
+          "content_type": "application/octet-stream",
+          "content_verified": true
+        }
+      }
+    }
+  },
+  "all_scheduled": true,
+  "daily_idempotent": true,
+  "all_provider_sent": false,
+  "all_public_verified": false,
+  "all_daily_channels_provider_sent": false,
+  "all_daily_channels_scheduled": true,
+  "email_verified": false,
+  "complete": false
+}
