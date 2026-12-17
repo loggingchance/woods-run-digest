@@ -1,0 +1,34 @@
+name: Audit December 17 YouTube receipt
+on:
+  push:
+    branches: ['ops/2026-12-17-buffer-youtube-audit']
+    paths: ['.github/workflows/dec17-youtube-receipt-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the exact YouTube receipt without publishing
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json
+          import re
+          import buffer_queue as b
+          org, channels = b.get_channels()
+          service, name, cid = b.TARGETS['youtube']
+          channel = next(c for c in channels if c['id'] == cid and c['service'] == service and c['name'] == name and c['serviceId'] == 'UCq-PscVBAKjmVE39qb2NyCg')
+          fields = b.gql('query { __type(name:"Post") { fields { name type { name kind ofType { name kind } } } } }').get('__type',{}).get('fields',[])
+          error = next((f['type'] for f in fields if f['name']=='error'), {})
+          target = '6b23b1450d84800b18c477e8'
+          posts = b.recent(org,cid, b.POST_FIELDS + (' error' if (error.get('name') == 'String' or (error.get('ofType') or {}).get('name')=='String') else ''))
+          exact = next(p for p in posts if p['id']==target)
+          def scrub(value):
+              return re.sub(r'https?://[^\s]+|[A-Za-z0-9_.+%-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', '[redacted]', str(value))[:350] if value else None
+          matches = [dict(id=p['id'], status=p['status'], externalLink=p.get('externalLink')) for p in posts if '2026/12/17/' in (p.get('text') or '') or 'December 17, 2026' in (p.get('text') or '') or any((a.get('source') or '').endswith('/2026-12-17.mp4') for a in (p.get('assets') or []))]
+          print('YOUTUBE_AUDIT '+json.dumps(dict(post=target, state=exact['status'], error=scrub(exact.get('error')), errorType=error, matches=matches, locked=channel.get('isLocked'), disconnected=channel.get('isDisconnected'))))
+          PY
