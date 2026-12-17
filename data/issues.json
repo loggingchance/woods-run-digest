@@ -1,5 +1,152 @@
 [
   {
+    "date": "2026-12-17",
+    "summary": "Canfor agrees to sell two Georgia sawmills to Langdale; Google plans local mass timber for campus offices; Nova Scotia designates new protected areas; and Molly Tuttle & Golden Highway supply this week’s song pick.",
+    "socialText": "Canfor has agreed to sell its Thomasville and Moultrie sawmills to Langdale for US$60 million. The proposed ownership change covers about 200 million board feet of annual capacity.",
+    "strikingText": "Storm-salvaged timber has a planned destination in Google’s Georgia data-center offices. A construction specification can connect forest recovery to a wood market; it is not yet an open log order. https://woodsrun.forestenterprise.org/2026/12/17/",
+    "cardTeaser": "Canfor’s Georgia mill deal",
+    "cardSubhead": "Langdale agreement covers Thomasville and Moultrie sawmills",
+    "marketObservations": {
+      "diesel": {
+        "status": "verified",
+        "latest": "US$5.015/gal",
+        "observed": "Week of December 14, 2026; released December 15",
+        "change": [
+          "−US$0.271/gal",
+          "−5.12675%"
+        ],
+        "comparison": "Versus December 7: US$5.286/gal",
+        "detail": "EIA U.S. on-highway diesel; taxes included",
+        "sources": [
+          {
+            "label": "EIA U.S. on-highway diesel; taxes included",
+            "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=EMD_EPD2D_PTE_NUS_DPG"
+          },
+          {
+            "label": "EIA December 15 release",
+            "url": "https://www.eia.gov/petroleum/gasdiesel/"
+          }
+        ]
+      },
+      "lumber_futures": {
+        "status": "verified",
+        "latest": "US$555.50/MBF",
+        "observed": "December 16, 2026 settlement",
+        "change": [
+          "+US$5.00/MBF",
+          "+0.908265%"
+        ],
+        "comparison": "Versus December 9, 2026: US$550.50/MBF, same January 2027 contract",
+        "detail": "January 2027 lumber futures (CME LBRF27)",
+        "sources": [
+          {
+            "label": "DTN January 2027 settlement via Farm Credit East",
+            "url": "https://www.farmcrediteast.com/en/resources/DTNMarketWeather"
+          },
+          {
+            "label": "Investing.com named-contract table",
+            "url": "https://www.investing.com/commodities/lumber-contracts"
+          },
+          {
+            "label": "Investing.com January 2027 December 9 comparison",
+            "url": "https://ca.investing.com/commodities/lumber-historical-data"
+          }
+        ]
+      },
+      "madisons": {
+        "status": "verified",
+        "latest": "US$456.00/MBF",
+        "observed": "Week ending December 11, 2026",
+        "change": [
+          "+US$11.00/MBF",
+          "+2.472%"
+        ],
+        "comparison": "Versus week ending December 4: US$445.00/MBF",
+        "detail": "Madison’s weekly lumber index; latest dated publisher report checked December 17",
+        "sources": [
+          {
+            "label": "Madison’s December 11 index",
+            "url": "https://madisonsreport.com/madisons-lumber-prices-index-dec-11-2026-us456-mfbm/"
+          },
+          {
+            "label": "Madison’s current publisher reports",
+            "url": "https://madisonsreport.com/"
+          }
+        ]
+      },
+      "hardwood_ppi": {
+        "status": "verified",
+        "latest": "286.485",
+        "observed": "November 2026; released December 15",
+        "change": [
+          "+1.313 points",
+          "+0.460424%"
+        ],
+        "comparison": "Versus revised October 2026: 285.172",
+        "detail": "BLS WPU0812; 1982=100; not seasonally adjusted",
+        "sources": [
+          {
+            "label": "BLS hardwood lumber PPI via FRED",
+            "url": "https://fred.stlouisfed.org/data/WPU0812"
+          }
+        ]
+      },
+      "housing_starts": {
+        "status": "verified",
+        "latest": "864,000 units (SAAR)",
+        "observed": "October 2026; released November 18",
+        "change": [
+          "+33,000 units (SAAR)",
+          "+4.0%"
+        ],
+        "comparison": "Versus revised September 2026: 831,000",
+        "detail": "Census U.S. single-family starts; annualized estimate",
+        "sources": [
+          {
+            "label": "Census U.S. single-family starts; annualized estimate",
+            "url": "https://www.census.gov/construction/nrc/pdf/newresconst.pdf"
+          }
+        ]
+      },
+      "cad_usd": {
+        "status": "verified",
+        "latest": "C$1.4470 per US$1",
+        "observed": "Daily average, December 16, 2026",
+        "change": [
+          "+C$0.0058 per US$1",
+          "+0.40244%"
+        ],
+        "comparison": "Versus December 15: C$1.4412 per US$1",
+        "detail": "Bank of Canada daily average; a higher reading means a weaker Canadian dollar",
+        "sources": [
+          {
+            "label": "Bank of Canada December 15–16 daily averages",
+            "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2026-12-15&end_date=2026-12-16"
+          }
+        ]
+      }
+    },
+    "marketCaveats": [
+      "The October single-family starts monthly change has a published ±9.0-percentage-point 90% confidence interval and is not statistically significant.",
+      "Display rounding follows the approved format. Changes are calculated from unrounded observations, so rounded currency levels may look unchanged even when a small movement occurred.",
+      "November housing starts are scheduled for release later December 17; October remains the latest available at publication."
+    ],
+    "featuredResource": {
+      "date": "2026-12-17",
+      "source": "daily-sheet",
+      "item": {
+        "title": "Boots & Body Cameras",
+        "kind": "report",
+        "description": "This Forest Business School research report examines New York Forest Rangers’ rescue and stewardship work alongside footwear, trail repairs, campsite rehabilitation and proposed body cameras. Its documented cases and evidence limits help readers compare concrete field needs with public spending proposals.",
+        "source_url": "https://boots.vtfbs.com/",
+        "url": "https://boots.vtfbs.com/"
+      },
+      "cached": false
+    },
+    "displayDate": "December 17, 2026",
+    "url": "/2026/12/17/"
+  },
+  {
     "date": "2026-12-16",
     "summary": "Boots & Body Cameras examines New York Rangers’ field needs; Conifex curtails Mackenzie sawing again; Washington State studies Christmas-tree aroma; and SilviCast explores integrative forest management.",
     "socialText": "Boots & Body Cameras examines New York Forest Rangers’ rescue and stewardship work—and the field needs behind boots, trail repairs and campsite rehabilitation.",

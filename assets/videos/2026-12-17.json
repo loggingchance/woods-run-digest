@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-17",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1125,
+  "duration_seconds": 37.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "Canfor agrees to sell two Georgia sawmills to Langdale",
+      "body": "Canfor has agreed to sell its Thomasville and Moultrie sawmills to Langdale Forest Products for US$60 million, including working capital. The December 16 announcement puts the expected closing in the first quarter of 2027, subject to\u2026",
+      "region": "Georgia \u00b7 Sawmills",
+      "image": null
+    },
+    {
+      "headline": "Google plans local mass timber for data-center offices",
+      "body": "Google says future data-center campus offices in Georgia will use Georgia-grown mass timber, beginning in Columbia County with locally sourced and milled wood that includes timber salvaged after Hurricane Helene. That identifies a planned\u2026",
+      "region": "Georgia \u00b7 Wood markets",
+      "image": null
+    },
+    {
+      "headline": "New designations protect forests and drinking-water watersheds",
+      "body": "Nova Scotia designated 34 new or expanded wilderness areas and nature reserves on December 14, covering 10,883 hectares. The additions include old forest and the Middle Lake and Sandy Point drinking-water watersheds.",
+      "region": "Nova Scotia \u00b7 Forest management",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "Boots & Body Cameras",
+    "description": "This Forest Business School research report examines New York Forest Rangers\u2019 rescue and stewardship work alongside footwear, trail repairs, campsite rehabilitation and proposed body cameras. Its documented cases and evidence limits help readers compare concrete field needs with public spending proposals.",
+    "url": "https://boots.vtfbs.com/",
+    "kind": "report"
+  },
+  "publication_attempted": false
+}
