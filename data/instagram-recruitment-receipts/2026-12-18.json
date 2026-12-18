@@ -15,5 +15,21 @@
     "posts_checked": 386
   },
   "checked_at": "2026-12-18T02:50:52.190608+00:00",
-  "attempt_started_at": "2026-12-18T02:50:54.009635+00:00"
+  "attempt_started_at": "2026-12-18T02:50:54.009635+00:00",
+  "post_id": "6b249f8fc0c7ba1de170f54b",
+  "provider_post": {
+    "id": "6b249f8fc0c7ba1de170f54b",
+    "text": "The Woods Run Digest\n\nA cooling retrofit took a Québec sawmill’s debarker ring from 330 to 370 rpm, equipment maker Comact reports.\n\nFrom the December 7 issue. Woods Run Digest subscribers already knew that.\n\nSubscribe free • Link in bio.\n\n#Forestry #Sawmills #WoodsRunDigest",
+    "status": "scheduled",
+    "createdAt": "2026-12-18T02:50:55.952Z",
+    "dueAt": "2026-12-18T15:00:00.000Z",
+    "channelId": "6844cc71d6d25b49a1de682e",
+    "externalLink": null,
+    "assets": [
+      {
+        "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/instagram-recruitment/2026-12-18-quebec-debarker-fact.jpg",
+        "mimeType": "image/jpeg"
+      }
+    ]
+  }
 }
