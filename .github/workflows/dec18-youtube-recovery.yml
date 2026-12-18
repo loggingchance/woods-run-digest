@@ -1,0 +1,73 @@
+name: Recover December 18 YouTube Short once
+on:
+  push:
+    branches: ['ops/2026-12-18-buffer-youtube-recovery']
+    paths: ['.github/workflows/dec18-youtube-recovery.yml']
+permissions:
+  contents: read
+concurrency:
+  group: woods-run-social-publisher
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retry only the existing failed YouTube post if capacity is clear
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json
+          import time
+          from datetime import timedelta
+          import buffer_queue as b
+
+          TARGET='6b250218ca3630c14d74049d'
+          LINK='https://woodsrun.forestenterprise.org/2026/12/18/'
+          ASSET='https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-18.mp4'
+          fields=b.POST_FIELDS+' sentAt error { message }'
+          if b.now().astimezone(b.DENVER).date().isoformat()!='2026-12-18':
+              raise SystemExit('No action: no longer the current edition')
+          org,channels=b.get_channels()
+          svc,name,cid=b.TARGETS['youtube']
+          channel=next(c for c in channels if c['id']==cid and c['name']==name and c['service']==svc and c['serviceId']=='UCq-PscVBAKjmVE39qb2NyCg')
+          if any(channel.get(k) is not False for k in ('isDisconnected','isLocked','isQueuePaused')):
+              raise SystemExit('No action: channel status not confirmed healthy')
+          posts=b.recent(org,cid,fields)
+          def asset(p):
+              return any(x.get('source')==ASSET and x.get('mimeType')=='video/mp4' for x in (p.get('assets') or []))
+          matches=[p for p in posts if LINK in (p.get('text') or '') or 'December 18, 2026' in (p.get('text') or '') or asset(p)]
+          if len(matches)!=1 or matches[0]['id']!=TARGET or not asset(matches[0]) or LINK not in (matches[0].get('text') or ''):
+              raise SystemExit('No action: missing or ambiguous exact post identity')
+          p=matches[0]
+          print('TARGET_STATE '+json.dumps(dict(status=p.get('status'), sentAt=p.get('sentAt'), url=p.get('externalLink'), error=(p.get('error') or {}).get('message'))),flush=True)
+          if p['status']!='error' or p.get('sentAt') or p.get('externalLink') or 'daily posting limit for this channel has been reached' not in ((p.get('error') or {}).get('message') or '').lower():
+              raise SystemExit('No action: post no longer shows the exact quota rejection without publication')
+          cutoff=b.now()-timedelta(hours=24)
+          count=sum(1 for q in posts if q['status']=='sent' and (not q.get('sentAt') or b.parse_time(q['sentAt'])>=cutoff))
+          in_flight=sum(1 for q in posts if q['status'] in ('sending','pending','processing'))
+          print('CAPACITY '+json.dumps(dict(sent_in_last_24h=count, in_flight=in_flight)))
+          if count>=2 or in_flight:
+              raise SystemExit('No action: no verified room under the lowest published Buffer cap')
+          q='mutation PublishExact($id: PostId!) { publishPostNow(input:{id:$id}) { __typename ... on PostActionSuccess { post { id status externalLink } } ... on MutationError { message } } }'
+          print('RETRY_INTENT '+TARGET,flush=True)
+          result=b.gql(q,{'id':TARGET}).get('publishPostNow') or {}
+          outcome=result.get('post') or {}
+          print('RETRY_ACCEPTANCE '+json.dumps(dict(type=result.get('__typename'),id=outcome.get('id'),status=outcome.get('status'))),flush=True)
+          if outcome.get('id')!=TARGET:
+              raise SystemExit('Retry not accepted or outcome unknown; do not repeat')
+          for delay in (10,15,20,25,30,30):
+              time.sleep(delay)
+              fresh=next(x for x in b.recent(org,cid,fields) if x['id']==TARGET)
+              summary=dict(id=fresh['id'],state=fresh['status'], url=fresh.get('externalLink'),sentAt=fresh.get('sentAt'),quota_error='daily posting limit' in ((fresh.get('error') or {}).get('message') or '').lower())
+              print('YOUTUBE_RETRY '+json.dumps(summary),flush=True)
+              if fresh['status']=='sent' and fresh.get('externalLink'):
+                  break
+              if fresh['status']=='error':
+                  raise SystemExit('Provider refused the single retry; stop')
+          else:
+              raise SystemExit('Buffer accepted retry; publication still unverified; do not resubmit')
+          PY
