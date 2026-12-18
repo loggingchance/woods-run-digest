@@ -130,8 +130,6 @@ def canonical_market_table(table, urls):
 def newsletter_service_panel(article, day):
     """Recognize the canonical service ad without treating its layout as market data."""
     panels = article.select('section.newsletter-service-ad')
-    if day == '2026-12-18' and panels:
-        raise ValueError('December18 Alpha must be the sole advertisement')
     if not panels:
         return None
     panel = panels[0]
@@ -139,8 +137,6 @@ def newsletter_service_panel(article, day):
     link = panel.select('a[href]')
     expected_link = 'mailto:steve@northeastforests.com?subject=Weekly%20newsletter%20service'
     sharing = panel.find_next_sibling()
-    if day == '2026-12-18' and sharing and 'reader-survey-reminder' in sharing.get('class', []):
-        sharing = sharing.find_next_sibling()
     top = panel.find_all(recursive=False)
     if (len(panels) != 1 or day < '2026-11-17'
             or date.fromisoformat(day).weekday() not in (1, 4)
@@ -235,8 +231,6 @@ def compile_payload(page: str, issue: dict) -> dict:
     if issue['date'] >= SOCIAL_FOLLOW_START:
         validate_social_follow(soup)
     service_footers = soup.select('p.newsletter-service-footer')
-    if issue['date'] == '2026-12-18' and service_footers:
-        raise ValueError('December18 excludes newsletter-service promotion')
     if len(service_footers) > 1:
         raise ValueError('Duplicate newsletter-service footer')
     service_footer = service_footers[0] if service_footers else None
