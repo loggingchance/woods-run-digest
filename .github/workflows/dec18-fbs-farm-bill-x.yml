@@ -1,0 +1,71 @@
+name: Publish approved December 18 Farm Bill X thread once
+on:
+  push:
+    branches: ['ops/2026-12-18-fbs-farm-bill-thread']
+    paths: ['.github/workflows/dec18-fbs-farm-bill-x.yml']
+permissions:
+  contents: read
+concurrency:
+  group: woods-run-social-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish once on the verified daily Digest X channel
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json, time
+          from urllib.parse import urlparse
+          import buffer_queue as b
+          texts = ["1/4 The Farm Bill passed the Senate 88–9 this morning and heads to the president. The forestry detail worth a closer look: it could help pay to haul material removed in fuel-reduction treatments to a mill or other place that can use it. https://www.agriculture.senate.gov/imo/media/doc/new_section_farm_bill.pdf#page=48","2/4 The bill cuts the Wood Innovations grant match from $1 to 50¢ for every federal grant dollar. USDA could also give priority to projects that use or retrofit existing sawmills in counties that meet its unemployment test. (§8422)","3/4 The bill backs loans for mills within 250 miles of qualifying federal land if they substantially lower restoration costs there. It also raises the federal share for eligible Community Wood Facilities projects from 35% to 50%, with a $5M cap per facility. (§§8419, 8421)","4/4 The bill also calls for a public forest and wood-products carbon tracker and biochar demonstrations using material from public lands. These aren’t new grant rounds yet.\n\nSubscribe to The Woods Run Digest for more on this: https://woodsrun.forestenterprise.org/subscribe/"]
+          assert all(len(b.re.sub(r'https://\S+', 'x'*23, x))<=280 for x in texts)
+          if b.now().astimezone(b.DENVER).date().isoformat()!='2026-12-18':
+              raise SystemExit('Date expired; no post created.')
+          org,channels=b.get_channels()
+          channel_id='6843193ed6d25b49a145ff6e'
+          matches=[c for c in channels if c['id']==channel_id and c['service']=='twitter' and c['serviceId']=='1487833905197637637' and c['name']=='ForestBizSchool']
+          if len(matches)!=1 or any(matches[0].get(k) is not False for k in ('isDisconnected','isLocked','isQueuePaused')):
+              raise SystemExit('Daily FBS X account not verified healthy; no post created.')
+          fields=b.X_TRIAL_FIELDS+' sentAt error { message }'
+          posts=b.recent(org,channel_id,fields)
+          daily=[p for p in posts if p['id']=='6b2502152bc32512fae5e6a7' and p['status']=='sent' and p.get('channelId')==channel_id]
+          if len(daily)!=1:
+              raise SystemExit('Daily X receipt not verified in provider; no post created.')
+          def thread(p):
+              return [q.get('text') for q in (p.get('metadata') or {}).get('thread',[])]
+          seen=[p for p in posts if p.get('text')==texts[0] or any(t in texts for t in thread(p))]
+          def report(p):
+              print('FBS_THREAD '+json.dumps(dict(id=p['id'], status=p['status'], url=p.get('externalLink'), thread_verified=thread(p) in (texts,texts[1:]), sent_at=p.get('sentAt'), error=(p.get('error') or {}).get('message'))),flush=True)
+          if seen:
+              for p in seen: report(p)
+              raise SystemExit('Existing exact/overlapping thread found; no new submission.')
+          payload={'text':texts[0],'channelId':channel_id,'schedulingType':'automatic','mode':'shareNow','metadata':{'twitter':{'thread':[{'text':x} for x in texts]}}}
+          q='mutation FBSFarmBill($input: CreatePostInput!) { createPost(input:$input) { __typename ... on PostActionSuccess { post { '+fields+' } } ... on MutationError { message } } }'
+          print('POST_INTENT verified @ForestBizSchool; four publications in one provider thread',flush=True)
+          res=b.gql(q,{'input':payload}).get('createPost') or {}
+          p=res.get('post')
+          if not p:
+              print('POST_REJECTED '+json.dumps(res),flush=True)
+              raise SystemExit('No confirmed post ID; do not resubmit without reconciliation.')
+          post_id=p['id']
+          report(p)
+          for delay in (0,8,15,30,45):
+              if p['status']=='sent' and p.get('externalLink') and thread(p) in (texts,texts[1:]):
+                  break
+              if p['status']=='error':
+                  raise SystemExit('Provider reported error; do not blindly retry.')
+              if delay: time.sleep(delay)
+              p=next(x for x in b.recent(org,channel_id,fields) if x['id']==post_id)
+              report(p)
+          else:
+              if not (p['status']=='sent' and p.get('externalLink') and thread(p) in (texts,texts[1:])):
+                  raise SystemExit('Accepted but not fully verified; do not resubmit.')
+          if urlparse(p['externalLink']).hostname not in ('x.com','twitter.com','www.x.com'):
+              raise SystemExit('Unexpected provider permalink host.')
+          PY
