@@ -1,0 +1,76 @@
+name: Publish corrected Farm Bill carousel to daily Digest Instagram once
+on:
+  push:
+    branches: ['ops/2026-12-18-farm-bill-instagram-carousel']
+    paths: ['.github/workflows/dec18-farm-bill-carousel.yml']
+permissions:
+  contents: read
+concurrency:
+  group: woods-run-social-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish once to the verified daily Instagram channel
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json, os, time
+          from urllib.parse import urlparse
+          import buffer_queue as b
+          caption="Swipe for five forestry and forest-products provisions in the 2026 Farm Bill.\n\nThe 2026 Farm Bill cleared Congress on Dec. 18 after an 88–9 Senate vote. It’s headed to the president. Here’s what matters for forestry and forest products:\n\n• Wood Innovations grants could cover hauling material removed in fuel-reduction work to a facility that can use it. The bill cuts the nonfederal match from $1 to 50¢ per federal grant dollar and lets USDA give priority to existing sawmill projects in counties where last year’s average unemployment exceeded the national rate by more than one percentage point.\n\n• Timber Production Expansion loan guarantees could help mills establish, reopen, or expand within 250 miles of qualifying federal land, if the mill would substantially reduce restoration costs there. The federal share for eligible Community Wood Facilities projects rises from 35% to 50%, with a $5 million cap per facility. The bill permits qualifying wood-energy systems up to 40 MW.\n\n• The bill calls for a public forest and wood-products carbon tracker within two years of enactment, including data on standing forests, manufacturing emissions and carbon stored in wood products. Biochar demonstrations depend on appropriations; at least half the feedstock must come from thinning or management on public lands.\n\nThese are provisions in the bill, not newly opened grant rounds. Read H.R. 11270, §§8419 and 8421–8424. Illustration generated for The Woods Run Digest.\n\nSubscribe to The Woods Run Digest for more on this: woodsrun.forestenterprise.org/subscribe/"
+          files=["assets/social/2026-12-18-farm-bill-carousel-01-cover.jpg","assets/social/2026-12-18-farm-bill-carousel-02-wood-innovations.png","assets/social/2026-12-18-farm-bill-carousel-03-mill-loans.png","assets/social/2026-12-18-farm-bill-carousel-04-community-wood.png","assets/social/2026-12-18-farm-bill-carousel-05-carbon-tracker.png","assets/social/2026-12-18-farm-bill-carousel-06-biochar.png"]
+          alts=["Painted winter sawmill and log truck. Farm Bill clears Congress on Dec. 18, 2026. What it means for forests and mills.","Wood Innovations: hauling fuel-reduction material to a place that can use it can qualify; nonfederal match is 50 cents per federal dollar. Section 8422.","Mill loan guarantees: within 250 miles of designated federal lands, if the mill substantially lowers restoration costs. Section 8419.","Community Wood Facilities: up to 50 percent federal cost share and a five-million-dollar cap per facility. Section 8421.","Forest and wood-products carbon tracker: a public data platform, not a carbon-credit program. Section 8423.","Biochar demonstrations: not less than half the feedstock from management or thinning on public lands, subject to appropriations. Section 8424."]
+          root='https://raw.githubusercontent.com/loggingchance/woods-run-digest/'+os.environ['GITHUB_SHA']+'/'
+          urls=[root+p for p in files]
+          if b.now().astimezone(b.DENVER).date().isoformat()!='2026-12-18':
+              raise SystemExit('Date expired; nothing posted.')
+          assert len(caption)<2200 and len(urls)==len(alts)==6
+          for u in urls:
+              probe=b.probe(u)
+              if not (probe.get('http_status')==200 and any(t in probe.get('content_type','') for t in ('image/jpeg','image/png'))):
+                  raise SystemExit('One immutable slide is not reachable as an image; no post created.')
+          org,channels=b.get_channels()
+          cid='6844cc71d6d25b49a1de682e'
+          valid=[c for c in channels if c['id']==cid and c['service']=='instagram' and c['serviceId']=='17841412643805979' and c['name']=='northeastforests']
+          if len(valid)!=1 or any(valid[0].get(k) is not False for k in ('isDisconnected','isLocked','isQueuePaused')):
+              raise SystemExit('Daily Instagram channel not verified healthy; no post created.')
+          fields=b.POST_FIELDS+' sentAt error { message }'
+          posts=b.recent(org,cid,fields)
+          if not any(p['id']=='6b25021747b7af460675df08' and p.get('status')=='sent' and p.get('channelId')==cid for p in posts):
+              raise SystemExit('Daily Instagram account did not match Dec. 18 receipt; no post created.')
+          def report(p):
+              print('IG_RESULT '+json.dumps(dict(id=p['id'],status=p['status'],url=p.get('externalLink'),sent_at=p.get('sentAt'),caption_verified=p.get('text')==caption, image_count=sum(a.get('mimeType','').startswith('image/') for a in p.get('assets') or []),error=(p.get('error') or {}).get('message'))),flush=True)
+          for p in posts:
+              if p.get('text')==caption or any(f in (a.get('source') or '') for f in files for a in p.get('assets') or []):
+                  report(p)
+                  raise SystemExit('Already present or ambiguous; no new submission.')
+          payload={'text':caption,'channelId':cid,'schedulingType':'automatic','mode':'shareNow','assets':[{'image':{'url':u,'metadata':{'altText':alt}}} for u,alt in zip(urls,alts)],'metadata':{'instagram':{'type':'post','shouldShareToFeed':True,'isAiGenerated':True}}}
+          q='mutation IGFarmBill($input: CreatePostInput!) { createPost(input:$input) { __typename ... on PostActionSuccess { post { '+fields+' } } ... on MutationError { message } } }'
+          print('CREATE_INTENT six-image Instagram carousel on the verified daily Digest channel',flush=True)
+          r=b.gql(q,{'input':payload}).get('createPost') or {}
+          p=r.get('post')
+          if not p:
+              print('CREATE_REJECTED '+json.dumps(r),flush=True)
+              raise SystemExit('No confirmed post ID; reconcile before any retry.')
+          pid=p['id']
+          report(p)
+          for wait in (0,8,15,25,35):
+              if p['status']=='sent' and p.get('externalLink') and p.get('text')==caption and sum(a.get('mimeType','').startswith('image/') for a in p.get('assets') or [])==6:
+                  break
+              if p['status']=='error':
+                  raise SystemExit('Delivery error; no retry performed.')
+              if wait: time.sleep(wait)
+              p=next(p for p in b.recent(org,cid,fields) if p['id']==pid)
+              report(p)
+          else:
+              if p['status']!='sent' or not p.get('externalLink') or p.get('text')!=caption or sum(a.get('mimeType','').startswith('image/') for a in p.get('assets') or [])!=6:
+                  raise SystemExit('Provider accepted but publication is not verified; do not resubmit.')
+          if urlparse(p['externalLink']).hostname not in ('instagram.com','www.instagram.com'):
+              raise SystemExit('Unexpected permalink host.')
+          PY
