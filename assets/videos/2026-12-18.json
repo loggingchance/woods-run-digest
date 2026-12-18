@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-18",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1335,
+  "duration_seconds": 44.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "Senators seek restoration of state-forester association funding",
+      "body": "Eighteen senators are asking USDA to restore a longstanding funding route that helps state forestry agencies coordinate work across state lines. In a December 17 letter, Michael Bennet of Colorado and Jim Risch of Idaho, joined by 16\u2026",
+      "region": "UNITED STATES \u00b7 FORESTRY CAPACITY",
+      "image": null
+    },
+    {
+      "headline": "Valdosta wood-chip pilot moves into construction",
+      "body": "Georgia broke ground December 16 on the Valdosta pilot plant. The milestone advances the project beyond the host selection reported here in September. The Georgia Forestry Commission says the facility, on Langdale property, will test ways to\u2026",
+      "region": "GEORGIA \u00b7 WOOD UTILIZATION",
+      "image": null
+    },
+    {
+      "headline": "Commerce amends the original lumber antidumping order",
+      "body": "Commerce\u2019s December 16 notice amends the original Canadian softwood-lumber antidumping order. This is an implementation step beyond the panel decision reported here November 10. The original investigation\u2019s all-others margin changes from\u2026",
+      "region": "CANADA\u2013UNITED STATES \u00b7 IMPLEMENTATION",
+      "image": null
+    },
+    {
+      "headline": "Counting the carbon cost of putting good fire back",
+      "body": "Cultural burning releases carbon now and may prevent greater losses in a later wildfire. A new Journal of Environmental Management paper tests how to account for both sides using Yunesit\u2019in fire-stewardship treatments in British Columbia.\u2026",
+      "region": "BRITISH COLUMBIA \u00b7 RESEARCH",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "Conservation Easements in the Adirondack Park of New York State",
+    "description": "This coauthored Forest Service proceedings paper uses Adirondack cases to illustrate how easements can accommodate public recreation and continued timber management. It is a historical case study.",
+    "url": "https://research.fs.usda.gov/download/treesearch/49611.pdf",
+    "kind": "paper"
+  },
+  "publication_attempted": false
+}
