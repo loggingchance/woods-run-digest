@@ -71,10 +71,10 @@
       "attempt_started_at": "2026-12-18T09:51:20.212085Z",
       "newly_created": true,
       "post_id": "6b250218ca3630c14d74049d",
-      "status": "error",
+      "status": "sent",
       "due_at": "2026-12-18T11:00:00.000Z",
       "created_at": "2026-12-18T09:51:20.494Z",
-      "external_url": null,
+      "external_url": "https://www.youtube.com/watch?v=GaeOOn5-o9U",
       "assets": [
         {
           "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-18.mp4",
@@ -82,15 +82,30 @@
         }
       ],
       "provider_text": "Woods Run Digest — December 18, 2026\n\nSenators seek restoration of state-forester association funding; Georgia’s wood-chip pilot breaks ground; researchers test cultural-fire carbon accounting.\n\nRead the full edition: https://woodsrun.forestenterprise.org/2026/12/18/\n\nDaily forestry & forest-products intelligence from The Forest Business School.\n\nToday's Featured Resource\nConservation Easements in the Adirondack Park of New York State\nhttps://research.fs.usda.gov/download/treesearch/49611.pdf",
-      "error": "Buffer status is not scheduled or delivered: error",
-      "schedule_verified": false,
-      "provider_sent": false,
-      "delivery_state": "failed",
-      "existing_delivery": false,
-      "public_visibility": "not_independently_verified"
+      "error": null,
+      "schedule_verified": true,
+      "provider_sent": true,
+      "delivery_state": "sent",
+      "existing_delivery": true,
+      "public_visibility": "verified",
+      "public_probe": {
+        "url": "https://www.youtube.com/watch?v=GaeOOn5-o9U",
+        "http_status": 200,
+        "content_verified": true
+      },
+      "recovery": {
+        "original_status": "error",
+        "original_error": "Buffer reported its daily posting limit for the YouTube channel.",
+        "original_checked_at": "2026-12-18T11:04:00.002811Z",
+        "exact_post_retry_run_id": 50324627781,
+        "retry_at": "2026-12-18T15:17:15.828Z",
+        "sent_at": "2026-12-18T15:17:17.691Z",
+        "public_title": "Senators seek restored state-forester funding",
+        "public_channel": "Logging Chance"
+      }
     }
   },
-  "checked_at": "2026-12-18T11:04:00.002811Z",
+  "checked_at": "2026-12-18T15:18:09.566Z",
   "requested_action": "schedule_daily",
   "requested_channels": [
     "x",
@@ -224,12 +239,12 @@
       }
     }
   },
-  "all_scheduled": false,
+  "all_scheduled": true,
   "daily_idempotent": false,
-  "all_provider_sent": false,
+  "all_provider_sent": true,
   "all_public_verified": false,
-  "all_daily_channels_provider_sent": false,
-  "all_daily_channels_scheduled": false,
+  "all_daily_channels_provider_sent": true,
+  "all_daily_channels_scheduled": true,
   "email_verified": false,
   "complete": false
 }
