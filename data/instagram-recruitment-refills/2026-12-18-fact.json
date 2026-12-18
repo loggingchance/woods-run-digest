@@ -1,0 +1,15 @@
+{
+  "action": "publish",
+  "items": [
+    {
+      "slot": "2026-12-18",
+      "campaign": "facts",
+      "asset": "assets/instagram-recruitment/2026-12-18-quebec-debarker-fact.jpg",
+      "sha256": "a8ed7f0138b281255a0a897ef12c81463a9aacc7a83fc2cd033ad5c8270240d8",
+      "caption": "The Woods Run Digest\n\nA cooling retrofit took a Québec sawmill’s debarker ring from 330 to 370 rpm, equipment maker Comact reports.\n\nFrom the December 7 issue. Woods Run Digest subscribers already knew that.\n\nSubscribe free • Link in bio.\n\n#Forestry #Sawmills #WoodsRunDigest",
+      "fact": "A cooling retrofit took a Québec sawmill’s debarker ring from 330 to 370 rpm, equipment maker Comact reports.",
+      "source_issue": "https://woodsrun.forestenterprise.org/2026/12/07/",
+      "source_url": "https://www.comact.com/en/comact-introduces-new-cooling-system-for-air-seal-debarkers/"
+    }
+  ]
+}
