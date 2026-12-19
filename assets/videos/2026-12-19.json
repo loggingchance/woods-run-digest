@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-19",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1125,
+  "duration_seconds": 37.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "Trimble agrees to sell its forestry software business",
+      "body": "Trimble\u2019s forestry software business is included in a proposed sale to Advent International and Generation Investment Management. The December 15 agreements would move Forestry, Transporeon and Enterprise to those buyers as Trimble\u2026",
+      "region": "UNITED STATES \u00b7 FORESTRY SOFTWARE",
+      "image": null
+    },
+    {
+      "headline": "Canfor plans a tenure sale with a fibre-supply agreement",
+      "body": "Canfor has agreed to sell 300,000 cubic metres of forest-tenure volume in the Prince George Timber Supply Area to Tano T\u2019enneh Limited Partnership, the Lheidli T\u2019enneh First Nation\u2019s economic development arm. The December 16 announcement\u2026",
+      "region": "BRITISH COLUMBIA \u00b7 TIMBER TENURE",
+      "image": null
+    },
+    {
+      "headline": "Tree rings reveal stronger photosynthesis, with a growth caveat",
+      "body": "A new Oregon State-led study reconstructs changes in tree physiology from carbon isotopes in tree rings and historical climate data. The university\u2019s December 18 account reports roughly a 25% increase in leaf-level photosynthesis from 1901\u2026",
+      "region": "OREGON \u00b7 FOREST RESEARCH",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "Cease Saw",
+    "description": "This Forest Business School report follows equipment auctions, mill-site reuse and log-market changes after hardwood sawmills close. Its documented cases and stated evidence limits help loggers, foresters and mill owners examine what can happen after the shutdown.",
+    "url": "https://shuttered.vtfbs.com/",
+    "kind": "report"
+  },
+  "publication_attempted": false
+}

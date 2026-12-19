@@ -1,5 +1,30 @@
 [
   {
+    "date": "2026-12-19",
+    "summary": "Trimble agrees to sell its forestry software business; Canfor plans a tenure sale with fibre supply retained; tree rings reveal a stronger photosynthesis response.",
+    "socialText": "Trimble’s planned forestry-software sale covers tools used from forest management through mill operations. The ownership proposal leads Saturday’s Woods Run Digest.",
+    "strikingText": "Tree-ring research points to roughly 25% higher leaf-level photosynthesis from 1901 to 2014. That does not automatically mean faster wood growth: trees can put extra carbon into roots, reproduction, storage and canopies.",
+    "cardTeaser": "Trimble agrees to sell\nforestry software business",
+    "cardSubhead": "Proposed ownership change includes forest-to-mill tools.",
+    "featuredResource": {
+      "date": "2026-12-19",
+      "source": "daily-sheet",
+      "item": {
+        "title": "Cease Saw",
+        "kind": "report",
+        "description": "This Forest Business School report follows equipment auctions, mill-site reuse and log-market changes after hardwood sawmills close. Its documented cases and stated evidence limits help loggers, foresters and mill owners examine what can happen after the shutdown.",
+        "source_url": "https://shuttered.vtfbs.com/",
+        "url": "https://shuttered.vtfbs.com/"
+      },
+      "cached": false
+    },
+    "weekendFeatureStatus": "omitted_no_approved_feature",
+    "strikingSkip": true,
+    "strikingSource": "no_approved_weekend_feature",
+    "displayDate": "December 19, 2026",
+    "url": "/2026/12/19/"
+  },
+  {
     "date": "2026-12-18",
     "summary": "Senators seek restoration of state-forester association funding; Georgia’s wood-chip pilot breaks ground; researchers test cultural-fire carbon accounting.",
     "socialText": "Eighteen senators want USDA to restore a funding route used by state foresters’ coordinating associations. What they say is at stake in today’s Woods Run Digest.",
