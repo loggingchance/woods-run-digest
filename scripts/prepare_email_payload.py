@@ -17,6 +17,7 @@ from book_rotation import featured_item, resource_heading
 from daily_resources import START as RESOURCE_START, validate_feature
 from market_table import table_cells, table_html, DETAIL_STYLE, validate_market_table
 from brandx_sponsor import validate_sponsor, sponsor_plain
+from tracked_ad_links import DIRECT, WET_WOODS_KEYS, ad_url
 UNSUB = '{{{RESEND_UNSUBSCRIBE_URL}}}'
 BODY_STYLE='font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:25px;color:#333333;'
 SUPPORT_STYLE='display:block;box-sizing:border-box;width:100%;padding:16px 20px;border:2px solid #b49757;border-radius:6px;background-color:#244631;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;line-height:26px;text-align:center;text-decoration:none;'
@@ -135,7 +136,7 @@ def newsletter_service_panel(article, day):
     panel = panels[0]
     heading = panel.select_one('h2')
     link = panel.select('a[href]')
-    expected_link = 'mailto:steve@northeastforests.com?subject=Weekly%20newsletter%20service'
+    expected_link = ad_url('newsletter-service', day, 'web')
     sharing = panel.find_next_sibling()
     top = panel.find_all(recursive=False)
     if (len(panels) != 1 or day < '2026-11-17'
@@ -143,7 +144,7 @@ def newsletter_service_panel(article, day):
             or panel.attrs != {'class': ['newsletter-service-ad'], 'data-service': 'newsletter',
                                'data-service-date': day}
             or not heading or heading.get_text(' ', strip=True) != 'Your news. Your audience. No extra work.'
-            or len(link) != 1 or link[0]['href'] != expected_link
+            or len(link) != 1 or link[0]['href'] not in (expected_link, DIRECT['newsletter-service'])
             or not sharing or 'growth-strip' not in sharing.get('class', [])
             or len(top) != 1 or top[0].name != 'table' or top[0].get('id') != 'newsletter-service-panel'):
         raise ValueError('Invalid canonical newsletter-service panel')
@@ -158,6 +159,7 @@ def newsletter_service_panel(article, day):
         if (node.name not in allowed or node.attrs.keys() - allowed[node.name]
                 or re.search(r'url\s*\(|expression\s*\(|@|\\', node.get('style', ''), re.I)):
             raise ValueError('Unsupported markup in canonical newsletter-service panel')
+    link[0]['href'] = ad_url('newsletter-service', day, 'email')
     return panel
 
 
@@ -174,7 +176,8 @@ def wet_woods_christmas_panel(article, day):
     if (panel.get('data-ad-date') != day or len(images) != 1 or
             images[0].get('src') != SITE + '/assets/wet-woods-christmas/' + day + '.jpg' or
             not images[0].get('alt') or
-            [a.get('href') for a in anchors] != ['https://a.co/d/0g0a51td', 'https://wetwoods.xyz/'] or
+            len(anchors) != len(WET_WOODS_KEYS) or
+            any(a.get('href') not in (ad_url(key, day, 'web'), DIRECT[key]) for key, a in zip(WET_WOODS_KEYS, anchors)) or
             not panel.select_one('table#wet-woods-christmas-ad')):
         raise ValueError('Invalid Wet Woods Christmas painting or book links')
     allowed = {
@@ -186,6 +189,8 @@ def wet_woods_christmas_panel(article, day):
         if (node.name not in allowed or node.attrs.keys() - allowed[node.name] or
                 re.search(r'url\s*\(|expression\s*\(|@|\\', node.get('style',''), re.I)):
             raise ValueError('Unsupported Wet Woods Christmas markup')
+    for key, anchor in zip(WET_WOODS_KEYS, anchors):
+        anchor['href'] = ad_url(key, day, 'email')
     return panel
 
 
@@ -235,10 +240,11 @@ def compile_payload(page: str, issue: dict) -> dict:
         raise ValueError('Duplicate newsletter-service footer')
     service_footer = service_footers[0] if service_footers else None
     service_text = 'Click here to setup a weekly custom email newsletter for your organization.'
-    service_url = 'https://news.forestenterprise.org/'
+    service_url = ad_url('newsletter-footer', issue['date'], 'email')
+    footer_web = ad_url('newsletter-footer', issue['date'], 'web')
     if service_footer:
         anchors = service_footer.find_all('a')
-        if (len(anchors) != 1 or anchors[0].get('href') != service_url
+        if (len(anchors) != 1 or anchors[0].get('href') not in (footer_web, DIRECT['newsletter-footer'])
                 or service_footer.get_text(' ', strip=True) != service_text):
             raise ValueError('Invalid newsletter-service footer')
         service_footer.decompose()
