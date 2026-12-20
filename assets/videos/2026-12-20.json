@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-20",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1125,
+  "duration_seconds": 37.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "Congress sends wood-processing provisions to the president",
+      "body": "The Senate passed the Farm, Food, and National Security Act of 2026 on December 18, 88\u20139, completing congressional approval. H.R. 11270 was presented to the president that day and still awaits presidential action. Its forestry title sets out\u2026",
+      "region": "UNITED STATES \u00b7 FORESTRY LEGISLATION",
+      "image": null
+    },
+    {
+      "headline": "B.C. reviews fibre supply and small-scale salvage rules",
+      "body": "British Columbia is consulting First Nations and engaging industry on possible regulatory changes affecting fibre supply and small-scale salvage. Its December 18 bulletin identifies two questions: restoring consideration of timber-supply\u2026",
+      "region": "BRITISH COLUMBIA \u00b7 FOREST PLANNING",
+      "image": null
+    },
+    {
+      "headline": "Protecting lignin could give pulp mills more products",
+      "body": "Researchers led by Switzerland\u2019s EPFL, with University of British Columbia collaborators, have tested a water-based pulping method that temporarily protects lignin with boric acid. The recovered lignin can be used for adhesives or converted\u2026",
+      "region": "SWITZERLAND / CANADA \u00b7 WOOD CHEMISTRY",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "Too Small to Fail?",
+    "description": "This Forest Business School research report examines assistance for small forest businesses in the United States and Canada, contrasting program design with evidence of delivered help and proposing ways to measure results.",
+    "url": "https://small.vtfbs.com/",
+    "kind": "report"
+  },
+  "publication_attempted": false
+}

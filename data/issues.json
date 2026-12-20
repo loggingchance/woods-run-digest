@@ -1,5 +1,47 @@
 [
   {
+    "date": "2026-12-20",
+    "summary": "Congress sends forestry provisions to the president; Bridgton’s wood bank gains room to work; B.C. reviews fibre-supply rules; researchers protect lignin during pulping.",
+    "socialText": "Congress has passed a farm bill with provisions for rural wood-processing loans and hauling restoration material. What the legislation would change leads Sunday’s Woods Run Digest.",
+    "cardTeaser": "Congress passes forestry\nprovisions in farm bill",
+    "cardSubhead": "Rural mill loans and restoration hauling await enactment.",
+    "strikingText": "A donated tree is only the start of emergency heat. Bridgton’s wood-bank volunteers cut, split, stack and deliver—and the bank also buys seasoned firewood from local producers. https://woodsrun.forestenterprise.org/2026/12/20/",
+    "featuredResource": {
+      "date": "2026-12-20",
+      "source": "daily-sheet",
+      "item": {
+        "title": "Too Small to Fail?",
+        "kind": "report",
+        "description": "This Forest Business School research report examines assistance for small forest businesses in the United States and Canada, contrasting program design with evidence of delivered help and proposing ways to measure results.",
+        "source_url": "https://small.vtfbs.com/",
+        "url": "https://small.vtfbs.com/"
+      },
+      "cached": false
+    },
+    "strikingSkip": false,
+    "strikingSource": "weekend_feature",
+    "weekendFeature": {
+      "kind": "human_interest",
+      "topic_id": "bridgton-wood-bank-2026-12-20",
+      "title": "Bridgton gives its wood bank room to work",
+      "summary": "At Maine’s Lake Region Wood Bank, volunteers cut, split, stack and deliver firewood donated by neighbors and businesses. A new agreement gives them use of part of Bridgton’s town-owned land behind the old Memorial School on Depot Street, adding room for processing and storage. The bank will keep using its existing church-owned site on South High Street, Loon Echo Land Trust reported November 4.\n\nThe bank also buys seasoned firewood from local producers to help meet emergency heating needs. Loon Echo continues as its fiscal and operational sponsor. This is a community operation built around both donated work and local supply—not a transfer of town land. Its current program page cautions that seasoned-wood availability changes through the season; it does not promise stock for every request.",
+      "sources": [
+        {
+          "label": "Loon Echo Land Trust: the second site and local suppliers",
+          "url": "https://www.lelt.org/news-and-events/lake-region-wood-bank-expands"
+        },
+        {
+          "label": "Lake Region Wood Bank: current program information",
+          "url": "https://www.lelt.org/woodbank"
+        }
+      ],
+      "striking_text": "A donated tree is only the start of emergency heat. Bridgton’s wood-bank volunteers cut, split, stack and deliver—and the bank also buys seasoned firewood from local producers. https://woodsrun.forestenterprise.org/2026/12/20/"
+    },
+    "weekendFeatureStatus": "approved",
+    "displayDate": "December 20, 2026",
+    "url": "/2026/12/20/"
+  },
+  {
     "date": "2026-12-19",
     "summary": "Trimble agrees to sell its forestry software business; Canfor plans a tenure sale with fibre supply retained; tree rings reveal a stronger photosynthesis response.",
     "socialText": "Trimble’s planned forestry-software sale covers tools used from forest management through mill operations. The ownership proposal leads Saturday’s Woods Run Digest.",
