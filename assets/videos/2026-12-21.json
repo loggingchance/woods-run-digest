@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-21",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1125,
+  "duration_seconds": 37.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "Nippon Dynawave\u2019s Longview mill takes chips again",
+      "body": "Nippon Dynawave Packaging says its Longview, Washington, mill is receiving chip loads again and running its paper machine on its own bleached fibre. The company\u2019s December 18 statement says in-house fibre first returned to the machine\u2026",
+      "region": "U.S. \u2014 WASHINGTON / DECEMBER 18 RESTART UPDATE",
+      "image": null
+    },
+    {
+      "headline": "Newfoundland redirects some domestic cutting permits on January 1",
+      "body": "Domestic wood harvesters in Newfoundland\u2019s Green Bay\u2013White Bay area will use a different permit route January 1. For areas on Corner Brook Pulp and Paper tenure in Forest Management District 09, permits will come through the Forest Safety\u2026",
+      "region": "CANADA \u2014 NEWFOUNDLAND / DOMESTIC WOOD PERMITS",
+      "image": null
+    },
+    {
+      "headline": "Less snow can expose yellow cedar\u2019s roots to freezing",
+      "body": "University of British Columbia researchers repeatedly froze and thawed seedlings of four tree species to investigate damage associated with reduced snow cover. Trees with particularly fine roots, including yellow cedar, were hit hardest.\u2026",
+      "region": "CANADA \u2014 FOREST HEALTH / DECEMBER 16 RESEARCH ACCOUNT",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "SumBuck",
+    "description": "SumBuck is a hardwood log-bucking and grading training app. Practice placing cuts on virtual stems, set market specifications and prices, and compare your pattern with the highest-value solution.",
+    "url": "https://sumbuck.lumbermen.org/",
+    "kind": "app"
+  },
+  "publication_attempted": false
+}
