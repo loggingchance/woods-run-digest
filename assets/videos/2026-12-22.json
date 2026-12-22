@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-22",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1335,
+  "duration_seconds": 44.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "Put wildlife habitat into the harvest plan from the start",
+      "body": "University of Minnesota researchers are developing a planning framework that weighs wildlife habitat before harvest schedules are set. Working with Minnesota DNR wildlife specialists, the team starts with ruffed grouse and translates habitat\u2026",
+      "region": "U.S. \u2014 MINNESOTA / DECEMBER 16 RESEARCH ACCOUNT",
+      "image": null
+    },
+    {
+      "headline": "Farm bill would raise the cutoff for advertising small federal timber sales",
+      "body": "The farm bill Congress passed Friday would raise the appraised-value threshold at which the Forest Service generally has to advertise a National Forest System timber sale, from $10,000 to $55,000. Sales below that figure could go\u2026",
+      "region": "UNITED STATES \u00b7 FORESTRY LEGISLATION",
+      "image": null
+    },
+    {
+      "headline": "Testing the clues investigators use to trace a wildfire",
+      "body": "Cal Poly Humboldt researcher Jeff Kane has funding to test how reliably fire patterns reveal where a wildfire began and how it spread. The university\u2019s December 18 notice says planned experimental burns in Northern California grasslands and\u2026",
+      "region": "U.S. \u2014 CALIFORNIA / DECEMBER 18 RESEARCH NOTICE",
+      "image": null
+    },
+    {
+      "headline": "Ontario backs a forestry contractor\u2019s equipment and diversification",
+      "body": "Stevens Sustainable Forestry is receiving C$342,716 for new forestry equipment and a separate C$400,000 for transportation and construction equipment used in hydroelectric transmission and communications work, Ontario\u2019s Northern Ontario\u2026",
+      "region": "CANADA \u2014 ALGOMA, ONTARIO / DECEMBER 18 AWARDS",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "National Forest Products Tax Credit Sourcebook",
+    "description": "This searchable website and downloadable sourcebook help forest-products businesses screen federal and state tax-credit opportunities. Browse by state or activity and follow official sources to check eligibility and timing; it is a screening guide, not tax advice.",
+    "url": "https://tax.lumbermen.org/",
+    "kind": "website"
+  },
+  "publication_attempted": false
+}
