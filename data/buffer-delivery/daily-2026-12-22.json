@@ -1,0 +1,221 @@
+{
+  "run_id": "daily-2026-12-22",
+  "date": "2026-12-22",
+  "channels": {
+    "x": {
+      "duplicate_search": {
+        "complete": true,
+        "posts_checked": 485
+      },
+      "attempt_started_at": "2026-12-22T09:50:51.685012Z",
+      "newly_created": true,
+      "post_id": "6b2a47fbc6788805af7f0a51",
+      "status": "scheduled",
+      "due_at": "2026-12-22T11:00:00.000Z",
+      "created_at": "2026-12-22T09:50:51.771Z",
+      "external_url": null,
+      "assets": [],
+      "provider_text": "Minnesota researchers are bringing wildlife habitat into harvest planning before the cutting schedule is set.\n\nhttps://woodsrun.forestenterprise.org/2026/12/22/",
+      "error": null,
+      "schedule_verified": true,
+      "provider_sent": false,
+      "delivery_state": "scheduled",
+      "existing_delivery": true,
+      "public_visibility": "not_independently_verified"
+    },
+    "instagram": {
+      "schedule_verified": true,
+      "provider_sent": false,
+      "existing_delivery": true,
+      "public_visibility": "not_independently_verified",
+      "delivery_state": "scheduled",
+      "duplicate_search": {
+        "complete": true,
+        "posts_checked": 395
+      },
+      "attempt_started_at": "2026-12-22T09:50:53.053957Z",
+      "newly_created": true,
+      "post_id": "6b2a47fd62e8666bf397049b",
+      "status": "scheduled",
+      "due_at": "2026-12-22T11:00:00.000Z",
+      "created_at": "2026-12-22T09:50:53.365Z",
+      "external_url": null,
+      "assets": [
+        {
+          "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-22.mp4",
+          "mimeType": "video/mp4"
+        }
+      ],
+      "provider_text": "Woods Run Digest — December 22, 2026\n\nDaily North American forestry & forest-products intelligence from The Forest Business School.\n\nRead today’s edition: https://woodsrun.forestenterprise.org/2026/12/22/\n\nToday's Featured Resource\nNational Forest Products Tax Credit Sourcebook\nhttps://tax.lumbermen.org/",
+      "error": null
+    },
+    "youtube": {
+      "duplicate_search": {
+        "complete": true,
+        "posts_checked": 149
+      },
+      "attempt_started_at": "2026-12-22T09:50:53.945707Z",
+      "newly_created": true,
+      "post_id": "6b2a47fe10d00790e0aa9efd",
+      "status": "scheduled",
+      "due_at": "2026-12-22T11:00:00.000Z",
+      "created_at": "2026-12-22T09:50:54.225Z",
+      "external_url": null,
+      "assets": [
+        {
+          "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-22.mp4",
+          "mimeType": "video/mp4"
+        }
+      ],
+      "provider_text": "Woods Run Digest — December 22, 2026\n\nMinnesota researchers are bringing wildlife habitat into harvest planning before the cutting schedule is set.\n\nRead the full edition: https://woodsrun.forestenterprise.org/2026/12/22/\n\nDaily forestry & forest-products intelligence from The Forest Business School.\n\nToday's Featured Resource\nNational Forest Products Tax Credit Sourcebook\nhttps://tax.lumbermen.org/",
+      "error": null,
+      "schedule_verified": true,
+      "provider_sent": false,
+      "delivery_state": "scheduled",
+      "existing_delivery": true,
+      "public_visibility": "not_independently_verified"
+    }
+  },
+  "checked_at": "2026-12-22T09:50:49.539711Z",
+  "requested_action": "schedule_daily",
+  "requested_channels": [
+    "x",
+    "instagram",
+    "youtube"
+  ],
+  "required_daily_channels": [
+    "x",
+    "instagram",
+    "youtube"
+  ],
+  "daily_target_due_at": "2026-12-22T11:00:00Z",
+  "channel_identity": [
+    {
+      "id": "6ab14319ea19ca0bdea627e2",
+      "name": "Logging Chance",
+      "service": "youtube",
+      "serviceId": "UCq-PscVBAKjmVE39qb2NyCg",
+      "externalLink": "https://www.youtube.com/channel/UCq-PscVBAKjmVE39qb2NyCg",
+      "isDisconnected": false,
+      "isLocked": false,
+      "isQueuePaused": false,
+      "timezone": "America/Denver"
+    },
+    {
+      "id": "6844cc71d6d25b49a1de682e",
+      "name": "northeastforests",
+      "service": "instagram",
+      "serviceId": "17841412643805979",
+      "externalLink": "https://instagram.com/northeastforests",
+      "isDisconnected": false,
+      "isLocked": false,
+      "isQueuePaused": false,
+      "timezone": "America/Denver"
+    },
+    {
+      "id": "6843193ed6d25b49a145ff6e",
+      "name": "ForestBizSchool",
+      "service": "twitter",
+      "serviceId": "1487833905197637637",
+      "externalLink": "https://twitter.com/ForestBizSchool",
+      "isDisconnected": false,
+      "isLocked": false,
+      "isQueuePaused": false,
+      "timezone": "America/Denver"
+    }
+  ],
+  "due_at": "2026-12-22T11:00:00Z",
+  "preflight_by_channel": {
+    "x": {
+      "page": {
+        "url": "https://woodsrun.forestenterprise.org/2026/12/22/",
+        "final_url": "https://woodsrun.forestenterprise.org/2026/12/22/",
+        "http_status": 200,
+        "content_type": "text/html",
+        "content_verified": true
+      },
+      "link_card": {
+        "page_url": "https://woodsrun.forestenterprise.org/2026/12/22/",
+        "image_url": "https://woodsrun.forestenterprise.org/assets/cards/2026-12-22.png",
+        "card": "summary_large_image",
+        "image_bytes": 203554,
+        "metadata_verified": true
+      },
+      "card": {
+        "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/cards/2026-12-22.png",
+        "dimensions": [
+          1200,
+          630
+        ],
+        "bytes": 203554,
+        "public": {
+          "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/cards/2026-12-22.png",
+          "final_url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/cards/2026-12-22.png",
+          "http_status": 200,
+          "content_type": "image/png",
+          "content_verified": true
+        }
+      }
+    },
+    "instagram": {
+      "page": {
+        "url": "https://woodsrun.forestenterprise.org/2026/12/22/",
+        "final_url": "https://woodsrun.forestenterprise.org/2026/12/22/",
+        "http_status": 200,
+        "content_type": "text/html",
+        "content_verified": true
+      },
+      "video": {
+        "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-22.mp4",
+        "dimensions": [
+          [
+            1080,
+            1920
+          ]
+        ],
+        "bytes": 1578448,
+        "public": {
+          "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-22.mp4",
+          "final_url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-22.mp4",
+          "http_status": 200,
+          "content_type": "application/octet-stream",
+          "content_verified": true
+        }
+      }
+    },
+    "youtube": {
+      "page": {
+        "url": "https://woodsrun.forestenterprise.org/2026/12/22/",
+        "final_url": "https://woodsrun.forestenterprise.org/2026/12/22/",
+        "http_status": 200,
+        "content_type": "text/html",
+        "content_verified": true
+      },
+      "video": {
+        "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-22.mp4",
+        "dimensions": [
+          [
+            1080,
+            1920
+          ]
+        ],
+        "bytes": 1578448,
+        "public": {
+          "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-22.mp4",
+          "final_url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-22.mp4",
+          "http_status": 200,
+          "content_type": "application/octet-stream",
+          "content_verified": true
+        }
+      }
+    }
+  },
+  "all_scheduled": true,
+  "daily_idempotent": true,
+  "all_provider_sent": false,
+  "all_public_verified": false,
+  "all_daily_channels_provider_sent": false,
+  "all_daily_channels_scheduled": true,
+  "email_verified": false,
+  "complete": false
+}
