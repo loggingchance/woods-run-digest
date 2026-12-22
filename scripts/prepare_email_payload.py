@@ -228,6 +228,31 @@ def alpha_panel(article, day):
     return panel
 
 
+def grok_referral_panel(article, day):
+    """Retain the approved boxed offer and route its exact CTA through dated email tracking."""
+    if day < '2026-12-22':
+        return None
+    direct = 'https://grok.com/refer/bot?code=TJGBNJMNYJR7'
+    tracker = 'https://woods-run-counter.steve760060.chatgpt.site/go/wrd-ad/grok-offer?placement='
+    web, email_url = tracker + day + '-web', tracker + day + '-email'
+    # Existing allowed offer only; never add or schedule an offer here.
+    for a in article.select('a[href]'):
+        if a.get('href') in (direct, web):
+            a['href'] = email_url
+    panels = article.select('section.grok-referral-note')
+    if len(panels) != 1:
+        return None
+    panel = panels[0]
+    if [a.get('href') for a in panel.select('a[href]')] != [email_url, 'https://spacexsi.com/legal/referral-program-terms']:
+        return None
+    permitted = {'section': {'class','data-edition-date','style','aria-label'}, 'h2': {'style'}, 'p': {'style'}, 'a': {'href','style'}, 'strong': set(), 'em': set()}
+    for part in [panel]+panel.find_all(True):
+        if (part.name not in permitted or part.attrs.keys()-permitted[part.name] or
+                re.search(r'url\s*\(|expression\s*\(|@|\\',part.get('style',''),re.I)):
+            return None
+    return panel
+
+
 def compile_payload(page: str, issue: dict) -> dict:
     soup=BeautifulSoup(page,'html.parser')
     article=soup.select_one('article.edition-wrap')
@@ -252,6 +277,7 @@ def compile_payload(page: str, issue: dict) -> dict:
     service_panel = newsletter_service_panel(article, issue['date'])
     wet_ad = wet_woods_christmas_panel(article, issue['date'])
     alpha_ad = alpha_panel(article, issue['date'])
+    grok_panel = grok_referral_panel(article, issue['date'])
     forest_art = article.select('section.forest-art')
     if len(forest_art) > 1 or (forest_art and date.fromisoformat(issue['date']).weekday() != 0):
         raise ValueError('Forest Art must be a single Monday feature')
@@ -350,6 +376,15 @@ def compile_payload(page: str, issue: dict) -> dict:
             urls.add(ALPHA_IMAGE)
             continue
         if alpha_ad and alpha_ad in node.parents:
+            continue
+        if node is grok_panel:
+            inner = ''.join(str(part) for part in grok_panel.contents)
+            body.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:20px 0 26px;border:2px solid #244735;background:#f2f6ee;"><tr><td style="padding:20px 22px;">'+inner+'</td></tr></table>')
+            lines = [part.get_text(' ', strip=True) for part in grok_panel.select('h2,p')]
+            links = [normalize_url(a['href']) for a in grok_panel.find_all('a',href=True)]
+            plain.extend(lines + links); source_paragraphs.extend(lines); urls.update(links)
+            continue
+        if grok_panel and grok_panel in node.parents:
             continue
         if node is wet_ad:
             body.append(str(wet_ad))
