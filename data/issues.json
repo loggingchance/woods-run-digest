@@ -1,5 +1,160 @@
 [
   {
+    "date": "2026-12-23",
+    "summary": "A Woods Run of Good News: Grateful Tidings for 2027 gathers ten encouraging forestry and wood-products developments after a hard year.",
+    "socialText": "A Woods Run of Good News: Grateful Tidings for 2027 gathers ten encouraging forestry and wood-products developments after a hard year.",
+    "cardTeaser": "Grateful Tidings for 2027",
+    "cardSubhead": "Ten encouraging developments in forestry and wood products after a hard year.",
+    "strikingText": "Purdue students measured a Christmas tree at 20.5 feet tall, with about 907 cubic feet of crown volume. That is space occupied by branches and needles—not 907 cubic feet of wood. https://woodsrun.forestenterprise.org/2026/12/23/",
+    "marketObservations": {
+      "diesel": {
+        "status": "verified",
+        "latest": "US$4.786/gal",
+        "observed": "Week of December 21, 2026; released December 22",
+        "change": [
+          "−US$0.229/gal",
+          "-4.566301%"
+        ],
+        "comparison": "Versus December 14: US$5.015/gal",
+        "detail": "EIA U.S. on-highway diesel; taxes included; latest released weekly observation",
+        "sources": [
+          {
+            "label": "EIA U.S. on-highway diesel; taxes included",
+            "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=EMD_EPD2D_PTE_NUS_DPG"
+          },
+          {
+            "label": "EIA December 22 release",
+            "url": "https://www.eia.gov/petroleum/gasdiesel/"
+          }
+        ]
+      },
+      "lumber_futures": {
+        "status": "verified",
+        "latest": "US$535.00/MBF",
+        "observed": "December 22, 2026 settlement",
+        "change": [
+          "−US$19.00/MBF",
+          "-3.429603%"
+        ],
+        "comparison": "Versus December 15, 2026: US$554.00/MBF, same January 2027 contract",
+        "detail": "January 2027 lumber futures (CME LBRF27); latest completed settlement",
+        "sources": [
+          {
+            "label": "DTN January 2027 settlement via Farm Credit East",
+            "url": "https://www.farmcrediteast.com/en/resources/DTNMarketWeather"
+          },
+          {
+            "label": "January 2027 contract; December 22 settlement",
+            "url": "https://www.investing.com/commodities/lumber-contracts"
+          },
+          {
+            "label": "December 22 and December 15 historical closes",
+            "url": "https://www.investing.com/commodities/lumber-historical-data"
+          }
+        ]
+      },
+      "madisons": {
+        "status": "verified",
+        "latest": "US$459.00/MBF",
+        "observed": "Week ending December 18, 2026",
+        "change": [
+          "+US$3.00/MBF",
+          "+0.657895%"
+        ],
+        "comparison": "Versus week ending December 11: US$456.00/MBF",
+        "detail": "Madison’s weekly lumber index; publisher’s next update January8, 2027",
+        "sources": [
+          {
+            "label": "Madison’s December18 index",
+            "url": "https://madisonsreport.com/madisons-lumber-prices-index-dec-18-2026-us459-mfbm/"
+          },
+          {
+            "label": "Madison’s publisher reports and holiday schedule",
+            "url": "https://madisonsreport.com/"
+          }
+        ]
+      },
+      "hardwood_ppi": {
+        "status": "verified",
+        "latest": "286.485",
+        "observed": "November 2026; released December 15",
+        "change": [
+          "+1.313 points",
+          "+0.460424%"
+        ],
+        "comparison": "Versus revised October 2026: 285.172",
+        "detail": "BLS WPU0812; 1982=100; not seasonally adjusted",
+        "sources": [
+          {
+            "label": "BLS hardwood lumber PPI via FRED",
+            "url": "https://fred.stlouisfed.org/data/WPU0812"
+          }
+        ]
+      },
+      "housing_starts": {
+        "status": "verified",
+        "latest": "786,000 units (SAAR)",
+        "observed": "November 2026; released December 17",
+        "change": [
+          "−55,000 units (SAAR)",
+          "−6.5%"
+        ],
+        "comparison": "Versus revised October 2026: 841,000",
+        "detail": "Census U.S. single-family starts; annualized estimate",
+        "sources": [
+          {
+            "label": "Census November residential construction release",
+            "url": "https://www.census.gov/construction/nrc/pdf/newresconst_202611.pdf"
+          }
+        ]
+      },
+      "cad_usd": {
+        "status": "verified",
+        "latest": "C$1.4347 per US$1",
+        "observed": "Daily average, December 22, 2026",
+        "change": [
+          "−C$0.0047 per US$1",
+          "-0.326525%"
+        ],
+        "comparison": "Versus December 21: C$1.4394 per US$1",
+        "detail": "Bank of Canada daily average; a higher reading means a weaker Canadian dollar",
+        "sources": [
+          {
+            "label": "Bank of Canada December 21–22 daily averages",
+            "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2026-12-21&end_date=2026-12-22"
+          }
+        ]
+      }
+    },
+    "marketCaveats": [
+      "Single-family housing starts are seasonally adjusted annualized estimates, not a monthly count. The November decrease of 6.5% has a ±10.2% 90% confidence interval, so its direction is not statistically significant; October is revised.",
+      "Madison’s offices are closed for the holiday break; its next index update is scheduled for January 8, 2027."
+    ],
+    "podcastFeature": {
+      "show": "The Lumber Word",
+      "title": "EP 192: Cheap Lumber, Expensive Mistakes: Will Prices Rally in 2027?",
+      "summary": "In this December 7 discussion, Ashley Boeckholt and Gregg Riley talk with Gulf Coast Shelter’s Mike Logelin about inventory turns, first-quarter purchasing, holiday transportation and the risk of selling forward without enough coverage. It is a dated market conversation for lumber buyers and sellers, rather than a current price report or a promise of a 2027 rally.",
+      "url": "https://thelumberword.podbean.com/e/ep-192-cheap-lumber-expensive-mistakes-will-prices-rally-in-2027/",
+      "source_url": "https://thelumberword.podbean.com/e/ep-192-cheap-lumber-expensive-mistakes-will-prices-rally-in-2027/",
+      "verified_on": "2026-12-23"
+    },
+    "podcastFeatureStatus": "verified",
+    "featuredResource": {
+      "date": "2026-12-23",
+      "source": "daily-sheet",
+      "item": {
+        "title": "Timber Tempo: Project Flow in Forestry",
+        "kind": "book",
+        "description": "This book introduces Critical Chain Project Management through forestry and forest-products examples. Its discussion of task dependencies, buffers, competing projects and resource coordination helps readers examine delays in timber procurement, sawmills and land-management work.",
+        "source_url": "https://tempo.wetwoods.xyz/",
+        "url": "https://tempo.wetwoods.xyz/"
+      },
+      "cached": false
+    },
+    "displayDate": "December 23, 2026",
+    "url": "/2026/12/23/"
+  },
+  {
     "date": "2026-12-22",
     "summary": "Minnesota researchers are bringing wildlife habitat into harvest planning before the cutting schedule is set.",
     "socialText": "Minnesota researchers are bringing wildlife habitat into harvest planning before the cutting schedule is set.",

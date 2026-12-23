@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-23",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1125,
+  "duration_seconds": 37.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "A Woods Run of Good News: Grateful Tidings for 2027",
+      "body": "It was a hard year across the forest-products industry. A new Forest Business School feature gathers ten encouraging developments to carry into 2027, from working-forest adaptations to investment in mills and new uses for wood.",
+      "region": "FBS Original",
+      "image": null
+    },
+    {
+      "headline": "A Christmas tree becomes a forestry measurement demonstration",
+      "body": "Purdue forestry graduate students Zack Horve and Beau Lyon used a backpack-mounted lidar system to make a three-dimensional model of the Memorial Union Christmas tree. The university\u2019s December 18 account puts its height at 20.5 feet and its\u2026",
+      "region": "U.S. \u2014 INDIANA / SEASONAL FORESTRY DEMONSTRATION",
+      "image": null
+    },
+    {
+      "headline": "What 32 warm years reveal about forest soil carbon",
+      "body": "Harvard Forest\u2019s December 17 account revisits soil that has been experimentally warmed since 1991. Molecular measurements found greater breakdown of some plant-derived compounds long considered resistant to decomposition, suggesting their\u2026",
+      "region": "U.S. \u2014 MASSACHUSETTS / RESEARCH EXPLAINER",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "Timber Tempo: Project Flow in Forestry",
+    "description": "This book introduces Critical Chain Project Management through forestry and forest-products examples. Its discussion of task dependencies, buffers, competing projects and resource coordination helps readers examine delays in timber procurement, sawmills and land-management work.",
+    "url": "https://tempo.wetwoods.xyz/",
+    "kind": "book"
+  },
+  "publication_attempted": false
+}
