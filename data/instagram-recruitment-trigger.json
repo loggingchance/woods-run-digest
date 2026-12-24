@@ -2,14 +2,28 @@
   "action": "publish",
   "items": [
     {
-      "slot": "2026-12-18",
-      "campaign": "facts",
-      "asset": "assets/instagram-recruitment/2026-12-18-quebec-debarker-fact.jpg",
-      "sha256": "a8ed7f0138b281255a0a897ef12c81463a9aacc7a83fc2cd033ad5c8270240d8",
-      "caption": "The Woods Run Digest\n\nA cooling retrofit took a Québec sawmill’s debarker ring from 330 to 370 rpm, equipment maker Comact reports.\n\nFrom the December 7 issue. Woods Run Digest subscribers already knew that.\n\nSubscribe free • Link in bio.\n\n#Forestry #Sawmills #WoodsRunDigest",
-      "fact": "A cooling retrofit took a Québec sawmill’s debarker ring from 330 to 370 rpm, equipment maker Comact reports.",
-      "source_issue": "https://woodsrun.forestenterprise.org/2026/12/07/",
-      "source_url": "https://www.comact.com/en/comact-introduces-new-cooling-system-for-air-seal-debarkers/"
+      "slot": "2026-12-31",
+      "asset": "assets/instagram-recruitment/2026-12-31-upland-hardwood-cruise.jpg",
+      "sha256": "97b7fd7278bee17d0a125f1caa81a94754fe5bdbd7491b602cc3b4bebe5908cd",
+      "caption": "Good forest management starts with accurate field measurements.\n\nThe Woods Run Digest covers forestry and wood products across North America. Subscribe free through the link in bio.\n\n#Forestry #WoodProducts #WoodsRunDigest"
+    },
+    {
+      "slot": "2027-01-05",
+      "asset": "assets/instagram-recruitment/2027-01-05-dormant-hardwood-nursery.jpg",
+      "sha256": "51c37908b5b6a6aa12681df320bdfb56c554b2e24b161af61bfe27a1b12edcee",
+      "caption": "Tomorrow\u2019s forests begin in the nursery.\n\nThe Woods Run Digest covers forestry and wood products across North America. Subscribe free through the link in bio.\n\n#Forestry #WoodProducts #WoodsRunDigest"
+    },
+    {
+      "slot": "2027-01-07",
+      "asset": "assets/instagram-recruitment/2027-01-07-autumn-log-hauling.jpg",
+      "sha256": "7b0ab421f5a2061f07a145d0ade1481447bcf9783e71019c467db3252dc96173",
+      "caption": "The trip from the landing to the mill is part of the wood business.\n\nThe Woods Run Digest covers forestry and wood products across North America. Subscribe free through the link in bio.\n\n#Forestry #WoodProducts #WoodsRunDigest"
+    },
+    {
+      "slot": "2027-01-12",
+      "asset": "assets/instagram-recruitment/2027-01-12-primary-hardwood-mill-yard.jpg",
+      "sha256": "2c0ac5613f5564bfbca08965902ef275054a6210257fc40ca3967e67fc82b7c9",
+      "caption": "Turning logs into lumber is only the first step in making wood useful.\n\nThe Woods Run Digest covers forestry and wood products across North America. Subscribe free through the link in bio.\n\n#Forestry #WoodProducts #WoodsRunDigest"
     }
   ]
 }
