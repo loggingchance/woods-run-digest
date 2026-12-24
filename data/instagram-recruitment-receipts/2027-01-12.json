@@ -11,5 +11,21 @@
     "posts_checked": 402
   },
   "checked_at": "2026-12-24T16:07:48.135094+00:00",
-  "attempt_started_at": "2026-12-24T16:07:48.340671+00:00"
+  "attempt_started_at": "2026-12-24T16:07:48.340671+00:00",
+  "post_id": "6b2d4356bc1a406ff0aa3db3",
+  "provider_post": {
+    "id": "6b2d4356bc1a406ff0aa3db3",
+    "text": "Turning logs into lumber is only the first step in making wood useful.\n\nThe Woods Run Digest covers forestry and wood products across North America. Subscribe free through the link in bio.\n\n#Forestry #WoodProducts #WoodsRunDigest",
+    "status": "scheduled",
+    "createdAt": "2026-12-24T16:07:50.316Z",
+    "dueAt": "2027-01-12T15:00:00.000Z",
+    "channelId": "6844cc71d6d25b49a1de682e",
+    "externalLink": null,
+    "assets": [
+      {
+        "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/instagram-recruitment/2027-01-12-primary-hardwood-mill-yard.jpg",
+        "mimeType": "image/jpeg"
+      }
+    ]
+  }
 }
