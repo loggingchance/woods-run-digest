@@ -1,5 +1,147 @@
 [
   {
+    "date": "2026-12-24",
+    "summary": "Conifex has new financing and a staged Mackenzie restart plan. Also: the counties behind Christmas trees, farm-bill enactment and satellite forest-biomass mapping.",
+    "socialText": "Conifex has new financing and a staged plan to restart Mackenzie. Logging and log deliveries have resumed; the sawmill’s return remains conditional.",
+    "cardTeaser": "Conifex plans a Mackenzie restart",
+    "cardSubhead": "New financing; logging and log deliveries resume",
+    "strikingText": "Seven counties cut 52.1% of cultivated Christmas trees harvested on U.S. farms in 2022. Clackamas County, Oregon, alone accounted for 2,088,169. A holiday crop with a concentrated geography. https://woodsrun.forestenterprise.org/2026/12/24/",
+    "marketObservations": {
+      "diesel": {
+        "status": "verified",
+        "latest": "US$4.786/gal",
+        "observed": "Week of December 21, 2026; released December 22",
+        "change": [
+          "−US$0.229/gal",
+          "-4.566301%"
+        ],
+        "comparison": "Versus December 14: US$5.015/gal",
+        "detail": "EIA U.S. on-highway diesel; taxes included; latest released weekly observation",
+        "sources": [
+          {
+            "label": "EIA U.S. on-highway diesel; taxes included",
+            "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=EMD_EPD2D_PTE_NUS_DPG"
+          },
+          {
+            "label": "EIA December 22 release",
+            "url": "https://www.eia.gov/petroleum/gasdiesel/"
+          }
+        ]
+      },
+      "lumber_futures": {
+        "status": "verified",
+        "latest": "US$526.50/MBF",
+        "observed": "December 23, 2026 close",
+        "change": [
+          "−US$29.00/MBF",
+          "-5.220522%"
+        ],
+        "comparison": "Versus December 16, 2026: US$555.50/MBF, same January 2027 contract",
+        "detail": "January 2027 lumber futures (CME LBRF27); latest completed close, not settlement",
+        "sources": [
+          {
+            "label": "December 23 and December 16 historical closes",
+            "url": "https://www.investing.com/commodities/lumber-historical-data"
+          },
+          {
+            "label": "Current January 2027 contract; separate settlement quote",
+            "url": "https://www.investing.com/commodities/lumber-contracts"
+          }
+        ]
+      },
+      "madisons": {
+        "status": "verified",
+        "latest": "US$459.00/MBF",
+        "observed": "Week ending December 18, 2026",
+        "change": [
+          "+US$3.00/MBF",
+          "+0.657895%"
+        ],
+        "comparison": "Versus week ending December 11: US$456.00/MBF",
+        "detail": "Madison’s weekly lumber index; publisher’s next update January 8, 2027",
+        "sources": [
+          {
+            "label": "Madison’s December 18 index",
+            "url": "https://madisonsreport.com/madisons-lumber-prices-index-dec-18-2026-us459-mfbm/"
+          },
+          {
+            "label": "Madison’s publisher reports and holiday schedule",
+            "url": "https://madisonsreport.com/"
+          }
+        ]
+      },
+      "hardwood_ppi": {
+        "status": "verified",
+        "latest": "286.485",
+        "observed": "November 2026; released December 15",
+        "change": [
+          "+1.313 points",
+          "+0.460424%"
+        ],
+        "comparison": "Versus revised October 2026: 285.172",
+        "detail": "BLS WPU0812; 1982=100; not seasonally adjusted",
+        "sources": [
+          {
+            "label": "BLS hardwood lumber PPI via FRED",
+            "url": "https://fred.stlouisfed.org/data/WPU0812"
+          }
+        ]
+      },
+      "housing_starts": {
+        "status": "verified",
+        "latest": "786,000 units (SAAR)",
+        "observed": "November 2026; released December 17",
+        "change": [
+          "−55,000 units (SAAR)",
+          "−6.5%"
+        ],
+        "comparison": "Versus revised October 2026: 841,000",
+        "detail": "Census U.S. single-family starts; annualized estimate",
+        "sources": [
+          {
+            "label": "Census November residential construction release",
+            "url": "https://www.census.gov/construction/nrc/pdf/newresconst_202611.pdf"
+          }
+        ]
+      },
+      "cad_usd": {
+        "status": "verified",
+        "latest": "C$1.4377 per US$1",
+        "observed": "Daily average, December 23, 2026",
+        "change": [
+          "+C$0.0030 per US$1",
+          "+0.209103%"
+        ],
+        "comparison": "Versus December 22: C$1.4347 per US$1",
+        "detail": "Bank of Canada daily average; a higher reading means a weaker Canadian dollar",
+        "sources": [
+          {
+            "label": "Bank of Canada December 22–23 daily averages",
+            "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2026-12-22&end_date=2026-12-23"
+          }
+        ]
+      }
+    },
+    "marketCaveats": [
+      "Single-family housing starts are seasonally adjusted annualized estimates, not a monthly count. The November decrease of 6.5% has a ±10.2% 90% confidence interval, so its direction is not statistically significant; October is revised.",
+      "Madison’s offices are closed for the holiday break; its next index update is scheduled for January 8, 2027."
+    ],
+    "featuredResource": {
+      "date": "2026-12-24",
+      "source": "daily-sheet",
+      "item": {
+        "title": "A Woods Run of Good News: Grateful Tidings for 2027",
+        "kind": "report",
+        "description": "This Forest Business School year-end report brings together ten documented forestry and wood-products cases, their sources and practical lessons for 2027. It connects working-forest adaptations, mill investment and wood use after a difficult year.",
+        "source_url": "https://tidings.vtfbs.com/",
+        "url": "https://tidings.vtfbs.com/"
+      },
+      "cached": false
+    },
+    "displayDate": "December 24, 2026",
+    "url": "/2026/12/24/"
+  },
+  {
     "date": "2026-12-23",
     "summary": "A Woods Run of Good News: Grateful Tidings for 2027 gathers ten encouraging forestry and wood-products developments after a hard year.",
     "socialText": "A Woods Run of Good News: Grateful Tidings for 2027 gathers ten encouraging forestry and wood-products developments after a hard year.",

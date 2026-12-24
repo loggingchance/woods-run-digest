@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-24",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1335,
+  "duration_seconds": 44.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "Conifex plans Mackenzie restart after new financing",
+      "body": "Conifex has agreements for up to C$15.5 million in additional secured financing for its Mackenzie operation, including C$12.5 million advanced December 23. The company plans to rebuild log inventory and bring the sawmill and planer back in\u2026",
+      "region": "CANADA \u2014 BRITISH COLUMBIA / DECEMBER 23 FINANCING UPDATE",
+      "image": null
+    },
+    {
+      "headline": "Seven counties cut half the farm-grown Christmas trees in 2022",
+      "body": "Seven counties cut 7,577,771 cultivated Christmas trees on U.S. farms in 2022\u201452.1% of the national total of 14,548,694, according to USDA\u2019s Census of Agriculture. Clackamas County, Oregon, accounted for 2,088,169.",
+      "region": "FBS Original \u00b7 Seasonal explainer",
+      "image": null
+    },
+    {
+      "headline": "Farm bill becomes law; implementation comes next",
+      "body": "The White House confirms that the president signed H.R. 11270, the Farm, Food, and National Security Act of 2026, on December 23. That changes the status reported here Tuesday, when signature was unconfirmed. The forestry provisions are now\u2026",
+      "region": "UNITED STATES / DECEMBER 23 ENACTMENT",
+      "image": null
+    },
+    {
+      "headline": "Satellites fill a northern gap in forest-biomass maps",
+      "body": "NASA's December 21 research explainer describes a 30-metre map of aboveground woody biomass across boreal forests, built by combining satellite laser measurements, Landsat and Sentinel-2 imagery, and elevation data. The map estimates\u2026",
+      "region": "BOREAL FORESTS / DECEMBER 21 RESEARCH EXPLAINER",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "A Woods Run of Good News: Grateful Tidings for 2027",
+    "description": "This Forest Business School year-end report brings together ten documented forestry and wood-products cases, their sources and practical lessons for 2027. It connects working-forest adaptations, mill investment and wood use after a difficult year.",
+    "url": "https://tidings.vtfbs.com/",
+    "kind": "report"
+  },
+  "publication_attempted": false
+}
