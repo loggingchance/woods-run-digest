@@ -25,10 +25,11 @@ jobs:
           ch=[c for c in channels if c['id']=='6844cc71d6d25b49a1de682e']
           assert len(ch)==1 and ch[0]['name']=='northeastforests' and ch[0]['service']=='instagram'
           posts=b.recent(org,ch[0]['id'])
-          slots=('2026-12-18T15:00:00Z','2026-12-23T15:00:00Z','2026-12-25T15:00:00Z')
-          check={when:sum(bool(p.get('dueAt')) and b.parse_time(p['dueAt'])==b.parse_time(when) and p.get('status') in b.BLOCKING for p in posts) for when in slots}
-          prior=sum('debarker' in p.get('text','').casefold() and ('370' in p.get('text','') or 'cooling' in p.get('text','').casefold()) for p in posts)
-          print('CAMPAIGN_AUDIT '+json.dumps({'channel':ch[0]['name'],'complete_history':True,'count':len(posts),'slot_counts':check,'similar_story_count':prior,'channel_ready':not any(ch[0][k] for k in ('isDisconnected','isLocked','isQueuePaused'))}))
+          from datetime import datetime,timezone
+          now=datetime.now(timezone.utc)
+          future=[p for p in posts if p.get('dueAt') and b.parse_time(p['dueAt'])>now and p.get('status') in b.BLOCKING]
+          rows=[{'id':p['id'],'dueAt':p['dueAt'],'status':p['status'],'assets':[a.get('source') for a in p.get('assets',[])], 'campaign':any('assets/instagram-recruitment/' in str(a.get('source')) for a in p.get('assets',[]))} for p in future]
+          print('CAMPAIGN_AUDIT '+json.dumps({'channel':ch[0]['name'],'complete_history':True,'count':len(posts),'future':rows,'channel_ready':not any(ch[0][k] for k in ('isDisconnected','isLocked','isQueuePaused'))}))
           PY
 # Instagram-only fact-card queue reconciliation: 2026-11-11.
 
@@ -45,3 +46,5 @@ jobs:
 # December 16 slot audit: report aggregate evidence only.
 
 # December 18 candidate and slot read-only reconciliation.
+
+# Dec 24 read-only future campaign audit: validate upstream imagery before routine refill.
