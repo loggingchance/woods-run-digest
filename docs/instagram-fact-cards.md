@@ -57,3 +57,6 @@ Run python scripts/test_instagram_recruitment.py before publishing.
 After handoff verify exact image, caption, channel and time from Buffer readback;
 a queued/scheduled post is not yet published. Routine success stays quiet.
 Report actionable, unrecoverable failures without claiming publication.
+
+## Owner visual rule — December 24, 2026
+For all WRD Instagram artwork, including generic subscription and fact cards and reels, illustrate forestry, timber harvesting, log transport and landings, primary mills, forest management, nurseries or serious sugarbush operations. Do not depict woodworking benches, furniture making, cabinetmaking, timber-frame joinery, carpentry or downstream crafts, even when a sourced article concerns one. Use appropriate upstream forestry context instead; this is an imagery rule, not an editorial-story prohibition. Inspect every new image and every pending campaign card; reconcile any offending scheduled post before it can publish. Preserve all eligible posts, schedule and duplicate guards. Steve's December 24 instruction supersedes earlier downstream-art samples.
