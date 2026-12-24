@@ -11,5 +11,21 @@
     "posts_checked": 400
   },
   "checked_at": "2026-12-24T16:07:34.031935+00:00",
-  "attempt_started_at": "2026-12-24T16:07:34.247676+00:00"
+  "attempt_started_at": "2026-12-24T16:07:34.247676+00:00",
+  "post_id": "6b2d4348a2e9933895f0495d",
+  "provider_post": {
+    "id": "6b2d4348a2e9933895f0495d",
+    "text": "Tomorrow’s forests begin in the nursery.\n\nThe Woods Run Digest covers forestry and wood products across North America. Subscribe free through the link in bio.\n\n#Forestry #WoodProducts #WoodsRunDigest",
+    "status": "scheduled",
+    "createdAt": "2026-12-24T16:07:36.064Z",
+    "dueAt": "2027-01-05T15:00:00.000Z",
+    "channelId": "6844cc71d6d25b49a1de682e",
+    "externalLink": null,
+    "assets": [
+      {
+        "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/instagram-recruitment/2027-01-05-dormant-hardwood-nursery.jpg",
+        "mimeType": "image/jpeg"
+      }
+    ]
+  }
 }
