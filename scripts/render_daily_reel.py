@@ -151,6 +151,8 @@ WEEKDAY_COVERS = {
 def opener_art(issue_date):
     """Return fixed weekday opener art; Monday and any failure use the established forester."""
     fallback = BRAND / 'forester.webp'
+    if issue_date >= '2026-12-25':
+        return Image.open(fallback).convert('RGB')
     weekday = Date.fromisoformat(issue_date).strftime('%A')
     filename = WEEKDAY_COVERS.get(weekday)
     if not filename:
