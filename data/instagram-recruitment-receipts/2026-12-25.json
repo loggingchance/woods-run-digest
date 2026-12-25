@@ -15,5 +15,21 @@
     "posts_checked": 403
   },
   "checked_at": "2026-12-25T02:54:37.694655+00:00",
-  "attempt_started_at": "2026-12-25T02:54:38.300809+00:00"
+  "attempt_started_at": "2026-12-25T02:54:38.300809+00:00",
+  "post_id": "6b2ddaf01444d0e1aa1fd9ad",
+  "provider_post": {
+    "id": "6b2ddaf01444d0e1aa1fd9ad",
+    "text": "The Woods Run Digest. U.S. farms cut more than 14.5 million Christmas trees in 2022. USDA's 2022 Census of Agriculture, reported in our December 24 edition. Woods Run Digest subscribers already knew that. Merry Christmas! Subscribe free — link in bio.\n\n#Forestry #ChristmasTrees #WoodsRunDigest",
+    "status": "scheduled",
+    "createdAt": "2026-12-25T02:54:40.578Z",
+    "dueAt": "2026-12-25T15:00:00.000Z",
+    "channelId": "6844cc71d6d25b49a1de682e",
+    "externalLink": null,
+    "assets": [
+      {
+        "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/instagram-recruitment/2026-12-25-christmas-tree-harvest-fact.jpg",
+        "mimeType": "image/jpeg"
+      }
+    ]
+  }
 }
