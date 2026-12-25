@@ -194,7 +194,11 @@ def wet_woods_christmas_panel(article, day):
     return panel
 
 
-ALPHA_DAYS = {'2026-12-15', '2026-12-18', '2026-12-22'}
+ALPHA_DAYS = {'2026-12-15', '2026-12-18'} | {
+    date.fromordinal(date(2026, 12, 22).toordinal() + n).isoformat()
+    for n in range(90)
+    if date.fromordinal(date(2026, 12, 22).toordinal() + n).weekday() in (1, 4)
+}
 ALPHA_TRACKER = 'https://woods-run-counter.steve760060.chatgpt.site/go/alpha?placement='
 ALPHA_IMAGE = SITE + '/assets/sponsors/alpha-nurseries-foliage.jpg'
 ALPHA_CONTACT = ['mailto:sales@alphanurseries.com', 'tel:+12698577804']
