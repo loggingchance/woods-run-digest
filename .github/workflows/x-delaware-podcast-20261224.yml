@@ -1,0 +1,98 @@
+name: Publish FBS Delaware crossing podcast once
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/x-delaware-podcast-20261224.yml']
+permissions:
+  contents: write
+concurrency:
+  group: fbs-x-delaware-podcast-20261224
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Submit the authorized podcast link once
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 - <<'PY'
+          import json,re,sys,time,subprocess
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          sys.path.insert(0,"scripts")
+          import buffer_queue as b
+          day="2026-12-24"
+          assert b.now().astimezone(ZoneInfo("America/New_York")).date().isoformat()==day,"One-time instruction expired"
+          target="6843193ed6d25b49a145ff6e"
+          url="https://podcasts.apple.com/us/podcast/fbs-45-washington-crosses-the-delaware-in-a/id1787404977?i=1000744793104"
+          msg="A Christmas Eve listen from The Forest Business School: Washington Crosses the Delaware in a CCPM Masterstroke (12 minutes).\n\n"+url
+          assert len(msg)<=280
+          receipt=Path("data/x-oneoffs/2026-12-24-delaware-podcast.json")
+          assert not receipt.exists(),"Previous attempt exists; never retry blindly"
+          org,channels=b.get_channels()
+          assert any(c["id"]==target and c["name"]=="ForestBizSchool" and c["service"]=="twitter" and not any(c[k] for k in ("isDisconnected","isLocked","isQueuePaused")) for c in channels)
+          def match(p):
+              text=(p.get("text") or "").casefold()
+              created=p.get("createdAt")
+              return bool(created and b.parse_time(created).astimezone(ZoneInfo("America/New_York")).date().isoformat()==day and ("1000744793104" in text or "washington crosses the delaware in a ccpm masterstroke" in text))
+          def history():
+              return b.recent(org,target)
+          def git(*args):
+              subprocess.run(["git",*args],check=True)
+          journal=dict(date=day,channel=target,caption=msg)
+          def record(**kv):
+              journal.update(kv)
+              receipt.parent.mkdir(parents=True,exist_ok=True)
+              receipt.write_text(json.dumps(journal,indent=2)+"\n")
+              git("add",str(receipt))
+              if subprocess.run(["git","diff","--cached","--quiet"]).returncode==1:
+                  git("commit","-m","Record FBS Delaware podcast X publication receipt")
+                  git("pull","--rebase","origin","main")
+                  git("push","origin","HEAD:main")
+              print("PODCAST_RECEIPT",json.dumps(journal),flush=True)
+          prior=[p for p in history() if match(p)]
+          if prior:
+              if len(prior)==1 and prior[0]["status"]=="sent" and prior[0].get("externalLink"):
+                  record(state="already_sent",post_id=prior[0]["id"],external_url=prior[0]["externalLink"])
+                  sys.exit(0)
+              record(state="duplicate_guard",existing=[dict(id=p["id"],status=p["status"],external_url=p.get("externalLink")) for p in prior])
+              sys.exit(1)
+          record(state="attempting",attempt_started=b.iso(b.now()))
+          assert not any(match(p) for p in history()),"Possible existing post; blocked duplicate"
+          fields=b.POST_FIELDS
+          inp=dict(channelId=target,text=msg,assets=[],mode="shareNow",schedulingType="automatic",saveToDraft=False,needsApproval=False)
+          mutation="mutation Create($input: CreatePostInput!){createPost(input:$input){... on PostActionSuccess{post{"+fields+"}} ... on MutationError{message}}}"
+          ans=b.gql(mutation,{"input":inp})["createPost"]
+          if not ans.get("post"):
+              record(state="rejected",error=ans.get("message"))
+              sys.exit(1)
+          p=ans["post"];pid=p["id"]
+          assert p["channelId"]==target and p["text"]==msg
+          record(state="accepted",post_id=pid,provider_status=p["status"])
+          q="query Check($org: OrganizationId!, $channel: ChannelId!){posts(first:15,input:{organizationId:$org,filter:{channelIds:[$channel]},sort:[{field:createdAt,direction:desc}]}){edges{node{"+fields+" error { message }}}}}"
+          for step in range(20):
+              ps=p["status"]
+              if ps=="sent" and p.get("externalLink"):
+                  assert re.fullmatch(r"https://(?:www\.)?(?:x|twitter)\.com/(?:1487833905197637637|ForestBizSchool)/status/[0-9]+",p["externalLink"],re.I)
+                  record(state="sent",provider_status=ps,external_url=p["externalLink"])
+                  sys.exit(0)
+              if ps=="error":
+                  record(state="failed",provider_status=ps,error=(p.get("error") or {}).get("message"))
+                  sys.exit(1)
+              time.sleep(8)
+              try:
+                  data=b.gql(q,{"org":org,"channel":target})["posts"]["edges"]
+                  p=next((e["node"] for e in data if e["node"]["id"]==pid),p)
+              except (RuntimeError,KeyError):
+                  continue
+          record(state="unconfirmed",provider_status=p["status"])
+          sys.exit(1)
+          PY
