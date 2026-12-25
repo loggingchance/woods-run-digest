@@ -48,3 +48,5 @@ jobs:
 # December 18 candidate and slot read-only reconciliation.
 
 # Dec 24 read-only future campaign audit: validate upstream imagery before routine refill.
+
+# Dec 25 fact card: read-only complete queue reconciliation before selecting Christmas slot.
