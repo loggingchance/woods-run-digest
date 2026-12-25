@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-25",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1335,
+  "duration_seconds": 44.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "Canfor tenure deal links sawlogs and pulp-mill residuals",
+      "body": "Canfor has agreed to sell Carrier Lumber 250,000 cubic metres of annual forest-tenure volume and associated operating area in the Prince George Timber Supply Area for C$20 million. The December 23 agreement remains subject to customary\u2026",
+      "region": "CANADA \u2014 BRITISH COLUMBIA / DECEMBER 23 AGREEMENT",
+      "image": null
+    },
+    {
+      "headline": "What watering changed in a Christmas-tree fire test",
+      "body": "NIST\u2019s Christmas-tree fire demonstration compared two Douglas firs cut four weeks before testing. One had been kept watered; the other had not. The dry tree ignited on the first attempt, while three attempts did not produce sustained\u2026",
+      "region": "UNITED STATES / SEASONAL RESEARCH EXPLAINER",
+      "image": null
+    },
+    {
+      "headline": "Student forest plans come with an operations plan and a cost appraisal",
+      "body": "University of Montana forestry seniors are preparing management plans for former industrial timberlands in the Blackfoot Valley with The Nature Conservancy. One team inventoried a 62-acre stand for species, merchantable tonnage, fuel loads,\u2026",
+      "region": "U.S. \u2014 MONTANA / DECEMBER 22 FIELD REPORT",
+      "image": null
+    },
+    {
+      "headline": "Washington Crosses the Delaware in a CCPM Masterstroke",
+      "body": "The FBS Podcast revisits Washington\u2019s 1776 Delaware crossing through the lens of Critical Chain Project Management. The 12-minute episode asks what it takes to coordinate scarce resources when the deadline can\u2019t move.",
+      "region": "FBS Original \u00b7 Christmas Listening",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "Vetted Thinking: The Forest Business School Library",
+    "description": "The Forest Business School\u2019s library brings together reports, research papers and tools for loggers, foresters, mill owners and other working-landscape businesses.",
+    "url": "https://vtfbs.com/",
+    "kind": "website"
+  },
+  "publication_attempted": false
+}

@@ -1,5 +1,162 @@
 [
   {
+    "date": "2026-12-25",
+    "summary": "Canfor’s proposed Carrier Lumber tenure deal connects sawlogs and pulp-mill residuals. Christmas reading includes a tree-moisture fire test and FBS episode 45.",
+    "socialText": "Canfor’s proposed Carrier Lumber tenure deal connects sawlog supply with pulp-mill residuals. Approval is still pending.",
+    "cardTeaser": "A tenure deal connects two wood markets",
+    "cardSubhead": "Canfor’s proposed Carrier Lumber agreement links sawlogs and residuals",
+    "strikingText": "Montana forestry students put merchantable tonnage, fuel loads, an operations plan and a full cost appraisal into one 62-acre prescription. A forest plan has to describe the work as well as the trees. https://woodsrun.forestenterprise.org/2026/12/25/",
+    "marketObservations": {
+      "diesel": {
+        "status": "verified",
+        "latest": "US$4.786/gal",
+        "observed": "Week of December 21, 2026; released December 22",
+        "change": [
+          "−US$0.229/gal",
+          "-4.566301%"
+        ],
+        "comparison": "Versus December 14: US$5.015/gal",
+        "detail": "EIA U.S. on-highway diesel; taxes included; latest released weekly observation",
+        "sources": [
+          {
+            "label": "EIA U.S. on-highway diesel; taxes included",
+            "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=EMD_EPD2D_PTE_NUS_DPG"
+          },
+          {
+            "label": "EIA December 22 release",
+            "url": "https://www.eia.gov/petroleum/gasdiesel/"
+          }
+        ]
+      },
+      "lumber_futures": {
+        "status": "verified",
+        "latest": "US$521.50/MBF",
+        "observed": "December 24, 2026 close",
+        "change": [
+          "−US$12.50/MBF",
+          "-2.340824%"
+        ],
+        "comparison": "Versus December 17, 2026: US$534.00/MBF, same January 2027 contract",
+        "detail": "January 2027 lumber futures (CME LBRF27); latest completed close",
+        "sources": [
+          {
+            "label": "December 24 and December 17 historical closes",
+            "url": "https://www.investing.com/commodities/lumber-historical-data"
+          },
+          {
+            "label": "January 2027 contract confirmation",
+            "url": "https://www.investing.com/commodities/lumber-contracts"
+          }
+        ]
+      },
+      "madisons": {
+        "status": "verified",
+        "latest": "US$459.00/MBF",
+        "observed": "Week ending December 18, 2026",
+        "change": [
+          "+US$3.00/MBF",
+          "+0.657895%"
+        ],
+        "comparison": "Versus week ending December 11: US$456.00/MBF",
+        "detail": "Madison’s weekly lumber index; publisher’s next update January 8, 2027",
+        "sources": [
+          {
+            "label": "Madison’s December 18 index",
+            "url": "https://madisonsreport.com/madisons-lumber-prices-index-dec-18-2026-us459-mfbm/"
+          },
+          {
+            "label": "Madison’s publisher reports and holiday schedule",
+            "url": "https://madisonsreport.com/"
+          }
+        ]
+      },
+      "hardwood_ppi": {
+        "status": "verified",
+        "latest": "286.485",
+        "observed": "November 2026; released December 15",
+        "change": [
+          "+1.313 points",
+          "+0.460424%"
+        ],
+        "comparison": "Versus revised October 2026: 285.172",
+        "detail": "BLS WPU0812; 1982=100; not seasonally adjusted",
+        "sources": [
+          {
+            "label": "BLS hardwood lumber PPI via FRED",
+            "url": "https://fred.stlouisfed.org/data/WPU0812"
+          }
+        ]
+      },
+      "housing_starts": {
+        "status": "verified",
+        "latest": "786,000 units (SAAR)",
+        "observed": "November 2026; released December 17",
+        "change": [
+          "−55,000 units (SAAR)",
+          "−6.5%"
+        ],
+        "comparison": "Versus revised October 2026: 841,000",
+        "detail": "Census U.S. single-family starts; annualized estimate",
+        "sources": [
+          {
+            "label": "Census November residential construction release",
+            "url": "https://www.census.gov/construction/nrc/pdf/newresconst_202611.pdf"
+          }
+        ]
+      },
+      "cad_usd": {
+        "status": "verified",
+        "latest": "C$1.4339 per US$1",
+        "observed": "Daily average, December 24, 2026",
+        "change": [
+          "−C$0.0038 per US$1",
+          "-0.264311%"
+        ],
+        "comparison": "Versus December 23: C$1.4377 per US$1",
+        "detail": "Bank of Canada daily average; a higher reading means a weaker Canadian dollar",
+        "sources": [
+          {
+            "label": "Bank of Canada December 23–24 daily averages",
+            "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2026-12-23&end_date=2026-12-24"
+          }
+        ]
+      }
+    },
+    "marketCaveats": [
+      "Single-family housing starts are seasonally adjusted annualized estimates, not a monthly count. The November decrease of 6.5% has a ±10.2% 90% confidence interval, so its direction is not statistically significant; October is revised.",
+      "Madison’s offices are closed for the holiday break; its next index update is scheduled for January 8, 2027."
+    ],
+    "editorialWatch": {
+      "kind": "trade_policy",
+      "items": [
+        {
+          "text": "The Canadian International Trade Tribunal found December 22 that dumped and subsidized Chinese decorative and other non-structural plywood injured Canadian producers. Anti-dumping and countervailing duties will therefore be collected by the Canada Border Services Agency. This resolves the injury stage left open in November; it is a Canadian case, separate from U.S. plywood orders. Reasons are due January 6, 2027.",
+          "sources": [
+            {
+              "label": "Tribunal: December22 injury finding and duty collection",
+              "url": "https://citt-tcce.gc.ca/en/news/tribunal-finds-injury-decorative-and-other-non-structural-plywood-china"
+            }
+          ],
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    "featuredResource": {
+      "date": "2026-12-25",
+      "source": "daily-sheet",
+      "item": {
+        "title": "Vetted Thinking: The Forest Business School Library",
+        "kind": "website",
+        "description": "The Forest Business School’s library brings together reports, research papers and tools for loggers, foresters, mill owners and other working-landscape businesses.",
+        "source_url": "https://vtfbs.com/",
+        "url": "https://vtfbs.com/"
+      },
+      "cached": false
+    },
+    "displayDate": "December 25, 2026",
+    "url": "/2026/12/25/"
+  },
+  {
     "date": "2026-12-24",
     "summary": "Conifex has new financing and a staged Mackenzie restart plan. Also: the counties behind Christmas trees, farm-bill enactment and satellite forest-biomass mapping.",
     "socialText": "Conifex has new financing and a staged plan to restart Mackenzie. Logging and log deliveries have resumed; the sawmill’s return remains conditional.",
