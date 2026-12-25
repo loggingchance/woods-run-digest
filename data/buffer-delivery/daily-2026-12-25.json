@@ -5,41 +5,48 @@
     "x": {
       "duplicate_search": {
         "complete": true,
-        "posts_checked": 491
+        "posts_checked": 492
       },
       "attempt_started_at": "2026-12-25T09:56:04.073155Z",
       "newly_created": true,
       "post_id": "6b2e3db41190b2fe84882cef",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-25T11:00:00.000Z",
       "created_at": "2026-12-25T09:56:04.218Z",
-      "external_url": null,
+      "external_url": "https://x.com/1487833905197637637/status/2136416723800572074",
       "assets": [],
       "provider_text": "Canfor’s proposed Carrier Lumber tenure deal connects sawlog supply with pulp-mill residuals. Approval is still pending.\n\nhttps://woodsrun.forestenterprise.org/2026/12/25/",
       "error": null,
       "schedule_verified": true,
-      "provider_sent": false,
-      "delivery_state": "scheduled",
+      "provider_sent": true,
+      "delivery_state": "sent",
       "existing_delivery": true,
-      "public_visibility": "not_independently_verified"
+      "public_visibility": "not_independently_verified",
+      "public_probe": {
+        "url": "https://x.com/1487833905197637637/status/2136416723800572074",
+        "final_url": "https://x.com/1487833905197637637/status/2136416723800572074",
+        "http_status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "content_verified": false
+      }
     },
     "instagram": {
       "schedule_verified": true,
-      "provider_sent": false,
+      "provider_sent": true,
       "existing_delivery": true,
-      "public_visibility": "not_independently_verified",
-      "delivery_state": "scheduled",
+      "public_visibility": "verified",
+      "delivery_state": "sent",
       "duplicate_search": {
         "complete": true,
-        "posts_checked": 404
+        "posts_checked": 405
       },
       "attempt_started_at": "2026-12-25T09:56:06.569571Z",
       "newly_created": true,
       "post_id": "6b2e3db71190b2fe84882cf5",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-25T11:00:00.000Z",
       "created_at": "2026-12-25T09:56:07.022Z",
-      "external_url": null,
+      "external_url": "https://www.instagram.com/reel/DhXnusQo4zU/",
       "assets": [
         {
           "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-25.mp4",
@@ -47,20 +54,27 @@
         }
       ],
       "provider_text": "Woods Run Digest — December 25, 2026\n\nDaily North American forestry & forest-products intelligence from The Forest Business School.\n\nRead today’s edition: https://woodsrun.forestenterprise.org/2026/12/25/\n\nToday's Featured Resource\nVetted Thinking: The Forest Business School Library\nhttps://vtfbs.com/",
-      "error": null
+      "error": null,
+      "public_probe": {
+        "url": "https://www.instagram.com/reel/DhXnusQo4zU/",
+        "final_url": "https://www.instagram.com/reel/DhXnusQo4zU/",
+        "http_status": 200,
+        "content_type": "text/html; charset=\"utf-8\"",
+        "content_verified": true
+      }
     },
     "youtube": {
       "duplicate_search": {
         "complete": true,
-        "posts_checked": 152
+        "posts_checked": 153
       },
       "attempt_started_at": "2026-12-25T09:56:07.852209Z",
       "newly_created": true,
       "post_id": "6b2e3db81444d0e1aa3ccb50",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-25T11:00:00.000Z",
       "created_at": "2026-12-25T09:56:08.155Z",
-      "external_url": null,
+      "external_url": "https://www.youtube.com/shorts/pDqLI1LGrRw",
       "assets": [
         {
           "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-25.mp4",
@@ -70,13 +84,20 @@
       "provider_text": "Woods Run Digest — December 25, 2026\n\nCanfor’s proposed Carrier Lumber tenure deal connects sawlogs and pulp-mill residuals. Christmas reading includes a tree-moisture fire test and FBS episode 45.\n\nRead the full edition: https://woodsrun.forestenterprise.org/2026/12/25/\n\nDaily forestry & forest-products intelligence from The Forest Business School.\n\nToday's Featured Resource\nVetted Thinking: The Forest Business School Library\nhttps://vtfbs.com/",
       "error": null,
       "schedule_verified": true,
-      "provider_sent": false,
-      "delivery_state": "scheduled",
+      "provider_sent": true,
+      "delivery_state": "sent",
       "existing_delivery": true,
-      "public_visibility": "not_independently_verified"
+      "public_visibility": "verified",
+      "public_probe": {
+        "url": "https://www.youtube.com/shorts/pDqLI1LGrRw",
+        "final_url": "https://www.youtube.com/shorts/pDqLI1LGrRw",
+        "http_status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "content_verified": true
+      }
     }
   },
-  "checked_at": "2026-12-25T09:56:00.400683Z",
+  "checked_at": "2026-12-25T11:04:00.002312Z",
   "requested_action": "schedule_daily",
   "requested_channels": [
     "x",
@@ -212,9 +233,9 @@
   },
   "all_scheduled": true,
   "daily_idempotent": true,
-  "all_provider_sent": false,
+  "all_provider_sent": true,
   "all_public_verified": false,
-  "all_daily_channels_provider_sent": false,
+  "all_daily_channels_provider_sent": true,
   "all_daily_channels_scheduled": true,
   "email_verified": false,
   "complete": false
