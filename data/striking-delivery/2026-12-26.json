@@ -3,7 +3,7 @@
   "text": "At Morgan Hillside Tree Farm, wreaths now make up about a third of holiday business. Mark Morgan, who started on a tree farm as a teenager, says the once-slow Thanksgiving weekend has become the busiest.",
   "due_at": "2026-12-26T17:00:00Z",
   "channel_id": "6843193ed6d25b49a145ff6e",
-  "state": "accepted",
+  "state": "sent",
   "attempt_started_at": "2026-12-26T16:42:49.296377Z",
   "post_id": "6b2fee8ab240e18b870528e7",
   "history_checked": 494,
@@ -18,10 +18,18 @@
       "text": "https://cce.cornell.edu/broome/food-farm-showcase-morgan-hillside-tree-farm"
     }
   ],
-  "provider_status": "scheduled",
+  "provider_status": "sent",
   "provider_due_at": "2026-12-26T17:00:00.000Z",
-  "external_url": null,
+  "external_url": "https://x.com/1487833905197637637/status/2136869738005385354",
   "accepted_at": "2026-12-26T16:42:50.916467Z",
   "schedule_verified": true,
-  "thread_config_verified": true
+  "thread_config_verified": true,
+  "public_probe": {
+    "url": "https://x.com/1487833905197637637/status/2136869738005385354",
+    "final_url": "https://x.com/1487833905197637637/status/2136869738005385354",
+    "http_status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "content_verified": false
+  },
+  "verified_at": "2026-12-26T17:01:45.222239Z"
 }
