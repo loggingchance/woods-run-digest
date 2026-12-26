@@ -1,5 +1,44 @@
 [
   {
+    "date": "2026-12-26",
+    "summary": "New-home sales are 25.8% below a year earlier; Mark Morgan’s tree farm makes room for wreaths; Kentucky trees go back to the water; Vermont seeks bulk pellets.",
+    "socialText": "November new-home sales ran 25.8% below a year earlier. Today’s Woods Run Digest also visits a Christmas-tree grower, follows Kentucky trees into fish habitat, and checks a Vermont pellet bid.",
+    "cardTeaser": "NEW-HOME SALES\n25.8% BELOW A YEAR AGO",
+    "cardSubhead": "A weaker housing-sales signal for wood markets",
+    "strikingText": "At Morgan Hillside Tree Farm, wreaths now make up about a third of holiday business. Mark Morgan, who started on a tree farm as a teenager, says the once-slow Thanksgiving weekend has become the busiest.",
+    "strikingReply": "https://cce.cornell.edu/broome/food-farm-showcase-morgan-hillside-tree-farm",
+    "strikingSkip": false,
+    "strikingSource": "weekend_feature",
+    "weekendFeature": {
+      "kind": "profile",
+      "topic_id": "mark-morgan-2026-12-26",
+      "title": "Mark Morgan’s Christmas-tree business makes room for wreaths",
+      "summary": "Mark Morgan started working at Baxter’s Tree Farm as a teenager. Today he is a second-generation co-owner of Morgan Hillside Tree Farm between Windsor and Deposit, New York. The family farm began in 1985 and grows about 20,000 trees on more than 20 acres.\n\nIn Jim Ehmke’s November 23 report, republished by Cornell Cooperative Extension, Morgan says wreaths now account for about a third of the farm’s holiday business; some groups sell them as fundraisers. Customer timing has changed, too: the weekend after Thanksgiving was once slow and is now the busiest. This is a look at an established seasonal business, rather than an invitation to visit after Christmas.",
+      "sources": [
+        {
+          "label": "Jim Ehmke / Cornell Cooperative Extension: Mark Morgan and the family tree farm",
+          "url": "https://cce.cornell.edu/broome/food-farm-showcase-morgan-hillside-tree-farm"
+        }
+      ],
+      "striking_text": "At Morgan Hillside Tree Farm, wreaths now make up about a third of holiday business. Mark Morgan, who started on a tree farm as a teenager, says the once-slow Thanksgiving weekend has become the busiest."
+    },
+    "weekendFeatureStatus": "approved",
+    "featuredResource": {
+      "date": "2026-12-26",
+      "source": "daily-sheet",
+      "item": {
+        "title": "Wet Woods: Flux, Flex & Change in Our Forestry",
+        "kind": "book",
+        "description": "This book follows northeastern loggers, foresters and mill operators adapting to changing weather, labor and markets. Their accounts give readers an on-the-ground view of seasonal uncertainty, equipment decisions and the practical costs of keeping wood moving while protecting land and water.",
+        "source_url": "https://wetwoods.xyz/",
+        "url": "https://wetwoods.xyz/"
+      },
+      "cached": false
+    },
+    "displayDate": "December 26, 2026",
+    "url": "/2026/12/26/"
+  },
+  {
     "date": "2026-12-25",
     "summary": "Canfor’s proposed Carrier Lumber tenure deal connects sawlogs and pulp-mill residuals. Christmas reading includes a tree-moisture fire test and FBS episode 45.",
     "socialText": "Canfor’s proposed Carrier Lumber tenure deal connects sawlog supply with pulp-mill residuals. Approval is still pending.",

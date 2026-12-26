@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-26",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1125,
+  "duration_seconds": 37.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "New-home sales run 25.8% below last November",
+      "body": "U.S. sales of new single-family houses ran at a seasonally adjusted annual pace of 562,000 in November, Census and HUD reported December 23. That was 25.8% below November 2025. Builders had an estimated 471,000 new houses for sale at\u2026",
+      "region": "U.S. \u2014 WOOD MARKETS / NOVEMBER HOUSING SALES",
+      "image": null
+    },
+    {
+      "headline": "A second life for Kentucky\u2019s Christmas trees",
+      "body": "Kentucky\u2019s used Christmas trees can go from the living room to the lake. Kentucky Fish and Wildlife lists December 26 through January 15 as its annual collection window for natural trees with lights, garland and decorations removed. Staff\u2026",
+      "region": "U.S. \u2014 KENTUCKY / SEASONAL TREE REUSE",
+      "image": null
+    },
+    {
+      "headline": "Berlin garage seeks a bulk pellet supplier",
+      "body": "Vermont is seeking bulk deliveries of premium wood pellets for its Agency of Transportation Central Garage in Berlin. The December 22 request estimates consumption at 100 tons a year and proposes a two-year contract, with renewal options.\u2026",
+      "region": "VERMONT \u2014 BULK WOOD-PELLET SUPPLY",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "Wet Woods: Flux, Flex & Change in Our Forestry",
+    "description": "This book follows northeastern loggers, foresters and mill operators adapting to changing weather, labor and markets. Their accounts give readers an on-the-ground view of seasonal uncertainty, equipment decisions and the practical costs of keeping wood moving while protecting land and water.",
+    "url": "https://wetwoods.xyz/",
+    "kind": "book"
+  },
+  "publication_attempted": false
+}
