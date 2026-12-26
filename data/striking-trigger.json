@@ -1,6 +1,7 @@
 {
   "action": "schedule_striking",
-  "date": "2026-12-12",
-  "due_at": "2026-12-12T17:00:00Z",
-  "reason": "native Buffer scheduled daily striking observation"
+  "date": "2026-12-25",
+  "due_at": "2026-12-26T02:02:00Z",
+  "reason": "Owner-requested Christmas Day striking observation recovery; source in reply",
+  "recovery_approval": "owner-christmas-recovery-2026-12-25"
 }

@@ -6,6 +6,7 @@ import os
 from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from striking_format import current_format, christmas_recovery
 
 ROOT = Path(__file__).resolve().parents[1]
 DENVER = ZoneInfo('America/Denver')
@@ -52,8 +53,11 @@ def prepare(root, now):
             raise ValueError('Weekend striking post must match the approved canonical feature')
     if not issue or not issue.get('strikingText', '').strip():
         raise ValueError('Current-day striking observation missing or invalid')
-    if len(issue['strikingText'].strip()) > 280:
-        raise ValueError(f"Authored strikingText is {len(issue['strikingText'].strip())} characters; Buffer X maximum is 280. Correct canonical source before scheduling")
+    text = issue['strikingText'].strip()
+    if date >= '2026-12-25':
+        text, _ = current_format(issue, approved)
+    if len(text) > 280:
+        raise ValueError(f"Authored strikingText is {len(text)} characters; Buffer X maximum is 280. Correct canonical source before scheduling")
     if issue.get('url') != '/' + date.replace('-', '/') + '/':
         raise ValueError('Canonical dated issue URL mismatch')
     page = (root / date.replace('-', '/') / 'index.html').read_bytes()
@@ -68,11 +72,13 @@ def prepare(root, now):
     # Never move the requested time after an attempt, including an ambiguous one.
     if delivery.exists():
         record = json.loads(delivery.read_text())
-        if record.get('text') != issue['strikingText'].strip():
+        if record.get('text') != text:
             raise ValueError('Current striking content differs from existing attempt')
         if previous.get('date') != date or previous.get('due_at') != record.get('due_at'):
             raise ValueError('Existing attempt has no matching durable handoff')
         return True
+    if christmas_recovery(previous, date):
+        return True  # Exact owner-approved late recovery; retain the fixed clock and original dated prep hash.
     # No new striking images: preserve the authored caption and link for review.
     # One explicit user-approved recovery, not a standing late-post permission.
     recovery = (date == '2026-10-21' and previous.get('date') == date and

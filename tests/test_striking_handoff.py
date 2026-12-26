@@ -198,6 +198,52 @@ class HandoffTests(unittest.TestCase):
             self.assertFalse((root / 'assets/striking').exists())
             self.assertTrue((root / 'data/striking-trigger.json').exists())
 
+    def test_current_source_reply_and_late_christmas_recovery(self):
+        from striking_format import current_format, CHRISTMAS_TEXT, CHRISTMAS_SOURCE, CHRISTMAS_APPROVAL
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            issue, _ = self.fixture(root, '2026-12-25')
+            date = '2026-12-25'
+            trigger = root / 'data/striking-trigger.json'
+            request = {'action': 'schedule_striking', 'date': date, 'due_at': '2026-12-26T02:10:00Z',
+                       'recovery_approval': CHRISTMAS_APPROVAL}
+            trigger.write_text(json.dumps(request))
+            now = datetime.fromisoformat('2026-12-26T02:04:00+00:00')
+            self.assertTrue(handoff.prepare(root, now))
+            self.assertEqual(json.loads(trigger.read_text()), request)
+            with patch.object(publisher, 'ROOT', root), patch.object(publisher, 'datetime', wraps=datetime) as mock_clock:
+                mock_clock.now.return_value = now.astimezone(publisher.DENVER)
+                _, formatted, text, due = publisher.load_request()
+                self.assertEqual(text, CHRISTMAS_TEXT)
+                self.assertEqual(formatted['_striking_reply'], CHRISTMAS_SOURCE)
+                self.assertEqual(due.isoformat(), '2026-12-26T02:10:00+00:00')
+            thread = publisher.rescue_thread(request, text, formatted)
+            self.assertEqual(thread, [{'text': CHRISTMAS_TEXT}, {'text': CHRISTMAS_SOURCE}])
+            post = {'id':'accepted-native-thread','status':'scheduled','text':text,'dueAt':publisher.buffer.iso(due),'assets':[], 'metadata':{'thread':thread}}
+            with (patch.object(publisher, 'ROOT', root),
+                  patch.object(publisher, 'load_request', return_value=(request, formatted, text, due)),
+                  patch.object(publisher, 'history', return_value=([], None)),
+                  patch.object(publisher, 'persist') as persist,
+                  patch.object(publisher.buffer, 'now', return_value=now),
+                  patch.object(publisher.adapter, 'fetch_public', return_value=(200,b'Current edition','text/html')),
+                  patch.object(publisher.buffer, 'gql', return_value={'createPost':{'post':post}}) as mutation):
+                publisher.schedule()
+                payload = mutation.call_args.args[1]['input']
+                self.assertEqual(payload['assets'], [])
+                self.assertEqual(payload['metadata']['twitter']['thread'],thread)
+                self.assertEqual(payload['mode'],'customScheduled')
+                self.assertTrue(persist.call_args.args[1]['thread_config_verified'])
+
+    def test_new_canonical_reply_and_legacy_split(self):
+        from striking_format import current_format, christmas_recovery, CHRISTMAS_APPROVAL
+        issue={'date':'2026-12-26','strikingText':'Exact text. https://example.org/source'}
+        self.assertEqual(current_format(issue,{}),('Exact text.','https://example.org/source'))
+        issue={'date':'2026-12-26','strikingText':'Exact text.','strikingReply':'https://example.org/source'}
+        self.assertEqual(current_format(issue,{}),('Exact text.','https://example.org/source'))
+        with self.assertRaisesRegex(ValueError,'Invalid striking'):
+            current_format(dict(issue,strikingReply='not a url'),{})
+        self.assertFalse(christmas_recovery({'date':'2026-12-26','action':'schedule_striking','recovery_approval':CHRISTMAS_APPROVAL,'due_at':'2026-12-26T17:00:00Z'},'2026-12-26'))
+
     def check_publisher(self, found=None, record=False, error=None):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'receipt.json'

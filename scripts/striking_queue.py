@@ -17,6 +17,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import striking_visual
+from striking_format import current_format, christmas_recovery, CHRISTMAS_TEXT, CHRISTMAS_SOURCE
 import buffer_queue as buffer
 import post_to_buffer as adapter
 
@@ -31,7 +32,9 @@ RESCUE_APPROVAL = 'rescue-balloon-2026-12-07'
 RESCUE_SOURCE = 'https://www.bergsteigen.com/produkte/praxistest-airmarker-mit-bergrettung/'
 
 
-def rescue_thread(request, text):
+def rescue_thread(request, text, issue=None):
+    if issue and issue.get('_striking_reply'):
+        return [{'text': text}, {'text': issue['_striking_reply']}]
     if request.get('date') == RESCUE_DATE and request.get('owner_approval') == RESCUE_APPROVAL:
         return [{'text': text}, {'text': 'The Austrian mountain-rescue field test: ' + RESCUE_SOURCE}]
     return None
@@ -43,7 +46,7 @@ def check_rescue_thread(post, thread):
     require(post.get('text') == expected[0] and not post.get('assets')
             and all(not part.get('assets') for part in parts)
             and [part.get('text') for part in parts] in (expected, expected[1:]),
-            'The approved rescue-balloon reply is not verified in the provider thread')
+            'The source reply is not verified in the provider thread')
 
 
 def require(value, message):
@@ -90,6 +93,7 @@ def load_request():
     recovery = recovery or (date == '2026-10-21' and
                 r.get('recovery_approval') == 'user-2026-10-21T21:57Z' and
                 due.astimezone(DENVER).date().isoformat() == date and due > expected)
+    recovery = recovery or (christmas_recovery(r, date) and due > expected)
     require(due == expected or recovery, 'Striking post must be scheduled for 10:00 America/Denver')
     issue = next((i for i in json.loads((ROOT/'data/issues.json').read_text()) if i['date'] == date), None)
     require(issue and issue.get('strikingText'), 'Current canonical striking observation missing')
@@ -112,6 +116,9 @@ def load_request():
     if date == '2026-11-25' and is_slashscan_selection(r, r.get('source_quote_override')):
         issue = dict(issue, strikingText=r['source_quote_override'])
     text = issue['strikingText'].strip()
+    if date >= '2026-12-25':
+        text, reply = current_format(issue, r)
+        issue = dict(issue, _striking_reply=reply)
     require(0 < len(text) <= 280, f'Authored strikingText length {len(text)} exceeds Buffer X maximum of 280 characters')
     return r, issue, text, due
 
@@ -124,9 +131,11 @@ def history(text, thread=None):
             'Target X channel is unavailable or paused')
     posts = buffer.recent(org, CHANNEL_ID, buffer.X_TRIAL_FIELDS) if thread else buffer.recent(org, CHANNEL_ID)
     found = [p for p in posts if (p.get('text') or '').strip() == text]
-    if thread:
+    if thread and thread[-1].get('text', '').endswith(RESCUE_SOURCE):
         require(not any(RESCUE_SOURCE in (post.get('text') or '') for post in posts if post not in found),
                 'A source-bearing rescue-balloon post already exists; do not create another')
+    if text == CHRISTMAS_TEXT:
+        require(not any('unwatered tree' in (p.get('text') or '').lower() and 'sustained ignition' in (p.get('text') or '').lower() for p in posts if p not in found), 'Similar Christmas-tree fact already exists; do not duplicate')
     require(len(found) <= 1, 'Multiple exact striking posts; do not create another')
     return posts, found[0] if found else None
 
@@ -199,7 +208,7 @@ def edit_slashscan_once(path, record, text, due):
 
 def schedule():
     request, issue, text, due = load_request()
-    thread = rescue_thread(request, text)
+    thread = rescue_thread(request, text, issue)
     path = receipt_path(request['date'])
     record = json.loads(path.read_text()) if path.exists() else None
     if is_slashscan_selection(request, text):
@@ -207,14 +216,14 @@ def schedule():
     if request.get('owner_approval') == 'woods-to-wheels-northern-2026-11-23' and text == "One New Brunswick hardwood producer used about a U.S. gallon of diesel per green short ton just to get logs to the roadside, before the haul to the mill. That’s about $6 per ton at US$6 a gallon. Source: Woods to Wheels, The Forest Business School.":
         return edit_northern_once(path, record, text, due)
     if record:
-        require(record.get('text') == text and record.get('due_at') == buffer.iso(due),
+        require(record.get('text') == text and record.get('due_at') == buffer.iso(due) and (not thread or record.get('expected_thread') == thread),
                 'An earlier striking attempt targets different content or time')
     posts, found = history(text, thread)
     if found:
         if thread:
             check_rescue_thread(found, thread)
             require(found.get('dueAt') and abs((buffer.parse_time(found['dueAt']) - due).total_seconds()) <= 2,
-                    'Existing rescue-balloon thread has a different scheduled time')
+                    'Existing striking thread has a different scheduled time')
         require(found.get('status') in BLOCKING, 'Existing striking post is in an unverified failure state')
         if not record:
             record = {'date':request['date'],'text':text,'due_at':buffer.iso(due),
@@ -294,7 +303,7 @@ def schedule():
 
 def verify():
     request, issue, text, due = load_request()
-    thread = rescue_thread(request, text)
+    thread = rescue_thread(request, text, issue)
     path = receipt_path(request['date'])
     require(path.exists(), 'No striking provider receipt')
     record = json.loads(path.read_text())
