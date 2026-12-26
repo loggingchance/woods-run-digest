@@ -3,9 +3,9 @@
   "text": "In a 2020 NIST demonstration using two seven-foot Douglas firs cut four weeks earlier, the unwatered tree caught fire on the first try, while the watered one never sustained ignition in three attempts.",
   "due_at": "2026-12-26T02:02:00Z",
   "channel_id": "6843193ed6d25b49a145ff6e",
-  "state": "attempt_started",
+  "state": "accepted",
   "attempt_started_at": "2026-12-26T01:57:32.642305Z",
-  "post_id": null,
+  "post_id": "6b2f1f0e9150bd720a7d16a3",
   "history_checked": 492,
   "source": "native-daily-striking",
   "email_attempted": false,
@@ -17,5 +17,10 @@
     {
       "text": "https://www.nist.gov/publications/fire-hazards-dry-versus-watered-christmas-trees"
     }
-  ]
+  ],
+  "provider_status": "scheduled",
+  "provider_due_at": "2026-12-26T02:02:00.000Z",
+  "external_url": null,
+  "accepted_at": "2026-12-26T01:57:34.408565Z",
+  "schedule_verified": true
 }
