@@ -25,6 +25,123 @@ LINK_STYLE='font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:25
 
 
 SOCIAL_FOLLOW_START = '2026-11-11'
+NEWSLETTER_CARD_START = '2026-12-23'
+LEGACY_NEWSLETTER_FOOTER_TEXT = 'Click here to setup a weekly custom email newsletter for your organization.'
+APPROVED_NEWSLETTER_CARD_HTML_TEMPLATE = (
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
+    'class="newsletter-service-card" style="width:100%;margin:24px 0 20px;border-collapse:separate;">'
+    '<tr><td bgcolor="#1f3b2b" align="center" style="background-color:#1f3b2b;border:1px solid #1f3b2b;'
+    'border-top:4px solid #b49757;border-radius:8px;padding:22px 16px 24px;">'
+    '<p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;'
+    'font-weight:bold;letter-spacing:1px;color:#e3c98a;text-align:center;">CUSTOM NEWSLETTERS FOR ORGANIZATIONS</p>'
+    '<h2 style="margin:0 0 10px;font-family:Georgia,Times New Roman,serif;font-size:21px;line-height:27px;'
+    'font-weight:bold;color:#ffffff;text-align:center;">Want a weekly newsletter for your organization?</h2>'
+    '<p style="margin:0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;'
+    'color:#f2eee5;text-align:center;">The Forest Business School researches, writes, and sends a weekly briefing in your organization&#39;s voice.</p>'
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;border-collapse:separate;">'
+    '<tr><td bgcolor="#b49757" align="center" style="background-color:#b49757;border-radius:6px;">'
+    '<a href="{url}" style="display:inline-block;padding:13px 8px;font-family:Arial,Helvetica,sans-serif;'
+    'font-size:13px;line-height:20px;font-weight:bold;color:#1f3b2b;text-align:center;text-decoration:none;'
+    'white-space:nowrap;border-radius:6px;">Explore the newsletter service &rarr;</a>'
+    '</td></tr></table></td></tr></table>'
+)
+
+
+def approved_newsletter_card_html(day):
+    return APPROVED_NEWSLETTER_CARD_HTML_TEMPLATE.format(url=html.escape(ad_url('newsletter-footer', day, 'email'), quote=True))
+
+
+def approved_newsletter_card_text(day):
+    return (
+        'Want a weekly newsletter for your organization?\n'
+        "The Forest Business School researches, writes, and sends a weekly briefing in your organization's voice.\n"
+        'Explore the newsletter service: ' + ad_url('newsletter-footer', day, 'email')
+    )
+
+
+def validate_approved_newsletter_card(html_doc, text_doc, day, require_unsubscribe=True):
+    if day < NEWSLETTER_CARD_START:
+        return []
+    errors = []
+    expected_html = approved_newsletter_card_html(day)
+    expected_text = approved_newsletter_card_text(day)
+    tracked_url = ad_url('newsletter-footer', day, 'email')
+    if html_doc.count('class="newsletter-service-card"') != 1:
+        errors.append('HTML must contain exactly one newsletter-service-card')
+    if expected_html not in html_doc:
+        errors.append('HTML card does not match exact approved green-and-gold template')
+    if html_doc.count(tracked_url) != 1:
+        errors.append('HTML must contain exactly one date-specific tracked newsletter-footer CTA')
+    if text_doc.count(tracked_url) != 1:
+        errors.append('Plain text must contain exactly one date-specific tracked newsletter-footer URL')
+    if expected_text not in text_doc:
+        errors.append('Plain text missing exact approved newsletter-service card block')
+    if re.search(r'class\s*=\s*["\'][^"\']*\bnewsletter-service-footer\b', html_doc, re.I) or LEGACY_NEWSLETTER_FOOTER_TEXT in html_doc:
+        errors.append('Legacy plain underlined newsletter-service footer remains in HTML')
+    if LEGACY_NEWSLETTER_FOOTER_TEXT in text_doc:
+        errors.append('Legacy plain newsletter-service footer remains in plain text')
+    social_idx = html_doc.find('class="social-follow"')
+    card_idx = html_doc.find('class="newsletter-service-card"')
+    if social_idx != -1 and card_idx != -1 and not (social_idx < card_idx):
+        errors.append('HTML card must appear below the four-profile social row')
+    if require_unsubscribe:
+        if html_doc.count(UNSUB) != 1:
+            errors.append('HTML must contain exactly one unsubscribe placeholder')
+        if text_doc.count(UNSUB) != 1:
+            errors.append('Plain text must contain exactly one unsubscribe placeholder')
+        unsub_html_idx = html_doc.find(UNSUB)
+        unsub_text_idx = text_doc.find(UNSUB)
+        if card_idx != -1 and unsub_html_idx != -1 and not (card_idx < unsub_html_idx):
+            errors.append('HTML card must appear before unsubscribe')
+        text_card_idx = text_doc.find(expected_text)
+        if text_card_idx != -1 and unsub_text_idx != -1 and not (text_card_idx < unsub_text_idx):
+            errors.append('Plain-text card must appear before unsubscribe')
+    return errors
+
+
+def enforce_approved_newsletter_card(html_doc, text_doc, day, require_unsubscribe=True):
+    if day < NEWSLETTER_CARD_START:
+        return html_doc, text_doc
+    if not validate_approved_newsletter_card(html_doc, text_doc, day, require_unsubscribe=require_unsubscribe):
+        return html_doc, text_doc
+    card_html = approved_newsletter_card_html(day)
+    card_text = approved_newsletter_card_text(day)
+    h = re.sub(r'<table\b[^>]*class\s*=\s*["\'][^"\']*\bnewsletter-service-card\b[^"\']*["\'][^>]*>[\s\S]*?</table\s*></td></tr></table\s*>', '', html_doc, flags=re.I)
+    h = re.sub(r'<table\b[^>]*class\s*=\s*["\'][^"\']*\bnewsletter-service-card\b[^"\']*["\'][^>]*>[\s\S]*?</table\s*>', '', h, flags=re.I)
+    legacy_re = re.compile(r'<p\b[^>]*class\s*=\s*["\'][^"\']*\bnewsletter-service-footer\b[^"\']*["\'][^>]*>[\s\S]*?</p\s*>', re.I)
+    if legacy_re.search(h):
+        replaced = {'done': False}
+        def _rep(_m):
+            if replaced['done']:
+                return ''
+            replaced['done'] = True
+            return card_html
+        h = legacy_re.sub(_rep, h)
+    elif re.search(r'<p\b[^>]*>[\s\S]*?\{\{\{RESEND_UNSUBSCRIBE_URL\}\}\}[\s\S]*?</p\s*>', h, re.I):
+        h = re.sub(r'(<p\b[^>]*>[\s\S]*?\{\{\{RESEND_UNSUBSCRIBE_URL\}\}\}[\s\S]*?</p\s*>)', lambda m: card_html + m.group(1), h, count=1, flags=re.I)
+    else:
+        h = h.replace('</td></tr></table></td></tr></table></body></html>', card_html + '</td></tr></table></td></tr></table></body></html>', 1)
+
+    t = re.sub(r'(?:\n\n)?Want a weekly newsletter for your organization\?[\s\S]*?Explore the newsletter service:[^\n]*', '', text_doc)
+    legacy_txt_re = re.compile(r'(?:\n\n)?' + re.escape(LEGACY_NEWSLETTER_FOOTER_TEXT) + r'(?:[\s\n]+https?://[^\s\n]+)?')
+    if legacy_txt_re.search(t):
+        replaced_t = {'done': False}
+        def _rep_t(_m):
+            if replaced_t['done']:
+                return ''
+            replaced_t['done'] = True
+            return '\n\n' + card_text
+        t = legacy_txt_re.sub(_rep_t, t)
+    elif '\n\nUnsubscribe: ' + UNSUB in t:
+        t = t.replace('\n\nUnsubscribe: ' + UNSUB, '\n\n' + card_text + '\n\nUnsubscribe: ' + UNSUB, 1)
+    else:
+        t = t.rstrip() + '\n\n' + card_text
+    t = re.sub(r'\n{3,}', '\n\n', t).strip()
+
+    errs = validate_approved_newsletter_card(h, t, day, require_unsubscribe=require_unsubscribe)
+    if errs:
+        raise ValueError('Approved newsletter-service card validation failed after rebuild: ' + '; '.join(errs))
+    return h, t
 SOCIAL_FOLLOW_LINKS = (
     ('X', 'https://x.com/ForestBizSchool'),
     ('Instagram', 'https://www.instagram.com/northeastforests/'),
@@ -463,7 +580,11 @@ def compile_payload(page: str, issue: dict) -> dict:
         body.append(social_follow_html())
         plain.extend(['Follow along'] + [f'{name}: {url}' for name, url in SOCIAL_FOLLOW_LINKS])
         urls.update(url for _, url in SOCIAL_FOLLOW_LINKS)
-    if service_footer is not None:
+    if issue['date'] >= NEWSLETTER_CARD_START:
+        body.append(approved_newsletter_card_html(issue['date']))
+        plain.append(approved_newsletter_card_text(issue['date']))
+        urls.add(service_url)
+    elif service_footer is not None:
         body.append(f'<p class="newsletter-service-footer" style="margin:20px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;"><a href="{service_url}" style="font-size:13px;color:#365644;text-decoration:underline;">{service_text}</a></p>')
         plain.append(service_text + ' ' + service_url)
         urls.add(service_url)
@@ -473,10 +594,22 @@ def compile_payload(page: str, issue: dict) -> dict:
     full='\n'.join(body);text='\n\n'.join(plain)
     for paragraph in source_paragraphs:
         if paragraph not in text:raise ValueError('A source paragraph was lost')
+    sub_html, sub_text = enforce_approved_newsletter_card(
+        wrapper + full + f'<p style="{BODY_STYLE}"><a href="{UNSUB}" style="{LINK_STYLE}">Unsubscribe</a></p>' + footer,
+        text + '\n\nUnsubscribe: ' + UNSUB,
+        issue['date'],
+        require_unsubscribe=True,
+    )
+    owner_html, owner_text = enforce_approved_newsletter_card(
+        wrapper + full + footer,
+        text,
+        issue['date'],
+        require_unsubscribe=False,
+    )
     return {'date':issue['date'],'subject':'Woods Run Digest — '+issue['displayDate'],
-            'html':wrapper+full+f'<p style="{BODY_STYLE}"><a href="{UNSUB}" style="{LINK_STYLE}">Unsubscribe</a></p>'+footer,
-            'text':text+'\n\nUnsubscribe: '+UNSUB,
-            'owner_test_html':wrapper+full+footer,'owner_test_text':text,
+            'html':sub_html,
+            'text':sub_text,
+            'owner_test_html':owner_html,'owner_test_text':owner_text,
             'source_urls':sorted(expected),'all_urls':sorted(urls),'source_paragraph_count':len(source_paragraphs),
             'featured_item':dict(item) if item else None, 'featured_book':{'title':title,'url':link} if item else None,'links_preserved':True}
 
