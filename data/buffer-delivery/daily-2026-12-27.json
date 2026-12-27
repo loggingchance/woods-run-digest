@@ -5,41 +5,48 @@
     "x": {
       "duplicate_search": {
         "complete": true,
-        "posts_checked": 495
+        "posts_checked": 496
       },
       "attempt_started_at": "2026-12-27T09:50:07.097713Z",
       "newly_created": true,
       "post_id": "6b30df4f7b4f623d925c11d4",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-27T11:00:00.000Z",
       "created_at": "2026-12-27T09:50:07.259Z",
-      "external_url": null,
+      "external_url": "https://x.com/1487833905197637637/status/2137141483652128995",
       "assets": [],
       "provider_text": "British Columbia’s latest forestry training awards back apprenticeships, equipment skills and log scaling. Sunday’s Woods Run Digest also follows donated lumber into holiday toys and checks forest-planning data tools.\n\nhttps://woodsrun.forestenterprise.org/2026/12/27/",
       "error": null,
       "schedule_verified": true,
-      "provider_sent": false,
-      "delivery_state": "scheduled",
+      "provider_sent": true,
+      "delivery_state": "sent",
       "existing_delivery": true,
-      "public_visibility": "not_independently_verified"
+      "public_visibility": "not_independently_verified",
+      "public_probe": {
+        "url": "https://x.com/1487833905197637637/status/2137141483652128995",
+        "final_url": "https://x.com/1487833905197637637/status/2137141483652128995",
+        "http_status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "content_verified": false
+      }
     },
     "instagram": {
       "schedule_verified": true,
-      "provider_sent": false,
+      "provider_sent": true,
       "existing_delivery": true,
-      "public_visibility": "not_independently_verified",
-      "delivery_state": "scheduled",
+      "public_visibility": "verified",
+      "delivery_state": "sent",
       "duplicate_search": {
         "complete": true,
-        "posts_checked": 406
+        "posts_checked": 407
       },
       "attempt_started_at": "2026-12-27T09:50:09.881138Z",
       "newly_created": true,
       "post_id": "6b30df523e18cd50049d01b6",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-27T11:00:00.000Z",
       "created_at": "2026-12-27T09:50:10.195Z",
-      "external_url": null,
+      "external_url": "https://www.instagram.com/reel/DhcxT7pOH4c/",
       "assets": [
         {
           "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-27.mp4",
@@ -47,20 +54,27 @@
         }
       ],
       "provider_text": "Woods Run Digest — December 27, 2026\n\nDaily North American forestry & forest-products intelligence from The Forest Business School.\n\nRead today’s edition: https://woodsrun.forestenterprise.org/2026/12/27/\n\nToday's Featured Resource\nClimate Adaptations in the Northeast’s Forest Products Supply Chain: A Vulnerability Assessment\nhttps://woodland-resources.com/wp-content/uploads/2020/08/Climate-Adaptations-in-the-Northeasts-Forest-Products-Supply-Chain.pdf",
-      "error": null
+      "error": null,
+      "public_probe": {
+        "url": "https://www.instagram.com/reel/DhcxT7pOH4c/",
+        "final_url": "https://www.instagram.com/reel/DhcxT7pOH4c/",
+        "http_status": 200,
+        "content_type": "text/html; charset=\"utf-8\"",
+        "content_verified": true
+      }
     },
     "youtube": {
       "duplicate_search": {
         "complete": true,
-        "posts_checked": 154
+        "posts_checked": 155
       },
       "attempt_started_at": "2026-12-27T09:50:11.275083Z",
       "newly_created": true,
       "post_id": "6b30df537b4f623d925c1547",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-27T11:00:00.000Z",
       "created_at": "2026-12-27T09:50:11.649Z",
-      "external_url": null,
+      "external_url": "https://www.youtube.com/watch?v=nNVwclqefLA",
       "assets": [
         {
           "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-27.mp4",
@@ -70,13 +84,18 @@
       "provider_text": "Woods Run Digest — December 27, 2026\n\nBritish Columbia funds forestry skills training; donated sawmill lumber becomes 1,000 holiday toys; Forest Service tools link tree and fuel data for treatment planning.\n\nRead the full edition: https://woodsrun.forestenterprise.org/2026/12/27/\n\nDaily forestry & forest-products intelligence from The Forest Business School.\n\nToday's Featured Resource\nClimate Adaptations in the Northeast’s Forest Products Supply Chain: A Vulnerability Assessment\nhttps://woodland-resources.com/wp-content/uploads/2020/08/Climate-Adaptations-in-the-Northeasts-Forest-Products-Supply-Chain.pdf",
       "error": null,
       "schedule_verified": true,
-      "provider_sent": false,
-      "delivery_state": "scheduled",
+      "provider_sent": true,
+      "delivery_state": "sent",
       "existing_delivery": true,
-      "public_visibility": "not_independently_verified"
+      "public_visibility": "not_independently_verified",
+      "public_probe": {
+        "url": "https://www.youtube.com/watch?v=nNVwclqefLA",
+        "content_verified": false,
+        "error": "HTTP Error 429: Too Many Requests"
+      }
     }
   },
-  "checked_at": "2026-12-27T09:50:03.696485Z",
+  "checked_at": "2026-12-27T11:01:30.002754Z",
   "requested_action": "schedule_daily",
   "requested_channels": [
     "x",
@@ -212,9 +231,9 @@
   },
   "all_scheduled": true,
   "daily_idempotent": true,
-  "all_provider_sent": false,
+  "all_provider_sent": true,
   "all_public_verified": false,
-  "all_daily_channels_provider_sent": false,
+  "all_daily_channels_provider_sent": true,
   "all_daily_channels_scheduled": true,
   "email_verified": false,
   "complete": false
