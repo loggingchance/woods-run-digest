@@ -1,0 +1,221 @@
+{
+  "run_id": "daily-2026-12-27",
+  "date": "2026-12-27",
+  "channels": {
+    "x": {
+      "duplicate_search": {
+        "complete": true,
+        "posts_checked": 495
+      },
+      "attempt_started_at": "2026-12-27T09:50:07.097713Z",
+      "newly_created": true,
+      "post_id": "6b30df4f7b4f623d925c11d4",
+      "status": "scheduled",
+      "due_at": "2026-12-27T11:00:00.000Z",
+      "created_at": "2026-12-27T09:50:07.259Z",
+      "external_url": null,
+      "assets": [],
+      "provider_text": "British Columbia’s latest forestry training awards back apprenticeships, equipment skills and log scaling. Sunday’s Woods Run Digest also follows donated lumber into holiday toys and checks forest-planning data tools.\n\nhttps://woodsrun.forestenterprise.org/2026/12/27/",
+      "error": null,
+      "schedule_verified": true,
+      "provider_sent": false,
+      "delivery_state": "scheduled",
+      "existing_delivery": true,
+      "public_visibility": "not_independently_verified"
+    },
+    "instagram": {
+      "schedule_verified": true,
+      "provider_sent": false,
+      "existing_delivery": true,
+      "public_visibility": "not_independently_verified",
+      "delivery_state": "scheduled",
+      "duplicate_search": {
+        "complete": true,
+        "posts_checked": 406
+      },
+      "attempt_started_at": "2026-12-27T09:50:09.881138Z",
+      "newly_created": true,
+      "post_id": "6b30df523e18cd50049d01b6",
+      "status": "scheduled",
+      "due_at": "2026-12-27T11:00:00.000Z",
+      "created_at": "2026-12-27T09:50:10.195Z",
+      "external_url": null,
+      "assets": [
+        {
+          "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-27.mp4",
+          "mimeType": "video/mp4"
+        }
+      ],
+      "provider_text": "Woods Run Digest — December 27, 2026\n\nDaily North American forestry & forest-products intelligence from The Forest Business School.\n\nRead today’s edition: https://woodsrun.forestenterprise.org/2026/12/27/\n\nToday's Featured Resource\nClimate Adaptations in the Northeast’s Forest Products Supply Chain: A Vulnerability Assessment\nhttps://woodland-resources.com/wp-content/uploads/2020/08/Climate-Adaptations-in-the-Northeasts-Forest-Products-Supply-Chain.pdf",
+      "error": null
+    },
+    "youtube": {
+      "duplicate_search": {
+        "complete": true,
+        "posts_checked": 154
+      },
+      "attempt_started_at": "2026-12-27T09:50:11.275083Z",
+      "newly_created": true,
+      "post_id": "6b30df537b4f623d925c1547",
+      "status": "scheduled",
+      "due_at": "2026-12-27T11:00:00.000Z",
+      "created_at": "2026-12-27T09:50:11.649Z",
+      "external_url": null,
+      "assets": [
+        {
+          "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-27.mp4",
+          "mimeType": "video/mp4"
+        }
+      ],
+      "provider_text": "Woods Run Digest — December 27, 2026\n\nBritish Columbia funds forestry skills training; donated sawmill lumber becomes 1,000 holiday toys; Forest Service tools link tree and fuel data for treatment planning.\n\nRead the full edition: https://woodsrun.forestenterprise.org/2026/12/27/\n\nDaily forestry & forest-products intelligence from The Forest Business School.\n\nToday's Featured Resource\nClimate Adaptations in the Northeast’s Forest Products Supply Chain: A Vulnerability Assessment\nhttps://woodland-resources.com/wp-content/uploads/2020/08/Climate-Adaptations-in-the-Northeasts-Forest-Products-Supply-Chain.pdf",
+      "error": null,
+      "schedule_verified": true,
+      "provider_sent": false,
+      "delivery_state": "scheduled",
+      "existing_delivery": true,
+      "public_visibility": "not_independently_verified"
+    }
+  },
+  "checked_at": "2026-12-27T09:50:03.696485Z",
+  "requested_action": "schedule_daily",
+  "requested_channels": [
+    "x",
+    "instagram",
+    "youtube"
+  ],
+  "required_daily_channels": [
+    "x",
+    "instagram",
+    "youtube"
+  ],
+  "daily_target_due_at": "2026-12-27T11:00:00Z",
+  "channel_identity": [
+    {
+      "id": "6ab14319ea19ca0bdea627e2",
+      "name": "Logging Chance",
+      "service": "youtube",
+      "serviceId": "UCq-PscVBAKjmVE39qb2NyCg",
+      "externalLink": "https://www.youtube.com/channel/UCq-PscVBAKjmVE39qb2NyCg",
+      "isDisconnected": false,
+      "isLocked": false,
+      "isQueuePaused": false,
+      "timezone": "America/Denver"
+    },
+    {
+      "id": "6844cc71d6d25b49a1de682e",
+      "name": "northeastforests",
+      "service": "instagram",
+      "serviceId": "17841412643805979",
+      "externalLink": "https://instagram.com/northeastforests",
+      "isDisconnected": false,
+      "isLocked": false,
+      "isQueuePaused": false,
+      "timezone": "America/Denver"
+    },
+    {
+      "id": "6843193ed6d25b49a145ff6e",
+      "name": "ForestBizSchool",
+      "service": "twitter",
+      "serviceId": "1487833905197637637",
+      "externalLink": "https://twitter.com/ForestBizSchool",
+      "isDisconnected": false,
+      "isLocked": false,
+      "isQueuePaused": false,
+      "timezone": "America/Denver"
+    }
+  ],
+  "due_at": "2026-12-27T11:00:00Z",
+  "preflight_by_channel": {
+    "x": {
+      "page": {
+        "url": "https://woodsrun.forestenterprise.org/2026/12/27/",
+        "final_url": "https://woodsrun.forestenterprise.org/2026/12/27/",
+        "http_status": 200,
+        "content_type": "text/html",
+        "content_verified": true
+      },
+      "link_card": {
+        "page_url": "https://woodsrun.forestenterprise.org/2026/12/27/",
+        "image_url": "https://woodsrun.forestenterprise.org/assets/cards/2026-12-27.png",
+        "card": "summary_large_image",
+        "image_bytes": 206098,
+        "metadata_verified": true
+      },
+      "card": {
+        "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/cards/2026-12-27.png",
+        "dimensions": [
+          1200,
+          630
+        ],
+        "bytes": 206098,
+        "public": {
+          "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/cards/2026-12-27.png",
+          "final_url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/cards/2026-12-27.png",
+          "http_status": 200,
+          "content_type": "image/png",
+          "content_verified": true
+        }
+      }
+    },
+    "instagram": {
+      "page": {
+        "url": "https://woodsrun.forestenterprise.org/2026/12/27/",
+        "final_url": "https://woodsrun.forestenterprise.org/2026/12/27/",
+        "http_status": 200,
+        "content_type": "text/html",
+        "content_verified": true
+      },
+      "video": {
+        "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-27.mp4",
+        "dimensions": [
+          [
+            1080,
+            1920
+          ]
+        ],
+        "bytes": 1207264,
+        "public": {
+          "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-27.mp4",
+          "final_url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-27.mp4",
+          "http_status": 200,
+          "content_type": "application/octet-stream",
+          "content_verified": true
+        }
+      }
+    },
+    "youtube": {
+      "page": {
+        "url": "https://woodsrun.forestenterprise.org/2026/12/27/",
+        "final_url": "https://woodsrun.forestenterprise.org/2026/12/27/",
+        "http_status": 200,
+        "content_type": "text/html",
+        "content_verified": true
+      },
+      "video": {
+        "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-27.mp4",
+        "dimensions": [
+          [
+            1080,
+            1920
+          ]
+        ],
+        "bytes": 1207264,
+        "public": {
+          "url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-27.mp4",
+          "final_url": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-27.mp4",
+          "http_status": 200,
+          "content_type": "application/octet-stream",
+          "content_verified": true
+        }
+      }
+    }
+  },
+  "all_scheduled": true,
+  "daily_idempotent": true,
+  "all_provider_sent": false,
+  "all_public_verified": false,
+  "all_daily_channels_provider_sent": false,
+  "all_daily_channels_scheduled": true,
+  "email_verified": false,
+  "complete": false
+}
