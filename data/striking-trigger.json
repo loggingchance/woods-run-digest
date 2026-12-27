@@ -1,6 +1,6 @@
 {
   "action": "schedule_striking",
-  "date": "2026-12-26",
-  "due_at": "2026-12-26T17:00:00Z",
+  "date": "2026-12-27",
+  "due_at": "2026-12-27T17:00:00Z",
   "reason": "native Buffer scheduled daily striking observation"
 }
