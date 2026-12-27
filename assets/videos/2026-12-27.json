@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-27",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 915,
+  "duration_seconds": 30.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "B.C. logging companies put training money toward new skills",
+      "body": "Northern Development Initiative Trust has confirmed C$2,372,600 for 15 British Columbia businesses through its Forestry Training Fund. The December 22 announcement identifies C$275,428 for Cypress Creek Logging\u2019s apprenticeships and\u2026",
+      "region": "CANADA \u2014 BRITISH COLUMBIA / DECEMBER 22 TRAINING AWARDS",
+      "image": null
+    },
+    {
+      "headline": "Bringing trees and surface fuels into the same simulation",
+      "body": "Forest Service database tables make it easier to combine TreeMap\u2019s tree and stand information with FuelMap\u2019s litter, duff and woody-debris estimates in the Forest Vegetation Simulator. The agency\u2019s December 8 explanation describes comparing\u2026",
+      "region": "U.S. \u2014 FOREST PLANNING / DECEMBER 8 TOOL EXPLAINER",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "Climate Adaptations in the Northeast\u2019s Forest Products Supply Chain: A Vulnerability Assessment",
+    "description": "This coauthored 2019 report examines how weather and climate affect harvesting, trucking, mills and timber markets across the Northeast. It is the full vulnerability assessment, separate from the companion toolkit.",
+    "url": "https://woodland-resources.com/wp-content/uploads/2020/08/Climate-Adaptations-in-the-Northeasts-Forest-Products-Supply-Chain.pdf",
+    "kind": "report"
+  },
+  "publication_attempted": false
+}
