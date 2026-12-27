@@ -3,9 +3,9 @@
   "text": "Parton Lumber donated the wood; Givens Estates volunteers turned it into 1,000 toys in 2026. The final shipment reached Eblen Charities November 10, ready for its holiday distribution.",
   "due_at": "2026-12-27T17:00:00Z",
   "channel_id": "6843193ed6d25b49a145ff6e",
-  "state": "attempt_started",
+  "state": "accepted",
   "attempt_started_at": "2026-12-27T16:41:45.477036Z",
-  "post_id": null,
+  "post_id": "6b313fcb463a1e3678752a67",
   "history_checked": 496,
   "source": "native-daily-striking",
   "email_attempted": false,
@@ -17,5 +17,10 @@
     {
       "text": "https://givenscommunities.org/2026/11/11/givens-estates-woodworkers-reach-milestone-meet-goal-to-deliver-1000-handmade-toys-to-eblen-charities/"
     }
-  ]
+  ],
+  "provider_status": "scheduled",
+  "provider_due_at": "2026-12-27T17:00:00.000Z",
+  "external_url": null,
+  "accepted_at": "2026-12-27T16:41:47.292757Z",
+  "schedule_verified": true
 }
