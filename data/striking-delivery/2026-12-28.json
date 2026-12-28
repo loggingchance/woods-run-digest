@@ -3,7 +3,7 @@
   "text": "Christmas-tree boughs can keep garden soil from warming too quickly during winter thaws. The Morton Arboretum says to remove them in spring before early bulbs and flowers emerge.",
   "due_at": "2026-12-28T17:00:00Z",
   "channel_id": "6843193ed6d25b49a145ff6e",
-  "state": "accepted",
+  "state": "sent",
   "attempt_started_at": "2026-12-28T16:51:27.920982Z",
   "post_id": "6b32939161da62bb5d192625",
   "history_checked": 498,
@@ -18,10 +18,18 @@
       "text": "https://mortonarb.org/news/tree-experts-at-the-morton-arboretum-share-top-tips-disposing-live-christmas-tree/"
     }
   ],
-  "provider_status": "scheduled",
+  "provider_status": "sent",
   "provider_due_at": "2026-12-28T17:00:00.000Z",
-  "external_url": null,
+  "external_url": "https://x.com/1487833905197637637/status/2137594442529833176",
   "accepted_at": "2026-12-28T16:51:29.604974Z",
   "schedule_verified": true,
-  "thread_config_verified": true
+  "thread_config_verified": true,
+  "public_probe": {
+    "url": "https://x.com/1487833905197637637/status/2137594442529833176",
+    "final_url": "https://x.com/1487833905197637637/status/2137594442529833176",
+    "http_status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "content_verified": false
+  },
+  "verified_at": "2026-12-28T17:01:48.592625Z"
 }
