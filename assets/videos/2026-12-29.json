@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-29",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1125,
+  "duration_seconds": 37.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "Interior orders BLM\u2019s district-office layer removed",
+      "body": "A December 21 Interior Department order directs the Bureau of Land Management to eliminate its district-office layer and distribute those functions, delegations and operating authority among state, field and headquarters offices. Personnel\u2026",
+      "region": "U.S. WEST \u2014 FEDERAL TIMBER ADMINISTRATION / DECEMBER 21 ORDER",
+      "image": null
+    },
+    {
+      "headline": "Vermont forest-restoration signup reaches its December 31 cutoff",
+      "body": "USDA\u2019s Farm Service Agency lists December 31 as the end of Vermont\u2019s reopened Emergency Forest Restoration Program signup for qualifying 2023\u20132024 weather damage. Owners in all Vermont counties can request assistance for approved restoration\u2026",
+      "region": "VERMONT \u2014 PRIVATE FOREST RESTORATION / EXISTING SIGNUP",
+      "image": null
+    },
+    {
+      "headline": "Rockefeller Center\u2019s tree has lumber in its future",
+      "body": "The 2026 Rockefeller Center Christmas tree is a 76-foot Norway spruce from West Edmeston, New York. After its holiday display, the tree is to be milled into lumber and donated to Habitat for Humanity. Rockefeller Center says the receiving\u2026",
+      "region": "U.S. \u2014 NEW YORK / SEASONAL LUMBER EXPLAINER",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "After Wood: Routes to Retirement",
+    "description": "This book addresses retirement planning for loggers, foresters, sawmill operators and forest-products business owners. Its examples account for seasonal income and equipment-heavy businesses when considering savings and the transition out of work.",
+    "url": "https://www.afterwood.loggingchance.com/",
+    "kind": "book"
+  },
+  "publication_attempted": false
+}
