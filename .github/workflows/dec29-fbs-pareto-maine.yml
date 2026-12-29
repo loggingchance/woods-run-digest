@@ -1,0 +1,159 @@
+name: Publish approved December 29 FBS Maine fact card once
+on:
+  push:
+    branches: ['ops/2026-12-29-fbs-pareto-maine']
+    paths: ['.github/workflows/dec29-fbs-pareto-maine.yml']
+permissions:
+  contents: read
+concurrency:
+  group: woods-run-social-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the approved image once to X and Instagram
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json, os, time, hashlib, urllib.request
+          
+          import buffer_queue as b
+          
+          X = "One of Maine’s 16 counties produced 89.4% of its maple syrup in 2022: Somerset County, 607,699 of 680,020 gallons. A striking example of the concentration behind the 80/20 principle. Source: USDA Census of Agriculture, Maine Table 37."
+          IG = "One county. Nearly nine out of ten gallons. Somerset County produced 607,699 of Maine’s 680,020 gallons of maple syrup in 2022, or 89.4% of the state’s production. It is one of 16 counties. A revealing example of the 80/20 principle in forestry: results are rarely distributed evenly. This is geographic production concentration, not a claim about individual operations.\nSource: 2022 USDA Census of Agriculture, Maine, county Table 37."
+          path = 'assets/social/FBS_Pareto_Maine_Somerset_2026-12-29.jpg'
+          sha = '81483edec954ff812e4dccdb2d71d8e17e6dc96cd21ed61bef93f1408150813b'
+          asset = 'https://raw.githubusercontent.com/loggingchance/woods-run-digest/' + os.environ['GITHUB_SHA'] + '/' + path
+          
+          def fail(msg):
+              raise SystemExit('STOP: ' + msg)
+          
+          if b.now().astimezone(b.DENVER).date().isoformat() != '2026-12-29':
+              fail('Date expired; nothing posted.')
+          assert len(X) <= 280 and len(IG) < 2200
+          if hashlib.sha256(open(path, 'rb').read()).hexdigest() != sha:
+              fail('Local image checksum mismatch.')
+          ok = False
+          for i in range(5):
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(asset, headers={'User-Agent': 'WoodsRunVerification/2.0'}), timeout=20) as r:
+                      data = r.read()
+                      ct = r.headers.get('content-type', '')
+                      ok = r.status == 200 and 'image/jpeg' in ct and hashlib.sha256(data).hexdigest() == sha
+                  if ok:
+                      break
+              except Exception as e:
+                  print('IMAGE_FETCH ' + str(e)[:200], flush=True)
+              time.sleep(3)
+          if not ok:
+              fail('Public image not verified; nothing posted.')
+          print('IMAGE_VERIFIED ' + asset, flush=True)
+          
+          org, channels = b.get_channels()
+          targets = {
+           'x': dict(service='twitter', name='ForestBizSchool', cid='6843193ed6d25b49a145ff6e', sid='1487833905197637637', caption=X, prior='6b3383757cf40506c891f7f9'),
+           'instagram': dict(service='instagram', name='northeastforests', cid='6844cc71d6d25b49a1de682e', sid='17841412643805979', caption=IG, prior='6b338378f01cea63a0ef2b8d'),
+          }
+          fields = b.POST_FIELDS + ' sentAt error { message }'
+          
+          def report(key, p, label='FACT_RESULT'):
+              assets = p.get('assets') or []
+              print(label + ' ' + json.dumps(dict(channel=key, id=p.get('id'), channelId=p.get('channelId'), status=p.get('status'),
+                  url=p.get('externalLink'), sent_at=p.get('sentAt'), caption_verified=p.get('text') == targets[key]['caption'],
+                  assets=assets, error=(p.get('error') or {}).get('message'))), flush=True)
+          
+          def find(key):
+              t = targets[key]
+              posts = b.recent(org, t['cid'], fields)
+              found = []
+              for p in posts:
+                  text = (p.get('text') or '')
+                  sources = [(a.get('source') or '') for a in (p.get('assets') or [])]
+                  low = text.lower()
+                  if (text in (X, IG) or '607,699' in text or '607699' in text
+                      or any('FBS_Pareto_Maine_Somerset_2026-12-29' in s for s in sources)
+                      or ('somerset' in low and (p.get('createdAt') or '') >= '2026-12-28')):
+                      found.append(p)
+              return posts, found
+          
+          existing = {}
+          for key, t in targets.items():
+              valid = [c for c in channels if c['id'] == t['cid'] and c['service'] == t['service'] and c['name'] == t['name'] and c['serviceId'] == t['sid']]
+              if len(valid) != 1 or any(valid[0].get(k) is not False for k in ('isDisconnected', 'isLocked', 'isQueuePaused')):
+                  fail(key + ' channel not verified healthy; nothing posted.')
+              posts, found = find(key)
+              if not any(p['id'] == t['prior'] and p.get('channelId') == t['cid'] and p.get('status') == 'sent' for p in posts):
+                  fail(key + ' channel does not match daily receipt; nothing posted.')
+              print('PRECHECK ' + json.dumps(dict(channel=key, channelId=t['cid'], name=valid[0]['name'], checked=len(posts), existing=[p['id'] for p in found])), flush=True)
+              existing[key] = found
+          
+          created = {}
+          q = 'mutation FactCard($input: CreatePostInput!) { createPost(input:$input) { __typename ... on PostActionSuccess { post { ' + fields + ' } } ... on MutationError { message } } }'
+          alt = 'Illustrated snowy Maine maple woods with a man checking a blue syrup tubing line. 89.4% of Maine’s maple syrup came from Somerset County. 2022 USDA Census of Agriculture. The Forest Business School.'
+          
+          for key, t in targets.items():
+              try:
+                  posts, found = find(key)
+                  if found or existing[key]:
+                      for p in (found or existing[key]):
+                          report(key, p, 'EXISTING')
+                      print('SKIP ' + key + ': existing or ambiguous post; no new submission.', flush=True)
+                      continue
+                  payload = {'channelId': t['cid'], 'text': t['caption'], 'schedulingType': 'automatic', 'mode': 'shareNow',
+                             'assets': [{'image': {'url': asset, 'metadata': {'altText': alt}}}],
+                             'saveToDraft': False, 'needsApproval': False}
+                  if key == 'instagram':
+                      payload['metadata'] = {'instagram': {'type': 'post', 'shouldShareToFeed': True, 'isAiGenerated': True}}
+                  print('CREATE_INTENT ' + key, flush=True)
+                  r = b.gql(q, {'input': payload}).get('createPost') or {}
+                  p = r.get('post')
+                  if not p or not p.get('id'):
+                      print('CREATE_UNCONFIRMED ' + key + ' ' + json.dumps(r), flush=True)
+                      created[key] = None
+                      continue
+                  created[key] = p['id']
+                  report(key, p)
+              except Exception as e:
+                  print('CREATE_UNCERTAIN ' + key + ' ' + str(e)[:300], flush=True)
+                  created.setdefault(key, None)
+          
+          def good(key, p):
+              aa = p.get('assets') or []
+              return (p.get('status') == 'sent' and bool(p.get('externalLink')) and p.get('channelId') == targets[key]['cid']
+                      and p.get('text') == targets[key]['caption'] and len(aa) == 1 and (aa[0].get('mimeType') or '').startswith('image/'))
+          
+          final = {}
+          for delay in (0, 8, 15, 25, 35, 40):
+              if delay:
+                  time.sleep(delay)
+              for key in created:
+                  if key in final and (good(key, final[key]) or final[key].get('status') == 'error'):
+                      continue
+                  try:
+                      posts, found = find(key)
+                      pid = created[key]
+                      if pid:
+                          matches = [p for p in posts if p['id'] == pid]
+                      else:
+                          matches = found
+                      if len(matches) == 1:
+                          final[key] = matches[0]
+                  except Exception as e:
+                      print('VERIFY_READ_ERROR ' + key + ' ' + str(e)[:200], flush=True)
+              if all(key in final and (good(key, final[key]) or final[key].get('status') == 'error') for key in targets):
+                  break
+          
+          for key in targets:
+              if key in final:
+                  report(key, final[key], 'FINAL')
+              else:
+                  for p in existing.get(key, []):
+                      report(key, p, 'FINAL_EXISTING')
+          if not all(key in final and good(key, final[key]) for key in targets):
+              fail('Not all new posts verified; reconcile in Buffer. No retry performed.')
+          PY
