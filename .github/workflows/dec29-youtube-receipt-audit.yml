@@ -1,0 +1,57 @@
+name: Audit December 29 YouTube receipt (read only)
+on:
+  push:
+    branches: ['ops/2026-12-29-buffer-youtube-audit']
+    paths: ['.github/workflows/dec29-youtube-receipt-audit.yml']
+permissions:
+  contents: read
+concurrency:
+  group: woods-run-social-publisher
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read Buffer state for the YouTube channel without posting
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json
+          from datetime import timedelta
+          import buffer_queue as b
+
+          fields = b.POST_FIELDS + ' sentAt schedulingType error { message }'
+          org, channels = b.get_channels()
+          svc, name, cid = b.TARGETS['youtube']
+          channel = next(c for c in channels if c['id'] == cid and c['service'] == svc)
+          print('NOW ' + b.iso(b.now()))
+          print('CHANNEL ' + json.dumps(channel))
+          posts = b.recent(org, cid, fields)
+          rows = []
+          for p in posts:
+              t = p.get('text') or ''
+              if (p.get('createdAt') or '') >= '2026-12-14' or (p.get('sentAt') or '') >= '2026-12-14' or (p.get('dueAt') or '') >= '2026-12-14':
+                  rows.append(dict(id=p['id'], status=p.get('status'), createdAt=p.get('createdAt'), dueAt=p.get('dueAt'),
+                                   sentAt=p.get('sentAt'), schedulingType=p.get('schedulingType'), url=p.get('externalLink'),
+                                   error=(p.get('error') or {}).get('message'),
+                                   date=[d for d in ('12/1%d' % i for i in range(4, 10)) if '2026/' + d in t][:1]))
+          rows.sort(key=lambda r: r.get('createdAt') or '')
+          for r in rows:
+              print('YT_POST ' + json.dumps(r))
+          cutoff = b.now() - timedelta(hours=24)
+          sent24 = [dict(id=p['id'], sentAt=p.get('sentAt')) for p in posts if p.get('status') == 'sent' and p.get('sentAt') and b.parse_time(p['sentAt']) >= cutoff]
+          print('SENT_LAST_24H ' + json.dumps(sent24))
+          print('NONTERMINAL ' + json.dumps([dict(id=p['id'], status=p.get('status'), dueAt=p.get('dueAt')) for p in posts if p.get('status') in ('scheduled', 'sending', 'pending', 'processing', 'buffer')]))
+          today = [p for p in posts if 'woodsrun.forestenterprise.org/2026/12/29/' in (p.get('text') or '') or any((a.get('source') or '').endswith('/2026-12-29.mp4') for a in (p.get('assets') or []))]
+          print('TODAY_MATCHES ' + json.dumps([p['id'] for p in today]))
+          for tname in ('Organization', 'Account', 'Query'):
+              try:
+                  fs = b.gql('query { __type(name: "%s") { fields { name } } }' % tname).get('__type') or {}
+                  print('SCHEMA_%s ' % tname + json.dumps([f['name'] for f in fs.get('fields', [])]))
+              except Exception as exc:
+                  print('SCHEMA_%s_ERR ' % tname + str(exc)[:200])
+          PY
