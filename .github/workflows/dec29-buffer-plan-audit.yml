@@ -1,8 +1,8 @@
-name: Audit December 29 YouTube receipt (read only)
+name: Audit December 29 Buffer plan limits (read only)
 on:
   push:
     branches: ['ops/2026-12-29-buffer-youtube-audit']
-    paths: ['.github/workflows/dec29-youtube-receipt-audit.yml']
+    paths: ['.github/workflows/dec29-buffer-plan-audit.yml']
 permissions:
   contents: read
 concurrency:
@@ -48,10 +48,17 @@ jobs:
           print('NONTERMINAL ' + json.dumps([dict(id=p['id'], status=p.get('status'), dueAt=p.get('dueAt')) for p in posts if p.get('status') in ('scheduled', 'sending', 'pending', 'processing', 'buffer')]))
           today = [p for p in posts if 'woodsrun.forestenterprise.org/2026/12/29/' in (p.get('text') or '') or any((a.get('source') or '').endswith('/2026-12-29.mp4') for a in (p.get('assets') or []))]
           print('TODAY_MATCHES ' + json.dumps([p['id'] for p in today]))
-          for tname in ('Organization', 'Account', 'Query'):
-              try:
-                  fs = b.gql('query { __type(name: "%s") { fields { name } } }' % tname).get('__type') or {}
-                  print('SCHEMA_%s ' % tname + json.dumps([f['name'] for f in fs.get('fields', [])]))
-              except Exception as exc:
-                  print('SCHEMA_%s_ERR ' % tname + str(exc)[:200])
+          def tinfo(tname):
+              t = b.gql('query { __type(name: "%s") { name kind fields { name args { name type { name kind ofType { name kind } } } type { name kind ofType { name kind } } } } }' % tname).get('__type')
+              return t
+          orgt = tinfo('Organization')
+          print('ORG_FIELDS ' + json.dumps([(f['name'], f['type']) for f in (orgt or {}).get('fields', []) if f['name'] in ('entitlements', 'limits')]))
+          qt = tinfo('Query')
+          print('DPL_ARGS ' + json.dumps([f for f in (qt or {}).get('fields', []) if f['name'] == 'dailyPostingLimits']))
+          for f in (orgt or {}).get('fields', []):
+              if f['name'] in ('entitlements', 'limits'):
+                  tn = f['type'].get('name') or (f['type'].get('ofType') or {}).get('name')
+                  if tn:
+                      ti = tinfo(tn)
+                      print('TYPE_%s ' % tn + json.dumps([(x['name'], x['type']) for x in (ti or {}).get('fields', [])]))
           PY
