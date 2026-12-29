@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-29",
+  "text": "Rockefeller Center’s 76-foot Norway spruce will become donated lumber after the holiday display. Habitat says the communities receiving wood from the 2026 tree will be announced in 2027.",
+  "due_at": "2026-12-29T17:00:00Z",
+  "channel_id": "6843193ed6d25b49a145ff6e",
+  "state": "attempt_started",
+  "attempt_started_at": "2026-12-29T16:44:07.726978Z",
+  "post_id": null,
+  "history_checked": 501,
+  "source": "native-daily-striking",
+  "email_attempted": false,
+  "visual": null,
+  "expected_thread": [
+    {
+      "text": "Rockefeller Center’s 76-foot Norway spruce will become donated lumber after the holiday display. Habitat says the communities receiving wood from the 2026 tree will be announced in 2027."
+    },
+    {
+      "text": "https://www.rockefellercenter.com/magazine/arts-culture/rockefeller-center-christmas-tree/"
+    }
+  ]
+}
