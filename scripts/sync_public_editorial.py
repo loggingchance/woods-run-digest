@@ -2,6 +2,8 @@
 """Mirror the current published Site, never research or invent another edition."""
 import hashlib
 import json
+import re
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -90,6 +92,31 @@ def sync(root, metadata, pages, day):
     current = json.loads((root / 'data/issues.json').read_text())
     # Preserve every historical record while adopting only the current authoritative one.
     records = [issue] + [i for i in current if i['date'] != day]
+    metadata_errors = []
+    metadata_repaired = False
+    dated_route = issue['url'] + 'index.html'
+    dated_page = pages[dated_route]
+    # Earlier fixtures and archived editions may not contain a complete head.
+    # The canonical Site remains authoritative; repair only sharing metadata in
+    # this mirror and never stop morning delivery for a cosmetic mismatch.
+    if day >= '2026-12-29' and re.search(r'<head\b', dated_page, flags=re.I):
+        try:
+            from dated_page_metadata import check, load_previous, repair
+            previous = load_previous(root, current, day)
+            metadata_errors, _ = check(dated_page, issue, previous)
+            if metadata_errors:
+                for message in metadata_errors:
+                    print(f'WARNING: {day} sharing metadata: {message}', file=sys.stderr)
+                repaired = repair(dated_page, issue, previous)
+                remaining, _ = check(repaired, issue, previous)
+                pages = dict(pages)
+                pages[dated_route] = repaired
+                metadata_repaired = repaired != dated_page
+                metadata_errors = remaining
+        except Exception as exc:
+            # Preserve the existing delivery path if this secondary check fails.
+            metadata_errors = [f'Metadata check could not complete: {exc}']
+            print(f'WARNING: {day} {metadata_errors[0]}', file=sys.stderr)
     for route, page in pages.items():
         destination = root / route.lstrip('/')
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -101,6 +128,12 @@ def sync(root, metadata, pages, day):
                'source_links': [a['href'] for a in article.find_all('a', href=True)],
                'headlines': [h.get_text(' ', strip=True) for h in article.find_all('h3')],
                'publication_attempted': False}
+    if metadata_repaired or metadata_errors:
+        receipt['metadata_verified'] = not metadata_errors
+        if metadata_repaired:
+            receipt['metadata_repaired_in_mirror'] = True
+        if metadata_errors:
+            receipt['metadata_errors'] = metadata_errors
     path = root / 'data/editorial-handoff' / (day + '.json')
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n')
