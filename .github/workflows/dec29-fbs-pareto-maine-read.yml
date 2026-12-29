@@ -1,0 +1,37 @@
+name: Read December 29 FBS Maine fact card status
+on:
+  push:
+    branches: ['ops/2026-12-29-fbs-pareto-maine']
+    paths: ['.github/workflows/dec29-fbs-pareto-maine-read.yml']
+permissions:
+  contents: read
+concurrency:
+  group: woods-run-social-publisher
+  cancel-in-progress: false
+jobs:
+  read:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read existing fact card posts without publishing
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json, time
+          import buffer_queue as b
+          org, channels = b.get_channels()
+          targets = {'x': ('6843193ed6d25b49a145ff6e', '6b33bf8cee76f8b08ef902af'), 'instagram': ('6844cc71d6d25b49a1de682e', '6b33bf902a68e87cc659d9c2')}
+          for delay in (0, 20, 30, 40):
+              if delay:
+                  time.sleep(delay)
+              result = {}
+              for key, (cid, pid) in targets.items():
+                  posts = b.recent(org, cid, b.POST_FIELDS + ' sentAt error { message }')
+                  result[key] = [dict(id=p['id'], channelId=p.get('channelId'), status=p.get('status'), url=p.get('externalLink'), sent_at=p.get('sentAt'), assets=p.get('assets'), error=p.get('error')) for p in posts if p['id'] == pid or '607,699' in (p.get('text') or '') or any('FBS_Pareto_Maine_Somerset_2026-12-29' in (a.get('source') or '') for a in (p.get('assets') or []))]
+              if all(any(p['status'] in ('sent', 'error') for p in v) for v in result.values()):
+                  break
+          print('READ_RESULT ' + json.dumps(result))
+          PY
