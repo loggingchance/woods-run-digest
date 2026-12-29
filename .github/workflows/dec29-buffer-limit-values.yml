@@ -1,8 +1,8 @@
-name: Audit December 29 Buffer daily limits (read only)
+name: Audit December 29 Buffer limit values (read only)
 on:
   push:
     branches: ['ops/2026-12-29-buffer-youtube-audit']
-    paths: ['.github/workflows/dec29-buffer-limits-audit.yml']
+    paths: ['.github/workflows/dec29-buffer-limit-values.yml']
 permissions:
   contents: read
 concurrency:
@@ -77,7 +77,41 @@ jobs:
           if dn:
               ti = tinfo(dn)
               print('TYPE_%s ' % dn + json.dumps([(x['name'], x['type']) for x in (ti or {}).get('fields', [])]))
-          for f in (orgt or {}).get('fields', [])[:0]:
+          deep = 'kind name ofType { kind name ofType { kind name ofType { kind name } } }'
+          o2 = b.gql('query { __type(name: "Organization") { fields { name type { ' + deep + ' } } } }')['__type']['fields']
+          print('ORG_DEEP ' + json.dumps([f for f in o2 if f['name'] == 'entitlements']))
+          q2 = b.gql('query { __type(name: "Query") { fields { name type { ' + deep + ' } } } }')['__type']['fields']
+          print('DPL_DEEP ' + json.dumps([f for f in q2 if f['name'] == 'dailyPostingLimits']))
+          def leaf(t):
+              while t and not t.get('name'):
+                  t = t.get('ofType')
+              return (t or {}).get('name')
+          en = leaf([f for f in o2 if f['name'] == 'entitlements'][0]['type'])
+          if en:
+              ef = b.gql('query { __type(name: "%s") { kind enumValues { name } fields { name type { ' % en + deep + ' } } } }')['__type']
+              print('ENT_TYPE ' + json.dumps(ef))
+          dn2 = leaf([f for f in q2 if f['name'] == 'dailyPostingLimits'][0]['type'])
+          dfields = []
+          if dn2:
+              df = b.gql('query { __type(name: "%s") { kind fields { name type { ' % dn2 + deep + ' } } } }')['__type']
+              print('DPL_TYPE ' + json.dumps(df))
+              dfields = [x['name'] for x in (df.get('fields') or []) if leaf(x['type']) in ('String', 'Int', 'Boolean', 'Float', 'DateTime', 'ID') or x['type'].get('kind') == 'ENUM']
+          try:
+              lim = b.gql('query($o: OrganizationId!) { organizations { id limits { channels scheduledPosts members } } }', {'o': org})
+              print('ORGS ' + json.dumps(lim))
+          except Exception as exc:
+              print('ORGS_ERR ' + str(exc)[:300])
+          try:
+              lim = b.gql('query { account { organizations { id limits { channels scheduledPosts members } } } }')
+              print('ACCT_ORGS ' + json.dumps(lim))
+          except Exception as exc:
+              print('ACCT_ORGS_ERR ' + str(exc)[:300])
+          if dfields:
+              try:
+                  d = b.gql('query($in: DailyPostingLimitsInput!) { dailyPostingLimits(input: $in) { ' + ' '.join(dfields) + ' } }', {'in': {'channelIds': [cid]}})
+                  print('DPL ' + json.dumps(d))
+              except Exception as exc:
+                  print('DPL_ERR ' + str(exc)[:300])
               if f['name'] in ('entitlements', 'limits'):
                   tn = f['type'].get('name') or (f['type'].get('ofType') or {}).get('name')
                   if tn:
