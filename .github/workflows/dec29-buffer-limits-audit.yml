@@ -1,8 +1,8 @@
-name: Audit December 29 Buffer plan limits (read only)
+name: Audit December 29 Buffer daily limits (read only)
 on:
   push:
     branches: ['ops/2026-12-29-buffer-youtube-audit']
-    paths: ['.github/workflows/dec29-buffer-plan-audit.yml']
+    paths: ['.github/workflows/dec29-buffer-limits-audit.yml']
 permissions:
   contents: read
 concurrency:
@@ -55,7 +55,29 @@ jobs:
           print('ORG_FIELDS ' + json.dumps([(f['name'], f['type']) for f in (orgt or {}).get('fields', []) if f['name'] in ('entitlements', 'limits')]))
           qt = tinfo('Query')
           print('DPL_ARGS ' + json.dumps([f for f in (qt or {}).get('fields', []) if f['name'] == 'dailyPostingLimits']))
+          def unwrap(t):
+              while t and not t.get('name'):
+                  t = t.get('ofType')
+              return (t or {}).get('name')
           for f in (orgt or {}).get('fields', []):
+              if f['name'] == 'entitlements':
+                  tn = unwrap(f['type'])
+                  ti = tinfo(tn) if tn else None
+                  print('TYPE_%s ' % tn + json.dumps([(x['name'], x['type']) for x in (ti or {}).get('fields', [])]))
+                  for x in (ti or {}).get('fields', []):
+                      xn = unwrap(x['type'])
+                      if xn and xn[0].isupper() and xn not in ('String', 'Int', 'Boolean', 'Float', 'ID'):
+                          xi = tinfo(xn)
+                          print('TYPE_%s ' % xn + json.dumps([(y['name'], y['type']) for y in (xi or {}).get('fields', [])] if xi and xi.get('fields') else xi))
+          for tn in ('DailyPostingLimitsInput',):
+              ti = b.gql('query { __type(name: "%s") { name kind inputFields { name type { name kind ofType { name kind } } } } }' % tn).get('__type')
+              print('INPUT_%s ' % tn + json.dumps(ti))
+          dpl = [f for f in (qt or {}).get('fields', []) if f['name'] == 'dailyPostingLimits'][0]
+          dn = unwrap(dpl['type'])
+          if dn:
+              ti = tinfo(dn)
+              print('TYPE_%s ' % dn + json.dumps([(x['name'], x['type']) for x in (ti or {}).get('fields', [])]))
+          for f in (orgt or {}).get('fields', [])[:0]:
               if f['name'] in ('entitlements', 'limits'):
                   tn = f['type'].get('name') or (f['type'].get('ofType') or {}).get('name')
                   if tn:
