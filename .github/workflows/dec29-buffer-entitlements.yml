@@ -1,0 +1,41 @@
+name: Audit December 29 Buffer entitlements (read only)
+on:
+  push:
+    branches: ['ops/2026-12-29-buffer-youtube-audit']
+    paths: ['.github/workflows/dec29-buffer-entitlements.yml']
+permissions:
+  contents: read
+concurrency:
+  group: woods-run-social-publisher
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read Buffer entitlements and current YouTube state without posting
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json
+          from datetime import timedelta
+          import buffer_queue as b
+          print('NOW ' + b.iso(b.now()))
+          try:
+              print('ENTITLEMENTS ' + json.dumps(b.gql('query { account { organizations { id name entitlements limits { channels scheduledPosts members } } } }')))
+          except Exception as exc:
+              print('ENT_ERR ' + str(exc)[:300])
+          for d in ('2026-12-29T11:00:00Z', '2026-12-28T11:00:00Z'):
+              try:
+                  print('DPL ' + d + ' ' + json.dumps(b.gql('query($in: DailyPostingLimitsInput!) { dailyPostingLimits(input: $in) { channelId isAtLimit limit scheduled sent } }', {'in': {'channelIds': ['6ab14319ea19ca0bdea627e2'], 'date': d}})))
+              except Exception as exc:
+                  print('DPL_ERR ' + str(exc)[:300])
+          org, channels = b.get_channels()
+          posts = b.recent(org, '6ab14319ea19ca0bdea627e2', b.POST_FIELDS + ' sentAt error { message }')
+          for p in posts:
+              if (p.get('createdAt') or '') >= '2026-12-28':
+                  print('YT_NOW ' + json.dumps(dict(id=p['id'], status=p.get('status'), dueAt=p.get('dueAt'), sentAt=p.get('sentAt'), url=p.get('externalLink'), error=(p.get('error') or {}).get('message'))))
+          PY
