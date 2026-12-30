@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-30",
+  "checked_at": "2026-12-30T11:06:23.742440Z",
+  "channel_id": "6843193ed6d25b49a145ff6e",
+  "expected_text": "Can Grok Be Your Rock? Our New Year’s feature examines how an AI assistant can handle recurring office work in forest businesses while the owner keeps the decisions and approves outside actions.\n\nhttps://woodsrun.forestenterprise.org/2026/12/30/",
+  "issue_url": "https://woodsrun.forestenterprise.org/2026/12/30/",
+  "state": "public_verified",
+  "checked_posts": 503,
+  "matches": [
+    {
+      "id": "6b34d50bf4fbbd13cc3dca90",
+      "status": "sent",
+      "externalLink": "https://x.com/1487833905197637637/status/2138228624889168379",
+      "dueAt": "2026-12-30T11:00:00.000Z",
+      "text": "Can Grok Be Your Rock? Our New Year’s feature examines how an AI assistant can handle recurring office work in forest businesses while the owner keeps the decisions and approves outside actions.\n\nhttps://woodsrun.forestenterprise.org/2026/12/30/"
+    }
+  ],
+  "post_id": "6b34d50bf4fbbd13cc3dca90",
+  "provider_status": "sent",
+  "permalink": "https://x.com/1487833905197637637/status/2138228624889168379",
+  "public_probe": {
+    "http_status": 200,
+    "author_url": "https://x.com/ForestBizSchool",
+    "text_verified": true,
+    "author_verified": true,
+    "content_verified": true
+  }
+}
