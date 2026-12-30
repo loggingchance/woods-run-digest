@@ -35,6 +35,11 @@ def check_item(item):
             assert due.weekday() in (1,3), 'Not a Tuesday/Thursday slot'
     return due
 
+def fact_slot_conflicts(posts,due,found):
+    """Protect only fact-card slots from unrelated provider posts at the same time."""
+    matched_ids={p['id'] for p in found}
+    return [p['id'] for p in posts if p.get('id') not in matched_ids and p.get('status') in b.BLOCKING and p.get('dueAt') and b.parse_time(p['dueAt'])==due.astimezone(timezone.utc)]
+
 def checkpoint(path,record):
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(record,indent=2,ensure_ascii=False)+'\n')
@@ -64,6 +69,11 @@ def run():
         posts=b.recent(org,CHANNEL)
         found=[p for p in posts if p['id']==record.get('post_id') or p.get('text','').strip()==item['caption'].strip() or any(a.get('source')==RAW+item['asset'] for a in p.get('assets',[]))]
         assert len(found)<=1,'Multiple matching posts; refusing duplicates'
+        if item.get('campaign')=='facts' and due is not None:
+            occupied=fact_slot_conflicts(posts,due,found)
+            print('FACT_SLOT_CHECK '+json.dumps({'slot':item['slot'],'conflicting_ids':occupied}))
+            if request['action']=='publish':
+                assert not occupied,'Fact slot occupied by a different provider post'
         # Prevent any campaign receipt from using the same artwork for another slot.
         for other in (ROOT/'data/instagram-recruitment-receipts').glob('*.json'):
             if other!=path:

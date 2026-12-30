@@ -44,5 +44,14 @@ class Validation(unittest.TestCase):
     def test_unknown_campaign(self):
         i=self.item();i['campaign']='other'
         with self.assertRaises(AssertionError):c.check_item(i)
+    def test_fact_slot_conflict(self):
+        from datetime import datetime
+        c.b.BLOCKING={'scheduled','sent'}
+        c.b.parse_time=lambda value: datetime.fromisoformat(value.replace('Z','+00:00'))
+        due=c.check_item(self.fact_item())
+        ts=due.astimezone(c.timezone.utc).isoformat().replace('+00:00','Z')
+        posts=[{'id':'other','status':'scheduled','dueAt':ts},{'id':'own','status':'scheduled','dueAt':ts},{'id':'failed','status':'error','dueAt':ts}]
+        self.assertEqual(c.fact_slot_conflicts(posts,due,[posts[1]]),['other'])
+        self.assertEqual(c.fact_slot_conflicts(posts,due,posts[:2]),[])
 if __name__=='__main__':unittest.main()
 
