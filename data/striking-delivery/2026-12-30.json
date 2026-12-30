@@ -3,9 +3,9 @@
   "text": "University of Maine Extension advises balsam-fir wreath-brush growers to harvest tips from one-third of managed trees each year, giving trees a three-year cycle to recover before the next crop.",
   "due_at": "2026-12-30T17:00:00Z",
   "channel_id": "6843193ed6d25b49a145ff6e",
-  "state": "attempt_started",
+  "state": "accepted",
   "attempt_started_at": "2026-12-30T11:14:05.643809Z",
-  "post_id": null,
+  "post_id": "6b34e77f98eccc947ca93d16",
   "history_checked": 504,
   "source": "native-daily-striking",
   "email_attempted": false,
@@ -17,5 +17,10 @@
     {
       "text": "https://extension.umaine.edu/publications/7089e/"
     }
-  ]
+  ],
+  "provider_status": "scheduled",
+  "provider_due_at": "2026-12-30T17:00:00.000Z",
+  "external_url": null,
+  "accepted_at": "2026-12-30T11:14:07.606713Z",
+  "schedule_verified": true
 }
