@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-30",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1125,
+  "duration_seconds": 37.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "Can Grok Be Your Rock?",
+      "body": "A New Year's resolution worth keeping: make 2027 the year you work on your business, not just in it. Forest business owners are often accomplished technicians, but the management and entrepreneurial work that protects cash flow and finds the\u2026",
+      "region": "WOODS RUN",
+      "image": null
+    },
+    {
+      "headline": "Canadian wood-product revenue edges lower in the annual tally",
+      "body": "Canadian wood-product manufacturers earned C$39.16 billion from goods manufactured in 2025, down 0.7% from a revised C$39.46 billion in 2024, Statistics Canada reported December 22. Paper manufacturing revenue fell 2.0% to C$32.94 billion.",
+      "region": "CANADA \u2014 WOOD-PRODUCT MANUFACTURING / DECEMBER 22 DATA RELEASE",
+      "image": null
+    },
+    {
+      "headline": "The wreath crop begins with the branches left behind",
+      "body": "Christmas wreath brush can be managed as a recurring forest crop. University of Maine Cooperative Extension advises balsam-fir growers to leave at least two-thirds of the live limbs, harvest only part of a branch, and rotate tip gathering\u2026",
+      "region": "U.S. \u2014 MAINE / SEASONAL FORESTRY EXPLAINER",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "Bolt Planner",
+    "description": "Bolt Planner is a business-planning app for logging operations. The author\u2019s resource directory presents it as a tool for building and evaluating business plans using forestry-specific financial models.",
+    "url": "https://www.boltplanner.com/",
+    "kind": "app"
+  },
+  "publication_attempted": false
+}

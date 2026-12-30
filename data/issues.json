@@ -1,5 +1,168 @@
 [
   {
+    "date": "2026-12-30",
+    "summary": "Can Grok Be Your Rock? A New Year’s feature on recurring office work in forest businesses; Canadian wood-products manufacturing results; managing a continuing wreath-brush crop.",
+    "subject": "Can Grok Be Your Rock? — The Woods Run Digest",
+    "emailSubject": "Can Grok Be Your Rock? — The Woods Run Digest",
+    "socialText": "Can Grok Be Your Rock? Our New Year’s feature examines how an AI assistant can handle recurring office work in forest businesses while the owner keeps the decisions and approves outside actions.",
+    "cardTeaser": "CAN GROK BE\nYOUR ROCK?",
+    "cardSubhead": "Getting the paperwork under control in a forest-based business",
+    "strikingText": "University of Maine Extension advises balsam-fir wreath-brush growers to harvest tips from one-third of managed trees each year, giving trees a three-year cycle to recover before the next crop.",
+    "strikingReply": "https://extension.umaine.edu/publications/7089e/",
+    "marketObservations": {
+      "diesel": {
+        "status": "verified",
+        "latest": "US$4.708/gal",
+        "observed": "Week of December 28, 2026; released December 29",
+        "change": [
+          "−US$0.078/gal",
+          "-1.629753%"
+        ],
+        "comparison": "Versus December 21: US$4.786/gal",
+        "detail": "EIA U.S. on-highway diesel; taxes included; next release January 5, 2027",
+        "sources": [
+          {
+            "label": "EIA U.S. on-highway diesel; taxes included",
+            "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=EMD_EPD2D_PTE_NUS_DPG"
+          },
+          {
+            "label": "EIA December 29 release",
+            "url": "https://www.eia.gov/petroleum/gasdiesel/"
+          }
+        ]
+      },
+      "lumber_futures": {
+        "status": "last_verified",
+        "latest": "US$522.00/MBF",
+        "observed": "December 28, 2026 settlement; last verified",
+        "change": [
+          "−US$7.00/MBF",
+          "-1.323251%"
+        ],
+        "comparison": "Versus December 21, 2026: US$529.00/MBF, same January 2027 contract",
+        "detail": "January 2027 lumber futures (CME LBRF27); last reconciled settlement; December 29 update could not be reconciled",
+        "sources": [
+          {
+            "label": "CME January 2027 settlement table",
+            "url": "https://www.cmegroup.com/markets/agriculture/lumber-and-softs/lumber/settlements"
+          },
+          {
+            "label": "January 2027 dated history and December 21 comparison",
+            "url": "https://za.investing.com/commodities/lumber-historical-data"
+          },
+          {
+            "label": "January 2027 contract quotes",
+            "url": "https://www.investing.com/commodities/lumber-contracts"
+          },
+          {
+            "label": "Lumber dated history",
+            "url": "https://www.investing.com/commodities/lumber-historical-data"
+          }
+        ]
+      },
+      "madisons": {
+        "status": "verified",
+        "latest": "US$459.00/MBF",
+        "observed": "Week ending December 18, 2026",
+        "change": [
+          "+US$3.00/MBF",
+          "+0.657895%"
+        ],
+        "comparison": "Versus week ending December 11: US$456.00/MBF",
+        "detail": "Madison’s weekly lumber index; publisher’s next update January 8, 2027",
+        "sources": [
+          {
+            "label": "Madison’s December 18 index",
+            "url": "https://madisonsreport.com/madisons-lumber-prices-index-dec-18-2026-us459-mfbm/"
+          },
+          {
+            "label": "Madison’s publisher reports and holiday schedule",
+            "url": "https://madisonsreport.com/"
+          }
+        ]
+      },
+      "hardwood_ppi": {
+        "status": "verified",
+        "latest": "286.485",
+        "observed": "November 2026; released December 15",
+        "change": [
+          "+1.313 points",
+          "+0.460424%"
+        ],
+        "comparison": "Versus revised October 2026: 285.172",
+        "detail": "BLS WPU0812; 1982=100; not seasonally adjusted",
+        "sources": [
+          {
+            "label": "BLS hardwood lumber PPI via FRED",
+            "url": "https://fred.stlouisfed.org/data/WPU0812"
+          }
+        ]
+      },
+      "housing_starts": {
+        "status": "verified",
+        "latest": "786,000 units (SAAR)",
+        "observed": "November 2026; released December 17",
+        "change": [
+          "−55,000 units (SAAR)",
+          "−6.5%"
+        ],
+        "comparison": "Versus revised October 2026: 841,000",
+        "detail": "Census U.S. single-family starts; annualized estimate",
+        "sources": [
+          {
+            "label": "Census November residential construction release",
+            "url": "https://www.census.gov/construction/nrc/pdf/newresconst_202611.pdf"
+          }
+        ]
+      },
+      "cad_usd": {
+        "status": "verified",
+        "latest": "C$1.4394 per US$1",
+        "observed": "Daily average, December 29, 2026",
+        "change": [
+          "+C$0.0055 per US$1",
+          "+0.383569%"
+        ],
+        "comparison": "Versus December 24: C$1.4339 per US$1",
+        "detail": "Bank of Canada daily average; a higher reading means a weaker Canadian dollar",
+        "sources": [
+          {
+            "label": "Bank of Canada December 29 and December 24 daily averages",
+            "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2026-12-23&end_date=2026-12-30"
+          }
+        ]
+      }
+    },
+    "marketCaveats": [
+      "Single-family housing starts are seasonally adjusted annualized estimates, not a monthly count. The November decrease of 6.5% has a ±10.2% 90% confidence interval, so its direction is not statistically significant; October is revised.",
+      "Madison’s offices are closed for the holiday break; its next index update is scheduled for January 8, 2027.",
+      "The December 29 lumber update could not be reconciled across the provider’s pages at editorial check. The explicitly dated December 28 January 2027 settlement and same-contract December 21 comparison are shown as last verified."
+    ],
+    "podcastFeature": {
+      "show": "The Permanent Forest",
+      "title": "Ep 4: See the trees for the forest",
+      "summary": "Host Chris Hayes joins foresters Padraig O Tuama, Sean Hoskins and Manus Crowley to discuss selecting individual trees for removal or retention. The December 1 episode connects tree marking with timber quality, regeneration, harvesting routes and soil protection in Irish continuous-cover forestry. It is a field-practice conversation, rather than a prescription for every forest.",
+      "url": "https://podcasts.apple.com/us/podcast/ep-4-see-the-trees-for-the-forest/id6828356192?i=1000805014690",
+      "source_url": "https://podcasts.apple.com/us/podcast/ep-4-see-the-trees-for-the-forest/id6828356192?i=1000805014690",
+      "verified_on": "2026-12-30"
+    },
+    "podcastFeatureStatus": "verified",
+    "featuredResource": {
+      "date": "2026-12-30",
+      "source": "daily-sheet",
+      "item": {
+        "title": "Bolt Planner",
+        "kind": "app",
+        "description": "Bolt Planner is a business-planning app for logging operations. The author’s resource directory presents it as a tool for building and evaluating business plans using forestry-specific financial models.",
+        "source_url": "https://www.loggingchance.com/",
+        "url": "https://www.boltplanner.com/"
+      },
+      "cached": false
+    },
+    "displayDate": "December 30, 2026",
+    "url": "/2026/12/30/"
+  },
+  {
     "date": "2026-12-29",
     "summary": "Interior orders BLM’s district-office layer removed; Vermont forest-restoration signup closes December 31; Rockefeller Center’s Christmas tree is destined for donated lumber.",
     "socialText": "Interior has ordered BLM’s district-office layer removed. Existing authority continues during the transition; timber buyers should follow current sale notices until official instructions change.",
