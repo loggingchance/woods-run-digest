@@ -1,0 +1,105 @@
+name: Verify public Woods Run X morning publication
+on:
+  push:
+    branches: [main]
+    paths: ['data/x-public-verification-trigger.json']
+permissions:
+  contents: write
+concurrency:
+  group: woods-run-public-x-check
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify actual X publication and official public embed
+        run: |
+          python - <<'PY'
+          import json,sys,time,urllib.request,urllib.parse,urllib.error,re,html
+          from pathlib import Path
+          from datetime import datetime,timezone
+          from zoneinfo import ZoneInfo
+          sys.path.insert(0,'scripts')
+          import buffer_queue as b
+          trigger=json.loads(Path('data/x-public-verification-trigger.json').read_text())
+          date=trigger['date']
+          now=b.now()
+          assert date==now.astimezone(ZoneInfo('America/Denver')).date().isoformat(),'Stale trigger date'
+          assert now.astimezone(ZoneInfo('America/New_York')).hour>=6,'Do not check before release'
+          issue=b.load_issue(date)
+          expected=b.adapter.compose_x_post(issue,b.adapter.SITE_ROOT+issue['url'])
+          cid='6843193ed6d25b49a145ff6e'
+          target=b.adapter.SITE_ROOT+issue['url']
+          path=Path('data/x-public-verification')/(date+'.json')
+          record={'date':date,'checked_at':b.iso(now),'channel_id':cid,'expected_text':expected,'issue_url':target,'state':'unverified'}
+          def save():
+              record['checked_at']=b.iso(b.now())
+              path.parent.mkdir(parents=True,exist_ok=True)
+              path.write_text(json.dumps(record,indent=2,ensure_ascii=False)+'\n')
+          def normalize(s):
+              return ' '.join(html.unescape(re.sub(r'<[^>]*>',' ',s)).split()).casefold()
+          try:
+              org,c=b.get_channels()
+              assert len([i for i in c if i['id']==cid and i['service']=='twitter' and i['name']=='ForestBizSchool' and i.get('serviceId')=='1487833905197637637'])==1,'Wrong channel'
+              for _ in range(4):
+                  posts=b.recent(org,cid)
+                  record['checked_posts']=len(posts)
+                  receipt_path=Path('data/buffer-delivery')/('daily-'+date+'.json')
+                  receipt=json.loads(receipt_path.read_text()).get('channels',{}).get('x',{}) if receipt_path.exists() else {}
+                  expected_id=receipt.get('post_id')
+                  candidates=[p for p in posts if p.get('id')==expected_id or (p.get('text') or '').strip()==expected.strip()]
+                  record['matches']=[{k:p.get(k) for k in ('id','status','externalLink','dueAt','text')} for p in candidates]
+                  if len(candidates)!=1:
+                      record['state']='missing_provider_post' if not candidates else 'ambiguous_multiple_posts'
+                      save();break
+                  p=candidates[0]
+                  if p['channelId']!=cid or (p.get('text') or '').strip()!=expected.strip():
+                      record['state']='identity_mismatch';save();break
+                  record.update(post_id=p['id'],provider_status=p.get('status'),permalink=p.get('externalLink'))
+                  if p.get('status') in ('error','failed'):
+                      record['state']='provider_failed';save();break
+                  if p.get('status')=='sent' and p.get('externalLink'):
+                      try:
+                          permalink=p['externalLink']
+                          assert re.match(r'https://(?:www\.)?(?:x\.com|twitter\.com)/(?:ForestBizSchool|1487833905197637637)/status/\d+/?$',permalink,re.I),'Unexpected X URL'
+                          req=urllib.request.Request('https://publish.twitter.com/oembed?'+urllib.parse.urlencode({'url':permalink,'omit_script':'true'}),headers={'User-Agent':'WoodsRunVerification/2.0'})
+                          with urllib.request.urlopen(req,timeout=12) as response:
+                              d=json.load(response)
+                              rendered=normalize(d.get('html',''))
+                              author_url=d.get('author_url','').rstrip('/').casefold()
+                              # The platform shortens the article URL. The exact first paragraph identifies the issue; the provider has verified the exact full text and canonical URL.
+                              expected_prefix=normalize(expected.split('\n\n')[0])
+                              text_ok=expected_prefix in rendered
+                              author_ok=author_url in ('https://twitter.com/forestbizschool','https://x.com/forestbizschool') or '@forestbizschool' in rendered
+                              record['public_probe']={'http_status':response.status,'author_url':d.get('author_url',''),'text_verified':text_ok,'author_verified':author_ok,'content_verified':text_ok and author_ok}
+                              record['state']='public_verified' if text_ok and author_ok else 'public_content_mismatch'
+                      except Exception as e:
+                          record['public_probe']={'content_verified':False,'error':str(e)[:250],'http_status':getattr(e,'code',None)}
+                          record['state']='public_unverified'
+                      save()
+                      if record['state']=='public_verified':break
+                  else:
+                      record['state']='provider_pending';save()
+                  time.sleep(10)
+          except Exception as e:
+              record.update(state='check_failed',error=str(e)[:300]);save()
+          print(json.dumps(record,ensure_ascii=False),flush=True)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/x-public-verification/
+          if ! git diff --cached --quiet; then
+            git commit -m "Record independently verified Woods Run public X visibility"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
