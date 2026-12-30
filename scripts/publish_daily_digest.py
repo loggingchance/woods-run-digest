@@ -220,9 +220,12 @@ def deliver(date: str) -> dict:
     if mode != "live":
         if ledger["email"]["status"] == "pending":
             ledger["email"]["status"] = "dry-run"
-        for key in ("x","instagram","youtube"):
+        for key in ("x","instagram"):
             if ledger["social"][key]["status"] == "pending":
                 ledger["social"][key]["status"] = "dry-run"
+        if ledger["social"]["youtube"]["status"] == "pending":
+            ledger["social"]["youtube"]["status"] = "externally_handled"
+            ledger["social"]["youtube"]["handler"] = "metricool"
         save_ledger(ledger)
         print(f"DELIVERY_SKIPPED_DRY_RUN {date}")
         return ledger
@@ -238,13 +241,15 @@ def deliver(date: str) -> dict:
     ledger["email"]["status"] = "external"
     save_ledger(ledger)
 
-    # Buffer owns all three channels. The adapter checks for existing posts before
-    # submitting any missing channel, preventing duplicate normal publications.
-    # Do not let a stale X-only ledger prevent Instagram/YouTube recovery.
+    # Buffer owns daily X and Instagram. YouTube is handled by Metricool.
+    # The adapter checks for existing posts before submitting any missing
+    # Buffer channel, preventing duplicate normal publications.
     run_adapter("scripts/post_to_buffer.py")
-    for key in ("x", "instagram", "youtube"):
+    for key in ("x", "instagram"):
         if ledger["social"][key].get("status") == "pending":
             ledger["social"][key]["status"] = "submitted"
+    ledger["social"]["youtube"]["status"] = "externally_handled"
+    ledger["social"]["youtube"]["handler"] = "metricool"
     save_ledger(ledger)
 
     # Submission is deliberately not equivalent to verified completion.
@@ -263,7 +268,10 @@ def verify(date: str) -> dict:
         ledger["email"]["status"] = "external"
         social_out = run_adapter("scripts/post_to_buffer.py", verify_only=True)
         statuses = {}
-        for key, label in (("x", "X"), ("instagram", "Instagram"), ("youtube", "YouTube")):
+        ledger["social"]["youtube"]["status"] = "externally_handled"
+        ledger["social"]["youtube"]["handler"] = "metricool"
+        ledger["social"]["youtube"]["external_url"] = None
+        for key, label in (("x", "X"), ("instagram", "Instagram")):
             match = re.search(
                 rf"{label} already contains this issue(?: reel)? \((sent|scheduled|sending)\):\s*([A-Za-z0-9-]+)",
                 social_out,
@@ -292,6 +300,7 @@ def verify(date: str) -> dict:
             state == "sent" and ledger["social"][key].get("external_url")
             for key, state in statuses.items()
         ))
+        ledger["youtube_success"] = bool(ledger["social"]["youtube"].get("metricool_receipt"))
 
     save_ledger(ledger)
     if not ledger["complete"]:

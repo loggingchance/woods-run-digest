@@ -13,6 +13,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import post_to_buffer as adapter
+from delivery_policy import daily_buffer_channels, youtube_external_receipt
 
 ROOT = Path(__file__).resolve().parents[1]
 DENVER = ZoneInfo('America/Denver')
@@ -21,6 +22,7 @@ TARGETS = {
     'instagram': ('instagram', 'northeastforests', '6844cc71d6d25b49a1de682e'),
     'youtube': ('youtube', 'Logging Chance', '6ab14319ea19ca0bdea627e2'),
 }
+DAILY_BUFFER_CHANNELS = ['x', 'instagram']
 BLOCKING = {'sent', 'scheduled', 'sending', 'processing', 'buffer', 'pending'}
 POST_FIELDS = 'id text status createdAt dueAt channelId externalLink assets { source mimeType }'
 X_TRIAL_FIELDS = POST_FIELDS + ' metadata { ... on TwitterPostMetadata { thread { text assets { source mimeType } } } }'
@@ -298,8 +300,16 @@ def run(request, verify=False):
         raise ValueError('Unsupported action')
     run_id = request.get('test_run_id') if test else ('audit-' if action == 'audit' else 'daily-') + date
     if not run_id or not re.fullmatch(r'[a-zA-Z0-9_-]{1,80}', run_id): raise ValueError('Invalid delivery ID')
-    selected = request.get('channels', ['x', 'instagram', 'youtube'])
-    if not selected or any(k not in TARGETS for k in selected): raise ValueError('Invalid channels')
+    daily_channels = daily_buffer_channels()
+    if action == 'schedule_daily':
+        requested = list(request.get('channels') or daily_channels)
+        if any(k not in TARGETS for k in requested): raise ValueError('Invalid channels')
+        selected = [k for k in requested if k != 'youtube']
+        if any(k not in daily_channels for k in selected): raise ValueError('Invalid channels')
+        if not selected and 'youtube' not in requested: raise ValueError('Invalid channels')
+    else:
+        selected = request.get('channels', ['x', 'instagram', 'youtube'])
+        if not selected or any(k not in TARGETS for k in selected): raise ValueError('Invalid channels')
     if request.get('replace_mismatched_instagram_post_id') and (test or action != 'schedule_daily' or selected != ['instagram']):
         raise ValueError('Instagram identity recovery requires Instagram-only production schedule_daily')
     marker = '[WR TEST ' + run_id + ']' if test else None
@@ -309,9 +319,23 @@ def run(request, verify=False):
     record['checked_at'] = iso(now())
     record['requested_action'] = action
     record['requested_channels'] = selected
-    record['required_daily_channels'] = list(TARGETS)
+    record['required_daily_channels'] = list(daily_channels)
+    record['youtube_external'] = youtube_external_receipt()
     target_due = datetime.combine(datetime.fromisoformat(date).date(), datetime.min.time(), DENVER).replace(hour=4).astimezone(timezone.utc)
     record['daily_target_due_at'] = iso(target_due)
+    if action == 'schedule_daily' and not selected:
+        record['channels']['youtube'] = youtube_external_receipt()
+        record['all_scheduled'] = False
+        record['daily_idempotent'] = False
+        record['all_provider_sent'] = False
+        record['youtube_success'] = False
+        record['youtube_failed'] = False
+        record['email_verified'] = False
+        record['complete'] = False
+        save(path, record)
+        print('BUFFER_RECEIPT ' + json.dumps(record, ensure_ascii=False))
+        print('YOUTUBE_EXTERNAL: daily YouTube is handled by Metricool; Buffer created nothing')
+        return 0
     organization, channels = get_channels()
     record['channel_identity'] = channels
     # Explicit authorized recovery due time overrides a prior partial receipt.
@@ -358,6 +382,8 @@ def run(request, verify=False):
                 result.update({'status': 'absent', 'error': 'No matching delivery for this run ID'})
                 continue
             else:
+                if action == 'schedule_daily' and key == 'youtube':
+                    raise ValueError('Daily WRD YouTube is handled by Metricool; Buffer scheduling and retries are disabled')
                 if result.get('attempt_started_at'):
                     failed_at = request.get('recover_x_502_attempt_at')
                     eligible = (
@@ -391,6 +417,8 @@ def run(request, verify=False):
                 if key not in assets:
                     assets[key] = preflight(issue, [key])
                     record.setdefault('preflight_by_channel', {})[key] = assets[key]
+                if action == 'schedule_daily' and key == 'youtube':
+                    raise ValueError('Daily WRD YouTube is handled by Metricool; Buffer scheduling and retries are disabled')
                 payload = make_input(key, channel, issue, assets[key], due, marker, trial=trial)
                 if pending_recovery:
                     result['original_x_attempt_started_at'] = pending_recovery
@@ -439,20 +467,30 @@ def run(request, verify=False):
         except Exception as exc:
             result['error'] = str(exc)[:1200]
         save(path, record)
-    record['all_scheduled'] = all(record['channels'][k].get('schedule_verified') and not record['channels'][k].get('error') for k in selected)
-    record['daily_idempotent'] = not test and all(record['channels'][k].get('existing_delivery') and not record['channels'][k].get('error') for k in selected)
-    record['all_provider_sent'] = all(record['channels'][k].get('provider_sent') and not record['channels'][k].get('error') for k in selected)
-    record['all_public_verified'] = all(record['channels'][k].get('public_visibility') == 'verified' for k in selected)
-    record['all_daily_channels_provider_sent'] = all(record['channels'].get(k, {}).get('provider_sent') and not record['channels'].get(k, {}).get('error') for k in TARGETS)
+    if action == 'schedule_daily':
+        record['channels']['youtube'] = youtube_external_receipt()
+        coverage = selected or daily_channels
+    else:
+        coverage = selected
+    record['all_scheduled'] = bool(coverage) and all(record['channels'][k].get('schedule_verified') and not record['channels'][k].get('error') for k in coverage)
+    record['daily_idempotent'] = bool(coverage) and not test and all(record['channels'][k].get('existing_delivery') and not record['channels'][k].get('error') for k in coverage)
+    record['all_provider_sent'] = bool(coverage) and all(record['channels'][k].get('provider_sent') and not record['channels'][k].get('error') for k in coverage)
+    record['all_public_verified'] = bool(coverage) and all(record['channels'][k].get('public_visibility') == 'verified' for k in coverage)
+    record['all_daily_channels_provider_sent'] = all(record['channels'].get(k, {}).get('provider_sent') and not record['channels'].get(k, {}).get('error') for k in daily_channels)
     record['all_daily_channels_scheduled'] = all(
         (entry := record['channels'].get(k, {})).get('schedule_verified')
         and not entry.get('error') and entry.get('due_at')
-        and parse_time(entry['due_at']) == target_due for k in TARGETS)
+        and parse_time(entry['due_at']) == target_due for k in daily_channels)
+    youtube_receipt = record['channels'].get('youtube') or {}
+    record['youtube_success'] = bool(youtube_receipt.get('metricool_receipt') and youtube_receipt.get('provider_sent'))
+    record['youtube_failed'] = False
     record['email_verified'] = False
     record['complete'] = False
     save(path, record)
     print('BUFFER_RECEIPT ' + json.dumps(record, ensure_ascii=False))
     if action == 'audit': return 0
+    if action == 'schedule_daily' and not selected:
+        return 0
     return 0 if (record['all_provider_sent'] if verify else (record['all_scheduled'] or record['daily_idempotent'])) else 1
 
 if __name__ == '__main__':
