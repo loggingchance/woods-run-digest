@@ -606,7 +606,7 @@ def compile_payload(page: str, issue: dict) -> dict:
         issue['date'],
         require_unsubscribe=False,
     )
-    return {'date':issue['date'],'subject':'Woods Run Digest — '+issue['displayDate'],
+    return {'date':issue['date'],'subject':issue.get('emailSubject') or issue.get('subject') or ('Woods Run Digest — '+issue['displayDate']),
             'html':sub_html,
             'text':sub_text,
             'owner_test_html':owner_html,'owner_test_text':owner_text,
