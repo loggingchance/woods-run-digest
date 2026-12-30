@@ -94,6 +94,7 @@ def create_post(channel_id,service,text,asset_url,issue):
         assets=[{"video":{"url":asset_url,"metadata":{"thumbnailOffset":1500}}}]
         metadata={"instagram":{"type":"reel","shouldShareToFeed":True}}
     else:
+        fail("Daily WRD YouTube is handled by Metricool; Buffer scheduling and retries are disabled")
         assets=[{"video":{"url":asset_url}}]
         metadata={"youtube":{"title":youtube_title(issue),"categoryId":"27","privacy":"public","madeForKids":False,"notifySubscribers":True,"embeddable":True,"license":"youtube"}}
     inp={"text":text,"channelId":channel_id,"schedulingType":"automatic","mode":"shareNow","source":"woods-run-digest-next","assets":assets}
@@ -124,6 +125,9 @@ def publish(date_string):
     if not card.exists() or not reel.exists(): fail("Dated social assets are missing")
     org=organization(); rows=channels(org); out={}
     for service,name,key in TARGETS:
+        if key=="youtube":
+            out[key]={"status":"externally_handled","handler":"metricool","owner":"Mac Super","provider_sent":False}
+            continue
         ch=choose(rows,service,name)
         asset_name=card_name if service=="twitter" else reel_name
         existing=match_post(recent(org,ch["id"]),service,page_url,asset_name)

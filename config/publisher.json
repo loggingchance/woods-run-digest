@@ -6,5 +6,13 @@
   "production_site": "https://woodsrun.forestenterprise.org",
   "delivery_mode": "dry-run",
   "required_live_components": ["web", "email", "x", "instagram", "youtube"],
+  "buffer_daily_channels": ["x", "instagram"],
+  "external_daily_channels": {
+    "youtube": {
+      "handler": "metricool",
+      "owner": "Mac Super",
+      "status": "externally_handled"
+    }
+  },
   "observation_cycles_required": 2
 }

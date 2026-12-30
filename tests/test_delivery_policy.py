@@ -26,6 +26,7 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(q['action'],'schedule_daily')
         self.assertEqual(q['date'],'2026-10-09')
         self.assertEqual(q['due_at'],'2026-10-09T10:00:00Z')
+        self.assertEqual(q['channels'],['x','instagram'])
         self.assertNotIn('test_run_id',q)
     def test_winter_time(self): self.assertEqual(self.at('2026-11-02T03:30:00-07:00')['due_at'],'2026-11-02T11:00:00Z')
     def test_before_preparation_window(self): self.assertIsNone(self.at('2026-10-09T01:00:00-06:00'))

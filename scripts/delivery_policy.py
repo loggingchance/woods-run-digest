@@ -7,7 +7,47 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ZONE = ZoneInfo('America/Denver')
-CHANNELS = ['x', 'instagram', 'youtube']
+ROOT = Path(__file__).resolve().parents[1]
+DAILY_CHANNELS = ['x', 'instagram']
+TEST_CHANNELS = ['x', 'instagram', 'youtube']
+CHANNELS = DAILY_CHANNELS
+YOUTUBE_EXTERNAL = {
+    'handler': 'metricool',
+    'owner': 'Mac Super',
+    'status': 'externally_handled',
+}
+
+
+def load_publisher_config(root: Path | None = None) -> dict:
+    path = (root or ROOT) / 'config/publisher.json'
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def daily_buffer_channels(root: Path | None = None) -> list[str]:
+    config = load_publisher_config(root)
+    channels = list(config.get('buffer_daily_channels') or DAILY_CHANNELS)
+    if channels != DAILY_CHANNELS:
+        raise ValueError('Daily Buffer channels must be exactly X and Instagram')
+    youtube = (config.get('external_daily_channels') or {}).get('youtube') or {}
+    if youtube.get('handler') != 'metricool':
+        raise ValueError('Daily YouTube must be externally handled by Metricool')
+    return channels
+
+
+def youtube_external_receipt() -> dict:
+    return {
+        'handler': YOUTUBE_EXTERNAL['handler'],
+        'owner': YOUTUBE_EXTERNAL['owner'],
+        'status': YOUTUBE_EXTERNAL['status'],
+        'delivery_state': 'externally_handled',
+        'provider_sent': False,
+        'schedule_verified': False,
+        'existing_delivery': False,
+        'public_visibility': 'not_independently_verified',
+        'error': None,
+        'receipt_required_for_success': True,
+        'note': 'Daily YouTube is handled by Metricool. Buffer does not schedule or retry it. Success requires a Metricool receipt.',
+    }
 
 
 def stamp(dt: datetime) -> str:
@@ -39,7 +79,7 @@ def resolve(policy: dict, at: datetime) -> dict | None:
                 raise ValueError('Invalid test ID')
             candidates.append({'action': 'schedule_test', 'date': date,
                                'test_run_id': test_id, 'due_at': stamp(due),
-                               'channels': CHANNELS.copy(), 'verify_only': False})
+                               'channels': TEST_CHANNELS.copy(), 'verify_only': False})
     if len(candidates) > 1:
         raise ValueError('Overlapping authorized tests; refusing ambiguous delivery')
     if candidates:
@@ -50,7 +90,7 @@ def resolve(policy: dict, at: datetime) -> dict | None:
         start = datetime.combine(local.date(), time.fromisoformat(daily['queue_after']), ZONE)
         if start <= local < due - timedelta(seconds=60):
             return {'action': 'schedule_daily', 'date': date, 'due_at': stamp(due),
-                    'channels': CHANNELS.copy(), 'verify_only': False}
+                    'channels': daily_buffer_channels(), 'verify_only': False}
     return None
 
 

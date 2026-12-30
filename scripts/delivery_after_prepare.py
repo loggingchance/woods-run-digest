@@ -9,7 +9,7 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from delivery_policy import aware, load_policy, resolve, stamp
+from delivery_policy import aware, daily_buffer_channels, load_policy, resolve, stamp, youtube_external_receipt
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUEST = ROOT / '.delivery-request.json'
@@ -44,7 +44,20 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument('--verify-after-due', action='store_true')
     parser.add_argument('--legacy-request', action='store_true')
+    parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
+    if args.dry_run:
+        channels = daily_buffer_channels(ROOT)
+        request = resolve(load_policy(ROOT), datetime.now(timezone.utc))
+        print('DRY_RUN no-send: Buffer is not contacted; no posts are created, scheduled, or retried')
+        print('DAILY_BUFFER_CHANNELS ' + json.dumps(channels))
+        print('YOUTUBE_EXTERNAL ' + json.dumps(youtube_external_receipt()))
+        print('RESOLVED_REQUEST ' + json.dumps(request))
+        if channels != ['x', 'instagram']:
+            raise ValueError('Dry run computed an unexpected daily Buffer channel list')
+        if request and request.get('action') == 'schedule_daily' and request.get('channels') != ['x', 'instagram']:
+            raise ValueError('Dry run daily request is not limited to X and Instagram')
+        return 0
     import buffer_queue
     if args.verify_after_due:
         request = json.loads(REQUEST.read_text())
@@ -69,10 +82,15 @@ def main() -> int:
         local = datetime.now(__import__('zoneinfo').ZoneInfo('America/Denver'))
         receipt_path = ROOT / 'data/buffer-delivery' / ('daily-' + local.date().isoformat() + '.json')
         receipt = json.loads(receipt_path.read_text()) if receipt_path.exists() else {}
-        if all(receipt.get('channels', {}).get(k, {}).get('provider_sent') and not receipt['channels'][k].get('error') for k in ('x', 'instagram', 'youtube')):
-            print('EXISTING_DELIVERY: all three channels already sent; no posts created')
+        daily = daily_buffer_channels(ROOT)
+        if all(receipt.get('channels', {}).get(k, {}).get('provider_sent') and not receipt['channels'][k].get('error') for k in daily):
+            print('EXISTING_DELIVERY: X and Instagram already sent; YouTube is externally handled by Metricool; no posts created')
             return 0
-        raise ValueError('NO_DELIVERY_WINDOW: no posts created; all-three-channel daily delivery is not established')
+        raise ValueError('NO_DELIVERY_WINDOW: no posts created; X and Instagram daily delivery is not established')
+    if request.get('action') == 'schedule_daily':
+        requested = list(request.get('channels') or daily_buffer_channels(ROOT))
+        request['channels'] = [key for key in requested if key != 'youtube']
+        request['youtube'] = youtube_external_receipt()
     verify_only = bool(request.get('verify_only'))
     if not verify_only and request['action'] != 'audit':
         validate_source(ROOT, request)

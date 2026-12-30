@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Publish Woods Run to X, Instagram and YouTube through Buffer.
+"""Publish Woods Run to X and Instagram through Buffer.
 
-Buffer is the single social publishing recovery route. The generated dated
-card and vertical MP4 remain authoritative media assets.
+Daily YouTube is handled by Metricool. Buffer remains the X and Instagram
+publishing and recovery route. The generated dated card and vertical MP4
+remain authoritative media assets.
 """
 
 from __future__ import annotations
@@ -24,7 +25,7 @@ MAX_X_TEXT = 280
 TARGETS = (
     {"service": "twitter", "name": "ForestBizSchool", "label": "X", "required": True},
     {"service": "instagram", "name": "northeastforests", "label": "Instagram", "required": True},
-    {"service": "youtube", "name": "Logging Chance", "label": "YouTube", "required": True},
+    {"service": "youtube", "name": "Logging Chance", "label": "YouTube", "required": False},
 )
 
 
@@ -284,6 +285,8 @@ def publish(
       }
     }
     """
+    if service == "youtube":
+        fail("Daily WRD YouTube is handled by Metricool; Buffer scheduling and retries are disabled")
     if service == "instagram":
         assets = [{"video": {"url": asset_url, "metadata": {"thumbnailOffset": 1500}}}]
         metadata = {"instagram": {"type": "reel", "shouldShareToFeed": True}}
@@ -412,6 +415,10 @@ def main() -> None:
         if service not in selected:
             continue
         channel = selected[service]
+
+        if service == "youtube":
+            print("YouTube: externally handled by Metricool; Buffer daily scheduling and retries are disabled.")
+            continue
 
         if recent_post_exists(organization_id, channel["id"], service, page_url, card_url, reel_url):
             print(f"No {label} action needed; this dated issue is already present.")
