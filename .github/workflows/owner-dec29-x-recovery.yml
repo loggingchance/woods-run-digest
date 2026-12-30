@@ -1,0 +1,136 @@
+name: One-time owner authorized Dec 29 X issue recovery
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/owner-dec29-x-recovery.yml'
+permissions:
+  contents: write
+concurrency:
+  group: wrd-owner-dec29-x-recovery
+  cancel-in-progress: false
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconcile exact original X post and reserve single recovery
+        run: |
+          python - <<'PY'
+          import sys,json,urllib.request,urllib.parse
+          from datetime import datetime,timezone
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          import buffer_queue as b
+          date='2026-12-29'
+          cutoff=b.parse_time('2026-12-30T11:00:00Z')
+          assert b.now()<cutoff,'Owner requested before today release; cutoff passed'
+          path=Path('data/x-recovery/2026-12-29-owner.json')
+          assert not path.exists(),'Recovery already reserved; never repeat'
+          receipt=json.loads(Path('data/buffer-delivery/daily-2026-12-29.json').read_text())
+          old=receipt['channels']['x']; original='6b3383757cf40506c891f7f9'
+          target='https://woodsrun.forestenterprise.org/2026/12/29/'
+          text=old['provider_text']
+          assert old['post_id']==original and target in text and len(text)<=280
+          assert b.probe(target,['December 29, 2026'])['content_verified'],'Dated edition not verified'
+          org,chs=b.get_channels()
+          cs=[c for c in chs if c['id']=='6843193ed6d25b49a145ff6e' and c['name']=='ForestBizSchool' and c['service']=='twitter' and c.get('serviceId')=='1487833905197637637']
+          assert len(cs)==1 and not any(cs[0].get(k) for k in ('isDisconnected','isLocked','isQueuePaused')),'X connection unsafe'
+          posts=b.recent(org,cs[0]['id'])
+          matches=[p for p in posts if (p.get('text') or '').strip()==text.strip()]
+          assert len(matches)==1 and matches[0]['id']==original and matches[0].get('status')=='sent','Original receipt not uniquely reconciled; no duplicate'
+          prior=matches[0]['externalLink']
+          assert prior and prior.endswith('/2137866238567059856'),'Original permalink mismatch'
+          assert not any(target in (p.get('text') or '') and p['id']!=original and p.get('status') in ('pending','scheduled','processing','sending','sent','buffer') for p in posts),'Another same-edition active/sent X post exists'
+          # Public evidence takes priority if the original is genuinely visible. An absent/unverified result alone
+          # is not evidence of absence; Steve explicitly confirmed the original not posted and instructed one retry.
+          probe={'content_verified':False}
+          try:
+              req=urllib.request.Request('https://publish.twitter.com/oembed?'+urllib.parse.urlencode({'url':prior,'omit_script':'true'}),headers={'User-Agent':'WoodsRunVerification/2.0'})
+              with urllib.request.urlopen(req,timeout=8) as response:
+                  d=json.load(response)
+                  probe={'http_status':response.status,'content_verified':'Interior has ordered' in d.get('html','') and ('ForestBizSchool' in d.get('author_url','') or 'ForestBizSchool' in d.get('html',''))}
+          except Exception as e:
+              probe={'content_verified':False,'error':str(e)[:200]}
+          record={'date':date,'owner_approval':'Sentinel_f5f995af6a04819190ab9b1ebe9a69ef','original_post_id':original,'original_url':prior,'original_provider_status':'sent','original_public_probe':probe,'channel_id':cs[0]['id'],'text':text,'checked_posts':len(posts),'state':'original_public_verified' if probe['content_verified'] else 'attempt_reserved','reserved_at':b.iso(b.now()),'post_id':None}
+          path.parent.mkdir(parents=True,exist_ok=True)
+          path.write_text(json.dumps(record,indent=2)+'\n')
+          print(json.dumps(record))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/x-recovery/2026-12-29-owner.json
+          git commit -m "Reserve one owner-authorized December 29 X recovery"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Publish once immediately, then verify the exact returned post
+        run: |
+          python - <<'PY'
+          import sys,json,time,urllib.request,urllib.parse
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          import buffer_queue as b
+          path=Path('data/x-recovery/2026-12-29-owner.json')
+          r=json.loads(path.read_text())
+          if r['state']=='original_public_verified':
+              print('Original publicly verified; no duplicate created');sys.exit(0)
+          assert r['state']=='attempt_reserved' and r['post_id'] is None
+          assert b.now()<b.parse_time('2026-12-30T11:00:00Z'),'Cutoff passed'
+          org,chs=b.get_channels()
+          assert any(c['id']==r['channel_id'] and c['name']=='ForestBizSchool' and not any(c.get(k) for k in ('isDisconnected','isLocked','isQueuePaused')) for c in chs),'X channel mismatch'
+          posts=b.recent(org,r['channel_id'])
+          assert all(p['id']==r['original_post_id'] for p in posts if (p.get('text') or '').strip()==r['text'].strip()),'New exact match found, do not repeat'
+          payload={'channelId':r['channel_id'],'text':r['text'],'assets':[],'mode':'shareNow','schedulingType':'automatic','source':'owner-wrd-dec29-x-recovery','saveToDraft':False,'needsApproval':False}
+          query='mutation Publish($input:CreatePostInput!){createPost(input:$input){... on PostActionSuccess{post{'+b.POST_FIELDS+'}} ... on MutationError{message}}}'
+          resp=b.gql(query,{'input':payload})['createPost']
+          if resp.get('message'):
+              r.update(state='provider_rejected',error=resp['message'])
+              path.write_text(json.dumps(r,indent=2)+'\n')
+              raise RuntimeError(resp['message'])
+          post=resp.get('post')
+          assert post and post.get('id'),'Uncertain acceptance, no retry'
+          r.update(state='accepted',post_id=post['id'],provider_status=post.get('status'),external_url=post.get('externalLink'),accepted_at=b.iso(b.now()))
+          path.write_text(json.dumps(r,indent=2)+'\n')
+          print('ACCEPTED '+json.dumps(r),flush=True)
+          for _ in range(12):
+              ps=[p for p in b.recent(org,r['channel_id']) if p['id']==r['post_id']]
+              if len(ps)==1:
+                  p=ps[0]; r.update(provider_status=p.get('status'),external_url=p.get('externalLink'),checked_at=b.iso(b.now()))
+                  if p.get('status')=='sent' and p.get('externalLink'):
+                      r.update(state='provider_sent')
+                      try:
+                          req=urllib.request.Request('https://publish.twitter.com/oembed?'+urllib.parse.urlencode({'url':r['external_url'],'omit_script':'true'}),headers={'User-Agent':'WoodsRunVerification/2.0'})
+                          with urllib.request.urlopen(req,timeout=8) as response:
+                              d=json.load(response); r['public_probe']={'http_status':response.status,'content_verified':'Interior has ordered' in d.get('html','') and ('ForestBizSchool' in d.get('author_url','') or 'ForestBizSchool' in d.get('html',''))}
+                              if r['public_probe']['content_verified']: r['state']='public_verified'
+                      except Exception as e: r['public_probe']={'content_verified':False,'error':str(e)[:200]}
+                      break
+                  if p.get('status') in ('error','failed'):
+                      r.update(state='provider_failed');break
+              time.sleep(8)
+          path.write_text(json.dumps(r,indent=2)+'\n')
+          print('RESULT '+json.dumps(r),flush=True)
+          assert r['state'] in ('provider_sent','public_verified'),'Publication not confirmed'
+          PY
+      - name: Persist result; no automatic retry
+        if: always()
+        run: |
+          if [ -f data/x-recovery/2026-12-29-owner.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/x-recovery/2026-12-29-owner.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Record owner-authorized December 29 X recovery result"
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
