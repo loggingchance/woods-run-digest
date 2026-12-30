@@ -15,5 +15,21 @@
     "posts_checked": 412
   },
   "checked_at": "2026-12-30T03:06:10.760817+00:00",
-  "attempt_started_at": "2026-12-30T03:06:11.124365+00:00"
+  "attempt_started_at": "2026-12-30T03:06:11.124365+00:00",
+  "post_id": "6b34752557756705bf90a0f7",
+  "provider_post": {
+    "id": "6b34752557756705bf90a0f7",
+    "text": "The Woods Run Digest. Since 2007, lumber from Rockefeller Center Christmas trees has helped build Habitat for Humanity homes.\n\nFrom our December 29, 2026 issue; source: Habitat for Humanity. The 2026 tree is destined for donated lumber after its display.\n\nWoods Run Digest subscribers already knew that.\n\nSubscribe free • Link in bio.\n\n#Forestry #WoodProducts #WoodsRunDigest",
+    "status": "scheduled",
+    "createdAt": "2026-12-30T03:06:13.478Z",
+    "dueAt": "2026-12-30T15:00:00.000Z",
+    "channelId": "6844cc71d6d25b49a1de682e",
+    "externalLink": null,
+    "assets": [
+      {
+        "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/instagram-recruitment/2026-12-30-rockefeller-lumber.jpg",
+        "mimeType": "image/jpeg"
+      }
+    ]
+  }
 }
