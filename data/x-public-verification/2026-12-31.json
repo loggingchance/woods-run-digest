@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-31",
+  "checked_at": "2026-12-31T11:11:30.812773Z",
+  "channel_id": "6843193ed6d25b49a145ff6e",
+  "expected_text": "Europe’s deforestation rules now apply to covered timber operators. A new Resources for the Future report examines what harvest-site tracing could mean for U.S. wood suppliers and mixed sawmill residues.\n\nhttps://woodsrun.forestenterprise.org/2026/12/31/",
+  "issue_url": "https://woodsrun.forestenterprise.org/2026/12/31/",
+  "state": "public_verified",
+  "checked_posts": 506,
+  "matches": [
+    {
+      "id": "6b3626d9897ea29066fdedd7",
+      "status": "sent",
+      "externalLink": "https://x.com/1487833905197637637/status/2138591035357876493",
+      "dueAt": "2026-12-31T11:00:00.000Z",
+      "text": "Europe’s deforestation rules now apply to covered timber operators. A new Resources for the Future report examines what harvest-site tracing could mean for U.S. wood suppliers and mixed sawmill residues.\n\nhttps://woodsrun.forestenterprise.org/2026/12/31/"
+    }
+  ],
+  "post_id": "6b3626d9897ea29066fdedd7",
+  "provider_status": "sent",
+  "permalink": "https://x.com/1487833905197637637/status/2138591035357876493",
+  "public_probe": {
+    "http_status": 200,
+    "author_url": "https://x.com/ForestBizSchool",
+    "text_verified": true,
+    "author_verified": true,
+    "content_verified": true
+  }
+}
