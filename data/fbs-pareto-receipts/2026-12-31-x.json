@@ -16,5 +16,21 @@
     }
   },
   "channel": "x",
-  "attempt_started_at": "2026-12-31T17:58:25.638819+00:00"
+  "attempt_started_at": "2026-12-31T17:58:25.638819+00:00",
+  "post_id": "6b3697c52d966fc1e351eae1",
+  "provider_post": {
+    "id": "6b3697c52d966fc1e351eae1",
+    "text": "In Oregon, just 30 of 380 Christmas tree operations grew 100 acres or more each in 2023. Together they represented 7.9% of operations but 85.9% of sales value. The 80/20 principle is about concentration, not a fixed ratio. https://www.nass.usda.gov/Statistics_by_State/Oregon/Publications/Horticulture/xmas2023.pdf#page=2",
+    "status": "sent",
+    "createdAt": "2026-12-31T17:58:29.668Z",
+    "dueAt": "2026-12-31T17:58:29.840Z",
+    "channelId": "6843193ed6d25b49a145ff6e",
+    "externalLink": "https://twitter.com/ForestBizSchool/status/2138696312182784198",
+    "assets": [
+      {
+        "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/fbs-pareto/2026-12-31.jpg",
+        "mimeType": "image/jpeg"
+      }
+    ]
+  }
 }
