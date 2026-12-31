@@ -1,5 +1,156 @@
 [
   {
+    "date": "2026-12-31",
+    "summary": "Europe’s wood rules reach the harvest plot; sapsucker wounds can leave lumber defects; a living Christmas tree needs a short indoor holiday; Bruce Cockburn is the weekly song pick.",
+    "socialText": "Europe’s deforestation rules now apply to covered timber operators. A new Resources for the Future report examines what harvest-site tracing could mean for U.S. wood suppliers and mixed sawmill residues.",
+    "cardTeaser": "EUROPE’S WOOD RULES\nREACH THE HARVEST PLOT",
+    "cardSubhead": "New research examines the tracing burden for U.S. suppliers",
+    "strikingText": "A rooted Christmas tree needs a short indoor holiday. Penn State Extension recommends four to five days inside for balled-and-burlapped trees, no more than a week, to help keep them dormant.",
+    "strikingReply": "https://extension.psu.edu/caring-for-a-living-christmas-tree",
+    "marketObservations": {
+      "diesel": {
+        "status": "verified",
+        "latest": "US$4.708/gal",
+        "observed": "Week of December 28, 2026; released December 29",
+        "change": [
+          "−US$0.078/gal",
+          "-1.629753%"
+        ],
+        "comparison": "Versus December 21: US$4.786/gal",
+        "detail": "EIA U.S. on-highway diesel; taxes included; next release January 5, 2027",
+        "sources": [
+          {
+            "label": "EIA U.S. on-highway diesel; taxes included",
+            "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=EMD_EPD2D_PTE_NUS_DPG"
+          },
+          {
+            "label": "EIA December 29 release",
+            "url": "https://www.eia.gov/petroleum/gasdiesel/"
+          }
+        ]
+      },
+      "lumber_futures": {
+        "status": "verified",
+        "latest": "US$543.00/MBF",
+        "observed": "December 30, 2026 settlement",
+        "change": [
+          "+US$15.50/MBF",
+          "+2.938389%"
+        ],
+        "comparison": "Versus December 23, 2026: US$527.50/MBF, same January 2027 contract",
+        "detail": "January 2027 lumber futures (CME LBRF27); latest completed settlement",
+        "sources": [
+          {
+            "label": "December 30 and December 23 dated settlements",
+            "url": "https://www.investing.com/commodities/lumber-historical-data"
+          },
+          {
+            "label": "January 2027 named-contract confirmation",
+            "url": "https://www.investing.com/commodities/lumber-contracts"
+          },
+          {
+            "label": "January 2027 prior-week dated history",
+            "url": "https://za.investing.com/commodities/lumber-historical-data"
+          },
+          {
+            "label": "CME January 2027 contract identity and expiration",
+            "url": "https://www.cmegroup.com/markets/agriculture/lumber-and-softs/lumber/calendar"
+          }
+        ]
+      },
+      "madisons": {
+        "status": "verified",
+        "latest": "US$459.00/MBF",
+        "observed": "Week ending December 18, 2026",
+        "change": [
+          "+US$3.00/MBF",
+          "+0.657895%"
+        ],
+        "comparison": "Versus week ending December 11: US$456.00/MBF",
+        "detail": "Madison’s weekly lumber index; publisher’s next update January 8, 2027",
+        "sources": [
+          {
+            "label": "Madison’s December 18 index",
+            "url": "https://madisonsreport.com/madisons-lumber-prices-index-dec-18-2026-us459-mfbm/"
+          },
+          {
+            "label": "Madison’s publisher reports and holiday schedule",
+            "url": "https://madisonsreport.com/"
+          }
+        ]
+      },
+      "hardwood_ppi": {
+        "status": "verified",
+        "latest": "286.485",
+        "observed": "November 2026; released December 15",
+        "change": [
+          "+1.313 points",
+          "+0.460424%"
+        ],
+        "comparison": "Versus revised October 2026: 285.172",
+        "detail": "BLS WPU0812; 1982=100; not seasonally adjusted",
+        "sources": [
+          {
+            "label": "BLS hardwood lumber PPI via FRED",
+            "url": "https://fred.stlouisfed.org/data/WPU0812"
+          }
+        ]
+      },
+      "housing_starts": {
+        "status": "verified",
+        "latest": "786,000 units (SAAR)",
+        "observed": "November 2026; released December 17",
+        "change": [
+          "−55,000 units (SAAR)",
+          "−6.5%"
+        ],
+        "comparison": "Versus revised October 2026: 841,000",
+        "detail": "Census U.S. single-family starts; annualized estimate",
+        "sources": [
+          {
+            "label": "Census November residential construction release",
+            "url": "https://www.census.gov/construction/nrc/pdf/newresconst_202611.pdf"
+          }
+        ]
+      },
+      "cad_usd": {
+        "status": "verified",
+        "latest": "C$1.4426 per US$1",
+        "observed": "Daily average, December 30, 2026",
+        "change": [
+          "+C$0.0032 per US$1",
+          "+0.222315%"
+        ],
+        "comparison": "Versus December 29: C$1.4394 per US$1",
+        "detail": "Bank of Canada daily average; a higher reading means a weaker Canadian dollar",
+        "sources": [
+          {
+            "label": "Bank of Canada December 30 and December 29 daily averages",
+            "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2026-12-24&end_date=2026-12-31"
+          }
+        ]
+      }
+    },
+    "marketCaveats": [
+      "Single-family housing starts are seasonally adjusted annualized estimates, not a monthly count. The November decrease of 6.5% has a ±10.2% 90% confidence interval, so its direction is not statistically significant; October is revised.",
+      "Madison’s offices are closed for the holiday break; its next index update is scheduled for January 8, 2027."
+    ],
+    "featuredResource": {
+      "date": "2026-12-31",
+      "source": "daily-sheet",
+      "item": {
+        "title": "Logging Chance",
+        "kind": "website",
+        "description": "Logging Chance is a website collecting forestry books, apps, technical publications and training resources from Steven Bick. It gives loggers, foresters and forest-products businesses a central place to find tools and reading on operations, measurement, markets and business management.",
+        "source_url": "https://www.loggingchance.com/",
+        "url": "https://www.loggingchance.com/"
+      },
+      "cached": false
+    },
+    "displayDate": "December 31, 2026",
+    "url": "/2026/12/31/"
+  },
+  {
     "date": "2026-12-30",
     "summary": "Can Grok Be Your Rock? A New Year’s feature on recurring office work in forest businesses; Canadian wood-products manufacturing results; managing a continuing wreath-brush crop.",
     "subject": "Can Grok Be Your Rock? — The Woods Run Digest",

@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-31",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1125,
+  "duration_seconds": 37.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "Europe\u2019s new wood rules reach back to the harvest plot",
+      "body": "EU deforestation rules began applying December 30 to large and medium-sized operators, and to micro and small timber operators already covered by the EU Timber Regulation. Other micro and small operators have until June 30, 2027. The\u2026",
+      "region": "U.S. / EUROPE \u2014 WOOD EXPORTS / NEW RULES AND DECEMBER 23 RESEARCH",
+      "image": null
+    },
+    {
+      "headline": "Rows of sap holes can leave a mark in future lumber",
+      "body": "Evenly spaced rows of small holes around a tree can be the work of a yellow-bellied sapsucker, rather than a wood-boring insect. The bird opens the bark to feed on sap and attracted insects, Penn State Extension forester Scott Weikert\u2026",
+      "region": "U.S. \u2014 PENNSYLVANIA / UPDATED FORESTRY EXPLAINER",
+      "image": null
+    },
+    {
+      "headline": "A living Christmas tree needs a short indoor holiday",
+      "body": "A Christmas tree with roots has a different after-holiday job from a cut one: it must return to outdoor growing conditions. Penn State Extension advises keeping balled-and-burlapped trees dormant with only four to five days indoors ideally,\u2026",
+      "region": "U.S. \u2014 PENNSYLVANIA / SEASONAL TREE-CARE EXPLAINER",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "Logging Chance",
+    "description": "Logging Chance is a website collecting forestry books, apps, technical publications and training resources from Steven Bick. It gives loggers, foresters and forest-products businesses a central place to find tools and reading on operations, measurement, markets and business management.",
+    "url": "https://www.loggingchance.com/",
+    "kind": "website"
+  },
+  "publication_attempted": false
+}
