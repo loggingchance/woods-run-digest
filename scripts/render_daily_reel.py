@@ -148,23 +148,31 @@ WEEKDAY_COVERS = {
 }
 
 
+# Anchor to a Monday rather than ISO week-number parity: week 53 and the
+# first week of a new year must not repeat the same week's art.
+ALTERNATE_WEEK_START = Date(2026, 12, 28)
+
+
 def opener_art(issue_date):
-    """Return fixed weekday opener art; Monday and any failure use the established forester."""
+    """Alternate two complete weekday sets; keep the established forester as fallback."""
+    date = Date.fromisoformat(issue_date)
+    weekday = date.strftime('%A')
     fallback = BRAND / 'forester.webp'
-    if issue_date >= '2026-12-25':
-        return Image.open(fallback).convert('RGB')
-    weekday = Date.fromisoformat(issue_date).strftime('%A')
-    filename = WEEKDAY_COVERS.get(weekday)
-    if not filename:
-        return Image.open(fallback).convert('RGB')
-    try:
-        payload = (BRAND / 'weekday' / filename).read_text(encoding='ascii')
-        payload = ''.join(payload.split())
-        data = base64.b64decode(payload, validate=True)
-        with Image.open(io.BytesIO(data)) as art:
-            return art.convert('RGB')
-    except (OSError, ValueError, binascii.Error):
-        return Image.open(fallback).convert('RGB')
+    original = WEEKDAY_COVERS.get(weekday)
+    candidates = []
+    if date >= ALTERNATE_WEEK_START and ((date - ALTERNATE_WEEK_START).days // 7) % 2 == 0:
+        candidates.append(f'{weekday.lower()}-alternate.jpg.b64')
+    if original:
+        candidates.append(original)
+    for filename in candidates:
+        try:
+            payload = (BRAND / 'weekday' / filename).read_text(encoding='ascii')
+            data = base64.b64decode(''.join(payload.split()), validate=True)
+            with Image.open(io.BytesIO(data)) as art:
+                return art.convert('RGB')
+        except (OSError, ValueError, binascii.Error):
+            continue
+    return Image.open(fallback).convert('RGB')
 
 
 def illustration(story, source):

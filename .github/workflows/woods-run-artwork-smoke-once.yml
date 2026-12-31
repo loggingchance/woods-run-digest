@@ -1,11 +1,14 @@
 name: Woods Run artwork dry-run QA (no publishing)
 
-# One-time, change-triggered isolated QA. No provider credentials and no delivery timer.
+# Change-triggered isolated QA. No provider credentials and no delivery timer.
 on:
   push:
     branches: [main]
     paths:
       - '.github/workflows/woods-run-artwork-smoke-once.yml'
+      - 'scripts/render_daily_reel.py'
+      - 'tests/test_daily_reel.py'
+      - 'assets/video-brand/weekday/**'
 
 permissions:
   contents: read
@@ -52,4 +55,23 @@ jobs:
           assert 'Video: h264' in info and '1080x1920' in info, info
           assert 'Duration: 00:00:41.50' in info, info
           print('ARTWORK_DRY_RUN_PASS: full MP4 rendered; no email or social calls')
+          PY
+
+      - name: Verify new alternate artwork inside an actual rendered video
+        run: |
+          python scripts/render_daily_reel.py --source-root . --date 2026-12-30 --output /tmp/woodsrun-alternate-dry-run.mp4
+          ffmpeg -hide_banner -loglevel error -ss 1 -i /tmp/woodsrun-alternate-dry-run.mp4 -frames:v 1 /tmp/woodsrun-alternate-frame.png
+          python - <<'PY'
+          import sys
+          from PIL import Image, ImageOps, ImageChops, ImageStat
+          sys.path.insert(0, 'scripts')
+          import render_daily_reel as reel
+          actual=Image.open('/tmp/woodsrun-alternate-frame.png').convert('RGB').crop((250,590,930,1600))
+          expected=ImageOps.fit(reel.opener_art('2026-12-30'), (680,1010))
+          forester=ImageOps.fit(Image.open(reel.BRAND/'forester.webp').convert('RGB'), (680,1010))
+          def distance(a,b):
+              return sum(ImageStat.Stat(ImageChops.difference(a,b)).mean)/3
+          assert distance(actual,expected) < 8, distance(actual,expected)
+          assert distance(actual,forester) > 15, distance(actual,forester)
+          print('ALTERNATE_OPENER_MP4_PASS; no provider calls')
           PY

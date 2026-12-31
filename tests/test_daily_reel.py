@@ -3,6 +3,8 @@ import tempfile
 import unittest
 import base64
 import io
+import hashlib
+from datetime import date, timedelta
 from pathlib import Path
 from PIL import Image
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
@@ -92,3 +94,38 @@ class ReelTests(unittest.TestCase):
         finally:
             reel.BRAND = original
 
+
+    def test_fourteen_real_distinct_openers_across_year_boundary(self):
+        anchor = date(2026, 12, 28)
+        def signature(day):
+            art = reel.opener_art(day.isoformat())
+            return hashlib.sha256(art.tobytes()).digest()
+        signatures = [signature(anchor + timedelta(days=i)) for i in range(28)]
+        self.assertEqual(len(set(signatures[:14])), 14)
+        self.assertEqual(signatures[:14], signatures[14:])
+        for i in range(7):
+            day = anchor + timedelta(days=i)
+            alt = reel.BRAND / 'weekday' / f'{day.strftime("%A").lower()}-alternate.jpg.b64'
+            with Image.open(io.BytesIO(base64.b64decode(alt.read_text()))) as image:
+                self.assertEqual(signatures[i], hashlib.sha256(image.convert('RGB').tobytes()).digest())
+        with Image.open(reel.BRAND / 'forester.webp') as image:
+            self.assertEqual(signatures[7], hashlib.sha256(image.convert('RGB').tobytes()).digest())
+        # The old cutoff must not silently return the forester for Dec 25–27.
+        self.assertEqual(len({signature(date(2026,12,25)+timedelta(days=i)) for i in range(3)}),3)
+
+    def test_invalid_alternate_uses_same_weekday_original(self):
+        original = reel.BRAND
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                brand = Path(td)
+                (brand / 'weekday').mkdir()
+                Image.new('RGB',(12,12),(20,40,60)).save(brand/'forester.webp','WEBP')
+                buf = io.BytesIO()
+                Image.new('RGB',(12,12),(180,120,60)).save(buf,'JPEG')
+                (brand/'weekday'/'thursday.jpg.b64').write_text(base64.b64encode(buf.getvalue()).decode('ascii'))
+                (brand/'weekday'/'thursday-alternate.jpg.b64').write_text('not an image!')
+                reel.BRAND = brand
+                self.assertEqual(reel.opener_art('2026-12-31').tobytes(),reel.opener_art('2027-01-07').tobytes())
+                self.assertEqual(reel.opener_art('2026-12-28').tobytes(),reel.opener_art('2027-01-04').tobytes())
+        finally:
+            reel.BRAND = original
