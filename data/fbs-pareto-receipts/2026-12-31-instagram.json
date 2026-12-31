@@ -1,0 +1,20 @@
+{
+  "request": {
+    "date": "2026-12-31",
+    "asset": "assets/fbs-pareto/2026-12-31.jpg",
+    "sha256": "587dfa4293864cef8ca7bb6e248330fee53e2780d241a2166ce3e48b73c1cdc7",
+    "source_url": "https://www.nass.usda.gov/Statistics_by_State/Oregon/Publications/Horticulture/xmas2023.pdf#page=2",
+    "match_terms": [
+      "Oregon",
+      "Christmas tree",
+      "85.9%",
+      "7.9%"
+    ],
+    "captions": {
+      "x": "In Oregon, just 30 of 380 Christmas tree operations grew 100 acres or more each in 2023. Together they represented 7.9% of operations but 85.9% of sales value. The 80/20 principle is about concentration, not a fixed ratio. https://www.nass.usda.gov/Statistics_by_State/Oregon/Publications/Horticulture/xmas2023.pdf#page=2",
+      "instagram": "The 80/20 principle in forestry. In 2023 Oregon had 380 Christmas tree operations. Only 30 grew 100 or more acres of Christmas trees each, yet these operations accounted for $101.036 million of the state's $117.641 million in Christmas tree sales (85.9%). That's just 7.9% of operations. Source: USDA National Agricultural Statistics Service, Oregon Christmas Tree Growers Report, size-of-operation table, page 2. https://www.nass.usda.gov/Statistics_by_State/Oregon/Publications/Horticulture/xmas2023.pdf#page=2"
+    }
+  },
+  "channel": "instagram",
+  "attempt_started_at": "2026-12-31T17:58:34.921141+00:00"
+}
