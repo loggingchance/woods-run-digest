@@ -8,7 +8,9 @@ supplied by the publication owner.
 These assets are used only by render_daily_reel.py. The forester appears only
 on the opening. The fourteen-image opener rotation alternates the seven existing
 weekday illustrations with six new original forestry illustrations and the owner's
-existing Gert forester illustration (`weekday/*-alternate.jpg.b64`). The alternate set starts Monday, Dec 28, 2026;
+existing Gert forester illustration, cropped from the October 30 Instagram launch
+card `assets/instagram-recruitment/card01-v2.jpg` to omit promotional text
+(`weekday/*-alternate.jpg.b64`). The alternate set starts Monday, Dec 28, 2026;
 the original set returns the following Monday. Date-based week parity keeps the
 cycle deterministic through year boundaries. Missing or corrupt alternate art
 falls back to the original weekday image, then the established forester. Story art comes from each article's supplied image when present;
