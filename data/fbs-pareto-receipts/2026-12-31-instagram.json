@@ -16,5 +16,21 @@
     }
   },
   "channel": "instagram",
-  "attempt_started_at": "2026-12-31T17:58:34.921141+00:00"
+  "attempt_started_at": "2026-12-31T17:58:34.921141+00:00",
+  "post_id": "6b3697cd1ce30ac4b79aaa1a",
+  "provider_post": {
+    "id": "6b3697cd1ce30ac4b79aaa1a",
+    "text": "The 80/20 principle in forestry. In 2023 Oregon had 380 Christmas tree operations. Only 30 grew 100 or more acres of Christmas trees each, yet these operations accounted for $101.036 million of the state's $117.641 million in Christmas tree sales (85.9%). That's just 7.9% of operations. Source: USDA National Agricultural Statistics Service, Oregon Christmas Tree Growers Report, size-of-operation table, page 2. https://www.nass.usda.gov/Statistics_by_State/Oregon/Publications/Horticulture/xmas2023.pdf#page=2",
+    "status": "sent",
+    "createdAt": "2026-12-31T17:58:37.654Z",
+    "dueAt": "2026-12-31T17:58:37.688Z",
+    "channelId": "6844cc71d6d25b49a1de682e",
+    "externalLink": "https://www.instagram.com/p/Dhn0XPcmzc-/",
+    "assets": [
+      {
+        "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/fbs-pareto/2026-12-31.jpg",
+        "mimeType": "image/jpeg"
+      }
+    ]
+  }
 }
