@@ -3,9 +3,9 @@
   "text": "A rooted Christmas tree needs a short indoor holiday. Penn State Extension recommends four to five days inside for balled-and-burlapped trees, no more than a week, to help keep them dormant.",
   "due_at": "2026-12-31T17:00:00Z",
   "channel_id": "6843193ed6d25b49a145ff6e",
-  "state": "attempt_started",
+  "state": "accepted",
   "attempt_started_at": "2026-12-31T16:43:11.507446Z",
-  "post_id": null,
+  "post_id": "6b3686215871fb99d5f59da1",
   "history_checked": 506,
   "source": "native-daily-striking",
   "email_attempted": false,
@@ -17,5 +17,10 @@
     {
       "text": "https://extension.psu.edu/caring-for-a-living-christmas-tree"
     }
-  ]
+  ],
+  "provider_status": "scheduled",
+  "provider_due_at": "2026-12-31T17:00:00.000Z",
+  "external_url": null,
+  "accepted_at": "2026-12-31T16:43:13.431278Z",
+  "schedule_verified": true
 }
