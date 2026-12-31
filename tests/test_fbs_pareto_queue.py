@@ -8,7 +8,8 @@ class TestCard(unittest.TestCase):
         self.r=json.loads((ROOT/'data/fbs-pareto-trigger.json').read_text())
     def test_validation(self):
         p.validate(self.r,self.r['date'])
-        with self.assertRaises(AssertionError): p.validate(self.r,'2000-01-01')
+        publish=copy.deepcopy(self.r);publish['action']='publish'
+        with self.assertRaises(AssertionError): p.validate(publish,'2000-01-01')
         r=copy.deepcopy(self.r);r['asset']='assets/cards/bad.jpg'
         with self.assertRaises(AssertionError): p.validate(r,r['date'])
     def test_duplicate(self):
