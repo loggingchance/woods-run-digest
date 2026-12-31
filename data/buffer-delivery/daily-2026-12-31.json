@@ -5,41 +5,48 @@
     "x": {
       "duplicate_search": {
         "complete": true,
-        "posts_checked": 505
+        "posts_checked": 506
       },
       "attempt_started_at": "2026-12-31T09:56:41.549322Z",
       "newly_created": true,
       "post_id": "6b3626d9897ea29066fdedd7",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-31T11:00:00.000Z",
       "created_at": "2026-12-31T09:56:41.663Z",
-      "external_url": null,
+      "external_url": "https://x.com/1487833905197637637/status/2138591035357876493",
       "assets": [],
       "provider_text": "Europe’s deforestation rules now apply to covered timber operators. A new Resources for the Future report examines what harvest-site tracing could mean for U.S. wood suppliers and mixed sawmill residues.\n\nhttps://woodsrun.forestenterprise.org/2026/12/31/",
       "error": null,
       "schedule_verified": true,
-      "provider_sent": false,
-      "delivery_state": "scheduled",
+      "provider_sent": true,
+      "delivery_state": "sent",
       "existing_delivery": true,
-      "public_visibility": "not_independently_verified"
+      "public_visibility": "not_independently_verified",
+      "public_probe": {
+        "url": "https://x.com/1487833905197637637/status/2138591035357876493",
+        "final_url": "https://x.com/1487833905197637637/status/2138591035357876493",
+        "http_status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "content_verified": false
+      }
     },
     "instagram": {
       "schedule_verified": true,
-      "provider_sent": false,
+      "provider_sent": true,
       "existing_delivery": true,
-      "public_visibility": "not_independently_verified",
-      "delivery_state": "scheduled",
+      "public_visibility": "verified",
+      "delivery_state": "sent",
       "duplicate_search": {
         "complete": true,
-        "posts_checked": 414
+        "posts_checked": 415
       },
       "attempt_started_at": "2026-12-31T09:56:43.794478Z",
       "newly_created": true,
       "post_id": "6b3626dc897ea29066fdede8",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-31T11:00:00.000Z",
       "created_at": "2026-12-31T09:56:44.088Z",
-      "external_url": null,
+      "external_url": "https://www.instagram.com/reel/DhnEfq1oPu1/",
       "assets": [
         {
           "source": "https://raw.githubusercontent.com/loggingchance/woods-run-digest/main/assets/videos/2026-12-31.mp4",
@@ -47,7 +54,14 @@
         }
       ],
       "provider_text": "Woods Run Digest — December 31, 2026\n\nDaily North American forestry & forest-products intelligence from The Forest Business School.\n\nRead today’s edition: https://woodsrun.forestenterprise.org/2026/12/31/\n\nToday's Featured Resource\nLogging Chance\nhttps://www.loggingchance.com/",
-      "error": null
+      "error": null,
+      "public_probe": {
+        "url": "https://www.instagram.com/reel/DhnEfq1oPu1/",
+        "final_url": "https://www.instagram.com/reel/DhnEfq1oPu1/",
+        "http_status": 200,
+        "content_type": "text/html; charset=\"utf-8\"",
+        "content_verified": true
+      }
     },
     "youtube": {
       "handler": "metricool",
@@ -63,7 +77,7 @@
       "note": "Daily YouTube is handled by Metricool. Buffer does not schedule or retry it. Success requires a Metricool receipt."
     }
   },
-  "checked_at": "2026-12-31T09:56:38.782453Z",
+  "checked_at": "2026-12-31T11:04:00.003453Z",
   "requested_action": "schedule_daily",
   "requested_channels": [
     "x",
@@ -184,9 +198,9 @@
   },
   "all_scheduled": true,
   "daily_idempotent": true,
-  "all_provider_sent": false,
+  "all_provider_sent": true,
   "all_public_verified": false,
-  "all_daily_channels_provider_sent": false,
+  "all_daily_channels_provider_sent": true,
   "all_daily_channels_scheduled": true,
   "youtube_success": false,
   "youtube_failed": false,
