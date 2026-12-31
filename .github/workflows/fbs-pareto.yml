@@ -1,0 +1,33 @@
+name: FBS 80-20 fact cards native Buffer
+on:
+  push:
+    branches: [main]
+    paths: ['data/fbs-pareto-trigger.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fbs-pareto-card-native
+  cancel-in-progress: false
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate dedicated card publisher
+        run: python -m unittest discover -s tests -p test_fbs_pareto_queue.py -v
+      - name: Configure receipt author
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Dated card only, deduplicate and verify both channels
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python scripts/pareto_card_queue.py
