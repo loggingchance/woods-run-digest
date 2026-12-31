@@ -66,9 +66,11 @@ jobs:
           from PIL import Image, ImageOps, ImageChops, ImageStat
           sys.path.insert(0, 'scripts')
           import render_daily_reel as reel
-          actual=Image.open('/tmp/woodsrun-alternate-frame.png').convert('RGB').crop((250,590,930,1600))
-          expected=ImageOps.fit(reel.opener_art('2026-12-30'), (680,1010))
-          forester=ImageOps.fit(Image.open(reel.BRAND/'forester.webp').convert('RGB'), (680,1010))
+          # The opening footer intentionally overlays the lower part of the artwork.
+          # Compare the unobstructed upper 860 pixels, not the decorative footer.
+          actual=Image.open('/tmp/woodsrun-alternate-frame.png').convert('RGB').crop((250,590,930,1450))
+          expected=ImageOps.fit(reel.opener_art('2026-12-30'), (680,1010)).crop((0,0,680,860))
+          forester=ImageOps.fit(Image.open(reel.BRAND/'forester.webp').convert('RGB'), (680,1010)).crop((0,0,680,860))
           def distance(a,b):
               return sum(ImageStat.Stat(ImageChops.difference(a,b)).mean)/3
           assert distance(actual,expected) < 8, distance(actual,expected)

@@ -7,8 +7,8 @@ The forester is the supplied Forester_Leonardo_Pencil_Sketch.png
 supplied by the publication owner.
 These assets are used only by render_daily_reel.py. The forester appears only
 on the opening. The fourteen-image opener rotation alternates the seven existing
-weekday illustrations with seven original, newly generated forestry illustrations
-(`weekday/*-alternate.jpg.b64`). The alternate set starts Monday, Dec 28, 2026;
+weekday illustrations with six new original forestry illustrations and the owner's
+existing Gert forester illustration (`weekday/*-alternate.jpg.b64`). The alternate set starts Monday, Dec 28, 2026;
 the original set returns the following Monday. Date-based week parity keeps the
 cycle deterministic through year boundaries. Missing or corrupt alternate art
 falls back to the original weekday image, then the established forester. Story art comes from each article's supplied image when present;
