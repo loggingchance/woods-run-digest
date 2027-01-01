@@ -1,0 +1,28 @@
+{
+  "date": "2027-01-01",
+  "checked_at": "2027-01-01T11:08:10.397535Z",
+  "channel_id": "6843193ed6d25b49a145ff6e",
+  "expected_text": "Alaska has adopted a five-year timber-sale schedule for its Mat-Su and Southwest area. The schedule outlines potential offerings; individual sales still require their own review.\n\nhttps://woodsrun.forestenterprise.org/2027/01/01/",
+  "issue_url": "https://woodsrun.forestenterprise.org/2027/01/01/",
+  "state": "public_verified",
+  "checked_posts": 509,
+  "matches": [
+    {
+      "id": "6b377771bb0f54f22d59afe3",
+      "status": "sent",
+      "externalLink": "https://x.com/1487833905197637637/status/2138953424955678801",
+      "dueAt": "2027-01-01T11:00:00.000Z",
+      "text": "Alaska has adopted a five-year timber-sale schedule for its Mat-Su and Southwest area. The schedule outlines potential offerings; individual sales still require their own review.\n\nhttps://woodsrun.forestenterprise.org/2027/01/01/"
+    }
+  ],
+  "post_id": "6b377771bb0f54f22d59afe3",
+  "provider_status": "sent",
+  "permalink": "https://x.com/1487833905197637637/status/2138953424955678801",
+  "public_probe": {
+    "http_status": 200,
+    "author_url": "https://x.com/ForestBizSchool",
+    "text_verified": true,
+    "author_verified": true,
+    "content_verified": true
+  }
+}
