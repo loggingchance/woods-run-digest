@@ -1,0 +1,19 @@
+{
+  "slot": "2027-01-01",
+  "request": {
+    "slot": "2027-01-01",
+    "campaign": "facts",
+    "asset": "assets/instagram-recruitment/2027-01-01-sapsucker-bird-peck.jpg",
+    "sha256": "99ae1e0fbffa89187181da44051040209e302617b2a5ef3267be539c0e11da3c",
+    "caption": "The Woods Run Digest. Sapsucker feeding holes can become bird peck defects in lumber as a tree grows.\n\nFrom our December 31, 2026 edition; source: Penn State Extension. Healthy mature trees usually survive the feeding, but covered wounds may later appear in sawn lumber.\n\nWoods Run Digest subscribers already knew that.\nSubscribe free • Link in bio.\n\n#Forestry #WoodProducts #WoodsRunDigest",
+    "fact": "Sapsucker feeding holes can become bird peck defects in lumber as a tree grows.",
+    "source_issue": "https://woodsrun.forestenterprise.org/2026/12/31/",
+    "source_url": "https://extension.psu.edu/mysterious-holes-in-trees"
+  },
+  "duplicate_search": {
+    "complete": true,
+    "posts_checked": 416
+  },
+  "checked_at": "2027-01-01T02:27:55.970747+00:00",
+  "attempt_started_at": "2027-01-01T02:27:56.221594+00:00"
+}
