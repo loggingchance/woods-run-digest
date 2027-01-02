@@ -1,5 +1,43 @@
 [
   {
+    "date": "2027-01-02",
+    "summary": "A new sequoia law connects fuel reduction with wood-use and nursery capacity; Canada’s logging revenue and expenses fall together.",
+    "socialText": "A newly signed sequoia law links hazardous-fuel reduction with markets for removed wood, processing capacity and nursery infrastructure. The law sets program directions; contracts and applications still require implementation.",
+    "cardTeaser": "SEQUOIA PROTECTION\nCONNECTS WITH WOOD USE",
+    "cardSubhead": "New law covers fuel reduction, material markets and nursery capacity",
+    "strikingText": "Kenney Batchelor saw movie-set builders looking for rough-cut lumber. He built his first sawmill after work and began cutting about a month later. https://woodsrun.forestenterprise.org/2027/01/02/",
+    "strikingSkip": false,
+    "strikingSource": "weekend_feature",
+    "weekendFeature": {
+      "kind": "profile",
+      "topic_id": "kenney-batchelor-2027-01-02",
+      "title": "Kenney Batchelor built a sawmill for a market he already knew",
+      "summary": "Kenney Batchelor found his first lumber market while building movie sets in Georgia. Crews needed rough-cut wood. Unable to afford a sawmill, he built one in his evening hours after construction shifts and began sawing about a month later, he told Wood-Mizer in its August 22, 2025 profile.\n\nThe business grew beyond film work into general sawmilling. Batchelor described moving Woodpecker Sawmill out of his backyard and making it a family operation: his father handled mechanical work, his sister incoming calls and visits, and his wife billing. These are details from the manufacturer’s dated interview, rather than a new expansion announcement.",
+      "sources": [
+        {
+          "label": "Garrett Ruhmann, Wood-Mizer: Kenney Batchelor’s August 2025 account",
+          "url": "https://woodmizer.com/us/articles/woodpecker-sawmill-story"
+        }
+      ],
+      "striking_text": "Kenney Batchelor saw movie-set builders looking for rough-cut lumber. He built his first sawmill after work and began cutting about a month later. https://woodsrun.forestenterprise.org/2027/01/02/"
+    },
+    "weekendFeatureStatus": "approved",
+    "featuredResource": {
+      "date": "2027-01-02",
+      "source": "daily-sheet",
+      "item": {
+        "title": "LiVT — Log in Vermont",
+        "kind": "app",
+        "description": "LiVT is a browser app for evaluating logging-business financial results. Enter overhead, equipment, labor, production and revenue to examine profit or loss for a week or job.",
+        "source_url": "https://www.loginvt.com/",
+        "url": "https://www.loginvt.com/"
+      },
+      "cached": false
+    },
+    "displayDate": "January 2, 2027",
+    "url": "/2027/01/02/"
+  },
+  {
     "date": "2027-01-01",
     "summary": "Alaska adopts its next timber-sale planning schedule; Payette withdraws the Granite Meadows review over funding; Christmas trees become winter wildlife cover.",
     "socialText": "Alaska has adopted a five-year timber-sale schedule for its Mat-Su and Southwest area. The schedule outlines potential offerings; individual sales still require their own review.",

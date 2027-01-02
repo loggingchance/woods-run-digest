@@ -1,0 +1,39 @@
+{
+  "date": "2027-01-02",
+  "format": "approved-v4",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 915,
+  "duration_seconds": 30.5,
+  "segment_frames": [
+    75,
+    210,
+    210,
+    300,
+    120
+  ],
+  "stories": [
+    {
+      "headline": "New sequoia law links forest protection with wood use",
+      "body": "U.S. \u2014 CALIFORNIA / DECEMBER 30 SIGNATURE ANNOUNCEMENT",
+      "region": "WOODS RUN",
+      "image": null
+    },
+    {
+      "headline": "Canada\u2019s logging revenue and expenses fall together",
+      "body": "CANADA \u2014 LOGGING BUSINESSES / DECEMBER 17 ANNUAL DATA",
+      "region": "WOODS RUN",
+      "image": null
+    }
+  ],
+  "featuredResource": {
+    "title": "LiVT \u2014 Log in Vermont",
+    "description": "LiVT is a browser app for evaluating logging-business financial results. Enter overhead, equipment, labor, production and revenue to examine profit or loss for a week or job.",
+    "url": "https://www.loginvt.com/",
+    "kind": "app"
+  },
+  "publication_attempted": false
+}
