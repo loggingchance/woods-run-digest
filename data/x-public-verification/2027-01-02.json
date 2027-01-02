@@ -1,0 +1,28 @@
+{
+  "date": "2027-01-02",
+  "checked_at": "2027-01-02T11:04:56.327745Z",
+  "channel_id": "6843193ed6d25b49a145ff6e",
+  "expected_text": "A newly signed sequoia law links hazardous-fuel reduction with markets for removed wood, processing capacity and nursery infrastructure. The law sets program directions; contracts and applications still require implementation.\n\nhttps://woodsrun.forestenterprise.org/2027/01/02/",
+  "issue_url": "https://woodsrun.forestenterprise.org/2027/01/02/",
+  "state": "public_verified",
+  "checked_posts": 513,
+  "matches": [
+    {
+      "id": "6b38c9a95871fb99d5ea1c43",
+      "status": "sent",
+      "externalLink": "https://x.com/1487833905197637637/status/2139315855963898207",
+      "dueAt": "2027-01-02T11:00:00.000Z",
+      "text": "A newly signed sequoia law links hazardous-fuel reduction with markets for removed wood, processing capacity and nursery infrastructure. The law sets program directions; contracts and applications still require implementation.\n\nhttps://woodsrun.forestenterprise.org/2027/01/02/"
+    }
+  ],
+  "post_id": "6b38c9a95871fb99d5ea1c43",
+  "provider_status": "sent",
+  "permalink": "https://x.com/1487833905197637637/status/2139315855963898207",
+  "public_probe": {
+    "http_status": 200,
+    "author_url": "https://x.com/ForestBizSchool",
+    "text_verified": true,
+    "author_verified": true,
+    "content_verified": true
+  }
+}
